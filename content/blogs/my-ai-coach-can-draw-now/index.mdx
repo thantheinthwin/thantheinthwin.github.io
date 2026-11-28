@@ -1,7 +1,7 @@
 ---
 title: "My AI Coach Can Draw Now"
-subtitle: "Building generative UI for my fitness app's coach, and what changed from the plan."
-description: "Building generative UI for Forged's AI coach: what changed from the plan, the chart real data broke, the model that preferred words, and an eval that only passed after a regression."
+subtitle: "Building an AI coach that answers with charts instead of paragraphs, and what changed from the plan."
+description: "How I taught my fitness app's AI coach to answer with charts and tables instead of walls of text: the chart real data broke, the model that preferred words, and a test that only passed after a fix broke something else."
 date: "2026-11-28"
 tags: ["AI", "Generative UI", "Design Systems", "Product"]
 coverImage: "/blog/my-ai-coach-can-draw-now/cover.svg"
@@ -11,123 +11,123 @@ seriesTotal: 2
 draft: true
 ---
 
-In [Part 1](/blogs/teaching-my-ai-coach-to-draw), I designed generative UI for the AI coach in Forged, my fitness app. When a question has data with a shape, like a comparison or a list, the coach builds its answer from a fixed set of blocks instead of writing a paragraph, and code checks everything it sends.
+I'm building Forged, a fitness app with an AI coach you can chat with. Ask it how your lifts are going, and until recently it answered the way chatbots do: with a paragraph. Fine for advice. Painful when the answer is a pile of your own numbers.
 
-This part is the build. It ran from 2 to 27 November, and layouts are now live in the app for every athlete. Forged hasn't launched publicly yet, so most of the real questions came from me, on my own phone.
+So I taught the coach to draw. When a question is about data, like comparing two lifts or listing your week, the coach now answers with a small layout built from the app's own pieces: rows, tables, bar charts. The industry name for this is generative UI.
 
-Some of the plan survived. Some of it didn't. Here's both.
+![The same question answered as a paragraph, and as a layout](/blog/my-ai-coach-can-draw-now/before-after.svg)
+
+In [Part 1](/blogs/teaching-my-ai-coach-to-draw), I designed how this should work. The short version: the AI never draws freely. It picks from a fixed menu of pieces, and plain code checks everything it sends, including every number, before it reaches the screen. If anything fails, you get a normal text answer.
+
+This part is the build, from 2 to 27 November. Layouts are now live for everyone using the app. Forged hasn't launched publicly yet, so most of the real questions came from me, on my own phone.
+
+If you only read one part, here's what I learned:
+
+1. **Real data breaks designs that look fine on paper.** My first chart idea fell apart with real lifts.
+2. **The AI is more cautious than you'd expect.** I worried it would draw too much. It drew too little.
+3. **Test an AI many times, not once.** The same question can get a different answer on the next try.
 
 ## Design Came First, Again
 
-Before any code, I designed the four new blocks (text, list, table, and bar chart) on a canvas: 20 phone screens drawn from the app's real components. Not only the happy path, but also pounds instead of kilograms, Burmese, a narrow screen, large text, an older app build, and a layout where every block got dropped.
+Before writing any code, I designed the new pieces on a canvas: 20 phone screens built from the app's real components. Not just the happy path, but also pounds instead of kilograms, Burmese text, a narrow screen, large text, an older version of the app, and an answer where every piece failed its checks.
 
-Then I had agents audit it. Three auditors covered hierarchy, copy, and accessibility. Each area got two counter-agents: one re-checked the evidence, and one argued the other side. A final critic looked for anything nobody had covered. They came back with 41 findings and 10 gaps, which boiled down to 10 decisions for me. A few of them shaped everything after:
+Then I had AI agents review the design, each playing a different reviewer: one for visual hierarchy, one for wording, one for accessibility, plus agents whose only job was to argue with them. They found 41 issues, which came down to 10 decisions for me. The ones that shaped everything after:
 
-- **Every layout gets a title with real dates.** Messages get read later, so "this week" goes stale. Code fills in the dates, not the model.
-- **Code computes every derived number.** If a layout shows "+10 kg", the server worked it out. The model never does the maths.
-- **Code converts units.** Kilograms or pounds is the athlete's setting, not the model's guess.
-- **Colour never carries meaning alone.** The arrow comes from the sign, and the verdict is also written in words, like "on track". A second chart series is outlined, not just a different colour, so colour-blind athletes can tell them apart.
-- **A tall new answer scrolls to its top**, not its end, so you start reading at the title.
+- **Every layout gets a title with real dates.** People scroll back to old messages, so "this week" goes stale. Code writes the dates, not the AI.
+- **Code does all the maths.** If a layout says "+10 kg", the app calculated it. The AI never does arithmetic.
+- **Colour never works alone.** An up arrow means up, and the verdict is also written in words, like "on track", so colour-blind athletes don't miss it.
+- **A long new answer opens at its top**, so you start reading at the title, not halfway down.
 
-Then the building started.
-
-![How the build went, from the proposal on 2 November to the week recap on 27 November](/blog/my-ai-coach-can-draw-now/timeline.svg)
+![How the build went, from the plan on 2 November to the week recap on 27 November](/blog/my-ai-coach-can-draw-now/timeline.svg)
 
 ## What Changed From the Plan
 
-| In Part 1 | What actually happened |
-|---|---|
-| Roll out behind a per-account switch, starting with my account | No switch. Layouts went to every athlete on deploy, and turning them off now means reverting the code |
-| Designed and costed for one model | I had already moved the coach to a different model, and the design had to catch up |
-| The compose step runs with reasoning off | It uses the same reasoning as the rest of the turn, so the prompt cache holds |
-| Four new blocks | Five: trend rows came out of real data |
-| About seven tickets | One ticket with seven steps, because my issue tracker hit its free limit |
-| A weekly loop to find what to design next | Moved to after the public launch, since it needs real traffic to find anything |
+Three things didn't go the way Part 1 said they would:
 
-The rollout one was a judgment call, and it has a real cost: turning layouts off is now a revert and a deploy, not a single switch.
+| The plan | What actually happened |
+|---|---|
+| Turn layouts on for my account first, with a switch to turn them off | No switch. Layouts went to everyone at once, and undoing that now means shipping an update |
+| Built around one AI model | I had already moved the coach to a different model, so the design had to catch up |
+| Four new pieces: text, list, table, bar chart | Five: real data forced a new one, trend rows |
+
+The rollout one was a judgment call. It made things simpler, but it has a real cost: there's no quick off switch anymore.
 
 ## Check What's Actually Running
 
-The first layout question in production taught me something before the coach drew anything. Between writing the proposal and shipping, I had switched the coach to a different model, and the design still assumed the old one.
+The first real question in the live app taught me something before the coach drew a thing. Somewhere between writing the plan and building it, I had switched the coach to a different AI model, and the design still assumed the old one.
 
-That mattered for cost. On the new model, prompt caching only works when the request asks for it, and my first turn had zero cached tokens. The fix was small: ask for the cache on every request to that model. It also overturned a decision from Part 1. I had planned to run the compose step with reasoning off, but changing reasoning between rounds of a turn misses the cache. So now every round uses the same reasoning.
+That mattered for cost. Every time you message the coach, the app sends the AI its full instructions again, which is roughly 25,000 tokens, the units AI providers charge by. Providers can cache those repeated instructions so you don't pay full price every time. On the new model, that caching only happens if you ask for it, and nobody had. My first message got no discount at all.
 
-The lesson: check the system you have, not the one in your design doc.
+Asking for it was a small fix. But it also changed a plan from Part 1: I'd planned to run the drawing step with different settings from the rest of the reply, and changing settings mid-reply breaks the cache. So now the whole reply runs with the same settings.
+
+The lesson: check the system you actually have, not the one in your design doc.
 
 ## Real Data Broke My Chart
 
-For "How are my squat and rear delt fly coming along?", the plan was a line chart with both lifts on it. With real lifts, that falls apart. A squat at 140 kg next to a 12 kg rear delt fly turns the fly into a flat line along the bottom, even when it went up by half. Switching to percent change from the start doesn't help either: it makes light dumbbell lifts look huge, because 8 to 12 kg is already +50%.
+For "How are my squat and rear delt fly going?", the plan was one line chart with both lifts on it. With real lifts, that falls apart. A squat at 140 kg next to a 12 kg rear delt fly (a light shoulder exercise) squashes the fly into a flat line along the bottom, even though it went up by half. Showing percent change instead doesn't help: light dumbbell lifts then look huge, because going from 8 to 12 kg is already +50%.
 
-So I added a fifth block: trend rows. One row per lift, each with a small trend line on its own scale, the latest top set, and the change.
+So I added a fifth piece: trend rows. One row per lift, each with a small trend line on its own scale, your latest best set, and the change.
 
 ![One shared chart flattens a light lift; trend rows give each lift its own scale](/blog/my-ai-coach-can-draw-now/trend-rows.svg)
 
-Then one more step: tapping a trend row opens that lift's designed progress card in a bottom sheet. The server attaches the card from the same data, and only when it's a sure match. The generated layout answers the question, and the designed card is one tap away for the details. That's the "layouts and cards work together" idea from Part 1, showing up in a way I hadn't planned.
+Then one more step: tap a trend row, and that lift's full progress card slides up from the bottom. That card was designed by hand before any of this. So the AI's layout answers the question, and the hand-designed card is one tap away for the details. The two work together, and that's how I want generated and designed screens to live side by side.
 
 ## The Model Chose Words Anyway
 
-Part 1 said there are two ways to get this wrong: too much UI and too little. I expected too much. I got too little.
+In Part 1, I said this could go wrong in two ways: the coach draws when it shouldn't, or doesn't draw when it should. I expected the first. I got the second.
 
-About a week after layouts went live, I wrote down my own complaint: "it's only replying with text without any card." Questions like "How did last week go?" or how two lifts were progressing came back as paragraphs. The data was there, with several dates and several lifts, and the turn log showed the coach never even tried to build a layout. Nothing was refused and nothing was dropped. When I followed up with "Compare" or "Visualize", it built a layout first time.
+About a week after launch, I wrote myself a note: "it's only replying with text without any card." Questions like "How did last week go?" came back as paragraphs. The coach had fetched all the data. It just never tried to draw. When I followed up with "Compare" or "Visualize", it drew a perfect layout on the first try.
 
-So the pipeline worked. The model just preferred words.
+So everything worked. The AI just preferred words.
 
-The fix was in the prompt: when a data tool returns a comparison, a series, or several rows, build the layout. Text is for advice, pain, technique, one or two numbers, or "just tell me". I checked the other direction too: "What's my bench PR?" and a pain question still get text.
+The fix was in the coach's instructions: when you've looked up a comparison, a series, or several rows of data, draw it. Words are for advice, pain, technique, one or two numbers, or when someone says "just tell me". And I checked the other direction too: "What's my bench PR?" and a question about pain still get plain text.
 
-## The Eval: 25 Questions, 10 Runs Each
+## Testing an AI That Never Answers the Same Way Twice
 
-Testing a question once proves very little when the model answers a bit differently every time. So I built an eval set: 25 questions, each with the answer type it should get, covering 12 text answers, 5 designed cards, and 8 layouts. They run against four made-up athletes held in memory, so no real account or data is involved. Each question runs 10 times, and the scoring only counts what the athlete would actually see.
+Asking a question once and seeing a good answer proves very little. Ask again and the AI might do something else. So I built a test set: 25 questions, each with the kind of answer it should get. 12 should get text, 5 a hand-designed card, and 8 a layout. The questions run against four made-up athletes, so no real person's data is involved. Each question runs 10 times, and a run passes only if the athlete would have seen the right kind of answer.
 
-Text and card questions were solid from the start. The week-recap layouts weren't: about one run in five failed, each time on a different mistake in the JSON.
+Text and card questions passed from the start. The weekly-recap layouts didn't: about one run in five failed, each time with a different small mistake in the layout the AI wrote.
 
-After eight runs of that, I stopped fighting it in the prompt and moved the week recap into code. The server builds it, and the model only decides when to show it. That's the "cheapest fix first" ladder from Part 1, used before launch instead of after.
+After eight test runs of that, I stopped and took the simpler route: I moved the weekly recap into plain code. The app builds it, and the AI only decides when to show it. That's a rule from Part 1: when the AI keeps struggling with the same kind of answer, stop generating it and build it properly.
 
-It fixed the recaps and broke something else. Two text questions, one asking for a single figure and one asking for an answer in words, started getting the recap card. The fix went back in the prompt: list those text cases before the card.
+It fixed the recaps, and broke something else. Two questions that should get text, one asking for a single number and one asking for an answer in words, started getting the recap card. One more change to the instructions fixed that.
 
-On the final run, all 25 questions passed, every one of them 10 out of 10. That whole run cost $0.36.
+On the final run, all 25 questions passed, every one of them 10 times out of 10. That whole test run cost 36 cents.
 
-![The eval set, and the fix-regress-fix path to 25 of 25](/blog/my-ai-coach-can-draw-now/eval.svg)
+![The test set, and the fix, break, fix path to 25 of 25](/blog/my-ai-coach-can-draw-now/eval.svg)
 
-## Surprises in Production
+## Surprises in the Real App
 
-Two problems only showed up in the real app:
+Two problems only showed up once real messages flowed:
 
-- **Empty replies.** The model sometimes wrote its answer next to a tool call, like while adding suggested replies. The loop ignored that text, and the next round came back empty. Now text written beside reply chips ends the turn as the reply.
-- **Timeouts.** The model made five to seven tool rounds in a row, repeating the same call, until the 30-second limit ran out. Now the coach gets one "answer now" note when time is short or a round repeats the one before it.
+- **Empty replies.** Sometimes the AI wrote its answer while also doing something else, most likely adding suggested follow-up questions. The app ignored the answer, asked the AI again, and got nothing back. Now, if the AI wrote an answer alongside them, that answer is the reply.
+- **Timeouts.** Sometimes the AI looked up the same data five to seven times in a row until the 30-second limit ran out. Now, when time is short or it repeats itself, it gets one nudge: answer now.
 
-Neither is about drawing. Both are about the same idea as the rest of this series: the model is one part of the system, and the loop around it has to expect it to do odd things.
+Neither is about drawing. Both are the same lesson as the rest of this series: the AI is one part of the system, and everything around it has to expect it to do odd things.
 
 ## It Speaks Burmese Too
 
-Forged supports Burmese, so asking for a format has to work there too. ဇယား ("table") and ဂရပ် ("graph") count as asking for a layout. Burmese isn't written with spaces between words, so they match inside the message, and a "not needed" after them, as in ဇယား မလိုဘူး ("no table needed"), cancels the ask.
+Forged supports Burmese, so "show me a table" has to work there too. Burmese doesn't put spaces between words, so the app looks for the words for "table" and "graph" anywhere in the message, and treats "no table needed" as the opposite of asking. Inside a layout, your own words stay in your language, while numbers stay in plain digits so the code can check every one.
 
-Inside a layout, the athlete's words stay in their language. Titles, numbers and units stay in English capitals and plain digits, so the code can check every one of them.
+## How I Worked With the Agents
 
-## How the Agents and I Worked
+Like Part 1, AI agents did most of the building, and I made the decisions. Every step followed the same rhythm: an agent proposes, I approve the design, it builds with tests, other agents review the work, and nothing merges until I say "merge". Then I check it on my own phone.
 
-Same as Part 1: agents did the work, and I made the calls. Every step went the same way:
-
-1. An agent designs the change, and I approve it.
-2. Tests first: written to fail, then made to pass.
-3. A review in four gates: UX and API, security, bugs, and code quality. Some steps also ran mutation testing, which changes the code on purpose to make sure the tests notice.
-4. I say "merge".
-5. I check it on my own phone.
-
-Paid model calls, like each eval run, needed my OK. Agents made smaller calls inside the scope and wrote them down so I could overrule them. For example, an older app build that can't draw trend rows gets them as a plain list of changes.
+Anything that cost money, like each test run, needed my OK first. Agents made small calls themselves and wrote them down so I could overrule them.
 
 ## What's Not Done Yet
 
-- **The weekly discovery loop.** It was my favourite part of Part 1, and it's now planned for after the public launch. It only acts on a shape it has seen many times, and right now there isn't enough traffic for it to find anything.
-- **Prompt caching across turns.** Within a turn, the cache works. Across turns, it still misses, so every new message pays for the whole prompt again. I think I know why, and it's next.
+- **Learning from real use.** Part 1's favourite idea was a weekly report that spots which layouts people ask for most, so I know which ones to design by hand. It needs lots of real questions to say anything, so it waits until after the public launch.
+- **Caching between messages.** Within one reply, the discount now works. Between messages it still doesn't, so every new message pays for those 25,000 tokens again. I think I know why, and it's next.
 
 ## What I Learned
 
-1. Design the edge cases before you build the happy path.
-2. Check what's actually running, not what the design doc says.
+1. Design the awkward cases before the happy path gets built.
+2. Check what's actually running, not what your plan says.
 3. Real data breaks charts that look fine on paper.
-4. Expect too little UI, not just too much.
-5. Run every eval question many times. One pass proves nothing with a model.
-6. When generation keeps struggling with one shape, move that shape into code.
-7. A fix in one place can break another. Evals that check both directions catch it.
+4. Expect an AI to be too cautious, not just too eager.
+5. Test every question many times. One good answer proves nothing.
+6. When the AI keeps struggling with one kind of answer, build that answer in code.
+7. A fix in one place can break another. Test in both directions.
 
-Once Forged launches and the discovery loop gets real traffic, I'll find out which layouts athletes ask for most. If it turns up something interesting, I'll write about that too.
+Once Forged launches and real athletes start asking questions, I'll find out which layouts they need most. If that turns up something interesting, I'll write about it.
