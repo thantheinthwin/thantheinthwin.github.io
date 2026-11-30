@@ -1,0 +1,51 @@
+<svg viewBox="0 0 728 352" width="728" height="352" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+
+  </defs>
+  <rect width="728" height="352" rx="14" fill="#0e0e10"/>
+  <rect width="728" height="352" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="727" height="351" rx="14" fill="none" stroke="#202024"/>
+  <rect x="16" y="16" width="340" height="296" rx="12" fill="#fb7185" fill-opacity="0.07" stroke="#fb7185" stroke-opacity="0.4"/>
+  <text x="32" y="40" font-size="15" font-weight="600" fill="#fda4af">One shared chart</text>
+  <text x="32" y="58" font-size="13" fill="#8b8b94">both lifts on the same scale</text>
+  <line x1="72" y1="252" x2="320" y2="252" stroke="#26262b"/>
+  <text x="64" y="256" font-size="11" fill="#63636b" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <line x1="72" y1="201.3" x2="320" y2="201.3" stroke="#26262b"/>
+  <text x="64" y="205.3" font-size="11" fill="#63636b" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace">50</text>
+  <line x1="72" y1="150.7" x2="320" y2="150.7" stroke="#26262b"/>
+  <text x="64" y="154.7" font-size="11" fill="#63636b" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace">100</text>
+  <line x1="72" y1="100" x2="320" y2="100" stroke="#26262b"/>
+  <text x="64" y="104" font-size="11" fill="#63636b" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace">150</text>
+  <polyline points="72,130.4 134,125.3 196,120.3 258,115.2 320,110.1" fill="none" stroke="#a5b4fc" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="320" cy="110.1" r="3.5" fill="#a5b4fc"/>
+  <polyline points="72,243.9 134,242.9 196,241.9 258,240.9 320,239.8" fill="none" stroke="#f2c27b" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="320" cy="239.8" r="3.5" fill="#f2c27b"/>
+  <text x="320" y="98.1" font-size="12.5" fill="#a5b4fc" text-anchor="end">Squat, +20 kg</text>
+  <text x="320" y="227.8" font-size="12.5" fill="#f2c27b" text-anchor="end">Rear delt fly, +4 kg</text>
+  <text x="32" y="290" font-size="13" fill="#fda4af">The fly went up 50%. It reads as flat.</text>
+  <rect x="372" y="16" width="340" height="296" rx="12" fill="#4ade80" fill-opacity="0.07" stroke="#4ade80" stroke-opacity="0.4"/>
+  <text x="388" y="40" font-size="15" font-weight="600" fill="#86efac">Trend rows</text>
+  <text x="388" y="58" font-size="13" fill="#8b8b94">each lift on its own scale</text>
+  <rect x="388" y="76" width="308" height="100" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.2"/>
+  <text x="404" y="104" font-size="13" font-weight="600" fill="#f4f4f5" letter-spacing="1">SQUAT</text>
+  <text x="404" y="122" font-size="11" fill="#8b8b94" letter-spacing="0.5">LATEST 26 NOV</text>
+  <polyline points="404,162 437.5,155 471,148 504.5,141 538,134" fill="none" stroke="#5ab4ff" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="538" cy="134" r="3" fill="#5ab4ff"/>
+  <text x="680" y="142" font-size="13" fill="#f4f4f5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace">140 KG × 5</text>
+  <text x="680" y="162" font-size="13" font-weight="600" fill="#86efac" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace">▲ 20 KG</text>
+  <rect x="388" y="192" width="308" height="100" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.2"/>
+  <text x="404" y="220" font-size="13" font-weight="600" fill="#f4f4f5" letter-spacing="1">REAR DELT FLY</text>
+  <text x="404" y="238" font-size="11" fill="#8b8b94" letter-spacing="0.5">LATEST 26 NOV</text>
+  <polyline points="404,278 437.5,271 471,264 504.5,257 538,250" fill="none" stroke="#5ab4ff" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="538" cy="250" r="3" fill="#5ab4ff"/>
+  <text x="680" y="258" font-size="13" fill="#f4f4f5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace">12 KG × 12</text>
+  <text x="680" y="278" font-size="13" font-weight="600" fill="#86efac" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace">▲ 4 KG</text>
+  <text x="16" y="336" font-size="12" fill="#63636b">Example numbers.</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg viewBox="0 0 728 324" width="728" height="324" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-article" viewBox="0 0 256 256"><g fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM184,96a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,96Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,128Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,160Z"/></g></symbol>
+    <symbol id="i-calc" viewBox="0 0 256 256"><g fill="currentColor"><path d="M80,120h96a8,8,0,0,0,8-8V64a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48A8,8,0,0,0,80,120Zm8-48h80v32H88ZM200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24Zm0,192H56V40H200ZM100,148a12,12,0,1,1-12-12A12,12,0,0,1,100,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,148Zm-80,40a12,12,0,1,1-12-12A12,12,0,0,1,100,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,188Z"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 256 256"><g fill="currentColor"><path d="M216,48H40A16,16,0,0,0,24,64V224a15.85,15.85,0,0,0,9.24,14.5A16.13,16.13,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78l.09-.07L83,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM40,224h0ZM216,192H80a8,8,0,0,0-5.23,1.95L40,224V64H216ZM88,112a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H96A8,8,0,0,1,88,112Zm0,32a8,8,0,0,1,8-8h64a8,8,0,1,1,0,16H96A8,8,0,0,1,88,144Z"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 256 256"><g fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></g></symbol>
+    <symbol id="i-database" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></g></symbol>
+  </defs>
+  <rect width="728" height="324" rx="14" fill="#0e0e10"/>
+  <rect width="728" height="324" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="727" height="323" rx="14" fill="none" stroke="#202024"/>
+  <rect x="32" y="32" width="208" height="72" rx="9" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
+  <use href="#i-chat" x="46" y="49" width="20" height="20" color="#f4f4f5"/>
+  <text x="74" y="65" font-size="15" font-weight="600" fill="#f4f4f5">Every message</text>
+  <text x="46" y="88" font-size="13" fill="#d4d4d8">you ask the coach</text>
+  <polyline points="240,68 254,68" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="260" y="32" width="208" height="72" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.2"/>
+  <use href="#i-article" x="274" y="49" width="20" height="20" color="#d4d4d8"/>
+  <text x="302" y="65" font-size="15" font-weight="600" fill="#f4f4f5">Instructions resent</text>
+  <text x="274" y="88" font-size="13" fill="#8b8b94">about 25,000 tokens</text>
+  <polyline points="468,68 482,68" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="488" y="32" width="208" height="72" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.2"/>
+  <use href="#i-database" x="502" y="49" width="20" height="20" color="#d4d4d8"/>
+  <text x="530" y="65" font-size="15" font-weight="600" fill="#f4f4f5">Cache?</text>
+  <text x="502" y="88" font-size="13" fill="#8b8b94">only if the app asks</text>
+  <polyline points="592,104 592,140 364,140 364,176" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="592,140 592,176" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="390" y="130" width="80" height="20" rx="5" fill="#16161a" stroke="#2c2c31"/><text x="430" y="144" font-size="12.5" fill="#fda4af" text-anchor="middle">not asked</text>
+  <rect x="565.5" y="146" width="53" height="20" rx="5" fill="#16161a" stroke="#2c2c31"/><text x="592" y="160" font-size="12.5" fill="#86efac" text-anchor="middle">asked</text>
+  <rect x="260" y="182" width="208" height="72" rx="9" fill="#17171b" stroke="#fb7185" stroke-width="1.5"/>
+  <use href="#i-calc" x="274" y="199" width="20" height="20" color="#fda4af"/>
+  <text x="302" y="215" font-size="15" font-weight="600" fill="#f4f4f5">Full price</text>
+  <text x="274" y="238" font-size="13" fill="#8b8b94">my first message</text>
+  <rect x="488" y="182" width="208" height="72" rx="9" fill="#17171b" stroke="#4ade80" stroke-width="1.5"/>
+  <use href="#i-check" x="502" y="199" width="20" height="20" color="#86efac"/>
+  <text x="530" y="215" font-size="15" font-weight="600" fill="#f4f4f5">Repeat is discounted</text>
+  <text x="502" y="238" font-size="13" fill="#8b8b94">now works within a reply</text>
+  <text x="32" y="300" font-size="13" fill="#8b8b94">Between messages, the cache still misses. That's the next fix.</text>
+</svg>
