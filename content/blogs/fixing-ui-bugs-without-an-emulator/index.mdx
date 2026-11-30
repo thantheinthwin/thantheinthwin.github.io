@@ -1,0 +1,87 @@
+---
+title: "Fixing UI Bugs Without an Emulator"
+subtitle: "How I find and fix bugs in my mobile app with AI agents, and the one crash that still needed an emulator."
+description: "Most UI bugs in my fitness app were traced through logs, my own data and the code, and proved with checks and web previews, without opening an Android emulator. Here's the loop, four real bugs, and the crash that was the exception."
+date: "2026-11-30"
+tags: ["AI", "Debugging", "Mobile", "React Native"]
+coverImage: "/blog/fixing-ui-bugs-without-an-emulator/cover.svg"
+draft: true
+---
+
+I'm building Forged, a fitness app, mostly with AI agents doing the coding. Over the last few weeks I've found a run of UI bugs: a coach that wouldn't draw, an editor that named the wrong day, a meal that kept growing, and a crash.
+
+Almost none of them were fixed by clicking around an Android emulator. The agents traced them through logs, my own data and the code, then proved the fix with checks and web previews. My phone came last, to confirm. One crash was the exception, and it's the most useful part of this story.
+
+## The Loop
+
+Every bug went the same way.
+
+![The bug loop: I spot it and describe it, agents trace, prove and review the fix, and I merge and check on my phone](/blog/fixing-ui-bugs-without-an-emulator/loop.svg)
+
+The step that does the most work is the third: tracing. Here's where each trace came from.
+
+![Where each trace came from: the app's own logs, my real data, reading the code, and two copies of one rule](/blog/fixing-ui-bugs-without-an-emulator/sources.svg)
+
+## 1. The App's Own Logs: The Coach That Wouldn't Draw
+
+My AI coach is meant to answer data questions with charts. I noticed it was answering in paragraphs and wrote: "it's only replying with text without any card."
+
+The coach keeps a log of how it answered each question, without the words themselves. It showed the coach had fetched the data and never tried to draw. Nothing failed, nothing was blocked. So the bug wasn't in the drawing code at all. It was the AI's choice, and the fix went into its instructions. (The full story is in [My AI Coach Can Draw Now](/blogs/my-ai-coach-can-draw-now).)
+
+**Lesson:** log what your app decided, not just what broke. A clean log is a clue too.
+
+## 2. My Real Data: The Editor That Named the Wrong Day
+
+Last week I trained Day 1 on Wednesday and Day 2 on Saturday, later than planned. When I tapped EDIT on Wednesday, the editor said I'd trained on Monday. Its heading didn't say it was editing next week's copy either; only a small line at the bottom did.
+
+![Planned versus trained days, and the editor's heading before and after the fix](/blog/fixing-ui-bugs-without-an-emulator/weekday.svg)
+
+The agent traced it with my actual week. The editor was reading the day the session was *planned* for, not the day I'd moved it to. The fix shows the real day, and says "NEXT WEEK" when that's what you're editing.
+
+To prove it, it turned my week into a check: Day 1 on Wednesday, Day 2 on Saturday. It ran that check in four time zones (UTC, Yangon, Los Angeles and Auckland), because date bugs love to hide behind the clock.
+
+**Lesson:** your own real data is the best test case. Turn the bug into a check before fixing it.
+
+## 3. Reading the Code: The Meal That Kept Growing
+
+I logged a meal in chat, then corrected it: "my curry is the pork and the vegetables." Instead of fixing the meal, the coach added those foods beside the four already on it (2,624 kcal). "Remove all except white rice" was refused.
+
+No log was needed here. Reading the code was enough: the coach's food-logging tool could only *add* foods. It had no way to replace or remove them. The fix gave it both, plus changing an amount, so a correction edits the meal you're already logging.
+
+**Lesson:** when the AI "refuses" something, check whether it even had the tool to do it.
+
+## 4. Two Copies of One Rule: A Bug Before It Happens
+
+Not every trace starts with a bug. During a code audit, the agent found that the app and the server each had their own copy of one rule: which session an edit should change. They already had one known difference. If they drifted further, the app could say it's editing one session while the server saves another.
+
+The planned fix is to let the server decide, and have the app only show what it says.
+
+**Lesson:** a rule that exists in two places will eventually disagree with itself.
+
+## How a Fix Gets Proved Without a Phone
+
+![What can be checked without a phone, and what still needs one](/blog/fixing-ui-bugs-without-an-emulator/proof.svg)
+
+- **Checks with real cases.** Each bug becomes a small check that fails first, then passes after the fix.
+- **Web previews.** Screens render in a browser with fake data, no sign-in needed. That's how the minimize animation for a running workout was recorded and checked.
+- **A fake AI.** The coach's loop is tested against a stand-in model, so tests don't cost money or vary.
+- **Every check, every change.** The app's check suite grew from 1,254 to 1,682 checks over these weeks, and all of them run before anything merges.
+
+## The Exception: A Crash Only Android Could Show
+
+Minimizing a running workout crashed the app on Android. Every check passed. The web preview looked fine. Neither could see the problem, because it lived in Android's native rendering, which a browser doesn't use.
+
+![The crash: reproduced on the emulator, traced to a view flattened mid-transition, fixed with one property](/blog/fixing-ui-bugs-without-an-emulator/crash.svg)
+
+So the agent opened the emulator, reproduced the crash, and read the device logs. The error pointed at one view: Android had flattened it away while the screen transition was still holding on to it. The fix was one property telling Android to keep that view intact. Then it re-checked minimizing and resuming across every tab, with no crash and no errors in the logs.
+
+**Lesson:** checks and previews prove your logic. Only the real platform proves how it renders.
+
+## What I Learned
+
+1. Most UI bugs are logic bugs wearing a UI. Trace the logic first.
+2. Log decisions, not just errors.
+3. Turn your own real data into the test case.
+4. When an AI can't do something, check its tools before its instructions.
+5. Keep each rule in one place.
+6. Use the emulator for what only the platform can show: native rendering, the camera, haptics and the keyboard.
