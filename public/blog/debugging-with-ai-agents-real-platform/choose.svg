@@ -1,0 +1,45 @@
+<svg viewBox="0 0 728 408" width="728" height="408" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-check" viewBox="0 0 256 256"><g fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></g></symbol>
+    <symbol id="i-mobile" viewBox="0 0 256 256"><g fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM72,64H184V192H72Zm8-32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></g></symbol>
+  </defs>
+  <rect width="728" height="408" rx="14" fill="#0e0e10"/>
+  <rect width="728" height="408" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="727" height="407" rx="14" fill="none" stroke="#202024"/>
+  <text x="32" y="44" font-size="16" font-weight="600" fill="#f4f4f5">Which tool, when</text>
+  <rect x="32" y="74" width="300" height="48" rx="12" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="48" y="103" font-size="14" fill="#f4f4f5">A logic or layout bug?</text>
+  <polyline points="332,98 382,98" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="388" y="64" width="308" height="68" rx="9" fill="#17171b" stroke="#e0a85a" stroke-width="1.5"/>
+  <use href="#i-check" x="402" y="79" width="20" height="20" color="#f2c27b"/>
+  <text x="430" y="95" font-size="15" font-weight="600" fill="#f4f4f5">Web preview</text>
+  <text x="402" y="118" font-size="13" fill="#8b8b94">free, no phone, laptop can be off</text>
+  <rect x="32" y="158" width="300" height="48" rx="12" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="48" y="187" font-size="14" fill="#f4f4f5">A crash, gesture or native view?</text>
+  <polyline points="332,182 382,182" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="388" y="148" width="308" height="68" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.2"/>
+  <use href="#i-mobile" x="402" y="163" width="20" height="20" color="#a5b4fc"/>
+  <text x="430" y="179" font-size="15" font-weight="600" fill="#f4f4f5">Emulator + agent</text>
+  <text x="402" y="202" font-size="13" fill="#8b8b94">the real renderer, on your machine</text>
+  <rect x="32" y="242" width="300" height="48" rx="12" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="48" y="271" font-size="14" fill="#f4f4f5">A flow to re-check before release?</text>
+  <polyline points="332,266 382,266" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="388" y="232" width="308" height="68" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.2"/>
+  <use href="#i-mobile" x="402" y="247" width="20" height="20" color="#a5b4fc"/>
+  <text x="430" y="263" font-size="15" font-weight="600" fill="#f4f4f5">Maestro</text>
+  <text x="402" y="286" font-size="13" fill="#8b8b94">scripted, repeatable</text>
+  <rect x="32" y="326" width="300" height="48" rx="12" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="48" y="355" font-size="14" fill="#f4f4f5">Native, but no Mac or machine to spare?</text>
+  <polyline points="332,350 382,350" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="388" y="316" width="308" height="68" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.2"/>
+  <use href="#i-mobile" x="402" y="331" width="20" height="20" color="#a5b4fc"/>
+  <text x="430" y="347" font-size="15" font-weight="600" fill="#f4f4f5">Expo Simulators</text>
+  <text x="402" y="370" font-size="13" fill="#8b8b94">cloud, paid per minute</text>
+</svg>

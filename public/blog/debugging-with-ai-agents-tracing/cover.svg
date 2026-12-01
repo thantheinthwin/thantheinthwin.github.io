@@ -13,22 +13,22 @@
   </defs>
   <rect width="1200" height="630" fill="#0e0e10"/>
   <rect width="1200" height="630" fill="url(#dots)"/>
-  <text x="80" y="160" font-size="68" font-weight="700" fill="#f4f4f5" letter-spacing="-1">Fixing UI Bugs</text>
-  <text x="80" y="244" font-size="68" font-weight="700" fill="#f2c27b" letter-spacing="-1">Without an Emulator</text>
+  <text x="80" y="160" font-size="68" font-weight="700" fill="#f4f4f5" letter-spacing="-1">Every Bug</text>
+  <text x="80" y="244" font-size="68" font-weight="700" fill="#f2c27b" letter-spacing="-1">Leaves a Trail</text>
   <rect x="80" y="340" width="1040" height="220" rx="18" fill="#e0a85a" fill-opacity="0.06" stroke="#e0a85a" stroke-opacity="0.35" stroke-width="1.5"/>
-  <text x="108" y="378" font-size="20" font-weight="600" fill="#f2c27b">How I debug my app with AI agents</text>
-  <rect x="112" y="404" width="300" height="124" rx="12" fill="#1c1c21" stroke="#d4d4d8" stroke-width="2"/>
-  <use href="#i-mobile" x="136" y="430" width="34" height="34" color="#f4f4f5"/>
+  <text x="108" y="378" font-size="20" font-weight="600" fill="#f2c27b">Debugging My App With AI Agents · Part 1 of 3</text>
+  <rect x="112" y="404" width="300" height="124" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-mobile" x="136" y="430" width="34" height="34" color="#a5b4fc"/>
   <text x="184" y="458" font-size="28" font-weight="700" fill="#f4f4f5">Spotted</text>
   <text x="136" y="502" font-size="20" fill="#a1a1aa">on my phone</text>
   <line x1="412" y1="466" x2="444" y2="466" stroke="#63636b" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="448" y="404" width="300" height="124" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
-  <use href="#i-search" x="472" y="430" width="34" height="34" color="#a5b4fc"/>
+  <rect x="448" y="404" width="300" height="124" rx="12" fill="#1c1c21" stroke="#d4d4d8" stroke-width="2"/>
+  <use href="#i-search" x="472" y="430" width="34" height="34" color="#f2c27b"/>
   <text x="520" y="458" font-size="28" font-weight="700" fill="#f4f4f5">Traced</text>
-  <text x="472" y="502" font-size="20" fill="#a1a1aa">in logs and code</text>
+  <text x="472" y="502" font-size="20" fill="#a1a1aa">logs, data, code</text>
   <line x1="748" y1="466" x2="780" y2="466" stroke="#63636b" stroke-width="2" marker-end="url(#arrow)"/>
   <rect x="784" y="404" width="300" height="124" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
-  <use href="#i-check" x="808" y="430" width="34" height="34" color="#86efac"/>
-  <text x="856" y="458" font-size="28" font-weight="700" fill="#f4f4f5">Proved</text>
-  <text x="808" y="502" font-size="20" fill="#a1a1aa">with checks</text>
+  <use href="#i-check" x="808" y="430" width="34" height="34" color="#a5b4fc"/>
+  <text x="856" y="458" font-size="28" font-weight="700" fill="#f4f4f5">Fixed</text>
+  <text x="808" y="502" font-size="20" fill="#a1a1aa">and checked</text>
 </svg>
