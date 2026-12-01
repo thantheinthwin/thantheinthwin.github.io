@@ -77,6 +77,24 @@ So the agent opened the emulator, reproduced the crash, and read the device logs
 
 **Lesson:** checks and previews prove your logic. Only the real platform proves how it renders.
 
+## Other Ways to Test, and Why I Chose Mine
+
+Plenty of developers solve this differently, and their ways are good too. They test on the real platform:
+
+- **An agent driving an emulator.** Open-source tools like [agent-device](https://docs.expo.dev/agents/agent-device/) from Callstack and [Argent](https://docs.expo.dev/agents/argent/) from Software Mansion let a coding agent tap, type and read the screen of a real Android emulator or iOS simulator. That's how my crash got fixed.
+- **Maestro flows.** [Maestro](https://maestro.dev) runs scripted UI tests, like "start a workout, minimize it, open every tab", on an emulator or device. I have flows written, but running them means keeping an emulator up, and on my machine that takes too much memory and CPU to do on every change.
+- **Expo Simulators.** In November, Expo launched [cloud simulators built for coding agents](https://expo.dev/blog/introducing-expo-simulators-cloud-simulators-built-for-agents). An agent gets a real iOS simulator or Android emulator in the cloud, and every session is recorded. It's on [paid plans](https://expo.dev/pricing), at $0.10 a minute with 60 minutes a month included at launch.
+
+![Four ways to test a React Native app with an agent, compared](/blog/fixing-ui-bugs-without-an-emulator/approaches.svg)
+
+I went with the web preview for three reasons:
+
+1. **React Native can already run on the web.** Its building blocks, like views, text and images, become their web equivalents, so screens look and behave closest to native without a phone.
+2. **My screens use those building blocks, not custom native views.** So for my app, the web preview stays close to what the phone shows. The few native parts, like the camera and haptics, are exactly what's on my "still needs a phone" list.
+3. **It doesn't need my computer at all.** The agents work in cloud sessions with a browser. I can close my laptop, and the work keeps going.
+
+When a bug only the real platform can show turns up, like the crash, I reach for the emulator. If I ever need that often, Expo's cloud simulators are the next step, since they don't need my machine either.
+
 ## What I Learned
 
 1. Most UI bugs are logic bugs wearing a UI. Trace the logic first.
@@ -85,3 +103,4 @@ So the agent opened the emulator, reproduced the crash, and read the device logs
 4. When an AI can't do something, check its tools before its instructions.
 5. Keep each rule in one place.
 6. Use the emulator for what only the platform can show: native rendering, the camera, haptics and the keyboard.
+7. Pick the testing setup that fits your app. Mine is built from React Native's own building blocks, so a web preview goes a long way.
