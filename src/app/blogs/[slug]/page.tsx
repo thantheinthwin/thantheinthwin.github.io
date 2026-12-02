@@ -7,8 +7,10 @@ import {
   getPostBySlug,
   getPostSeries,
   getRelatedPosts,
+  getSeriesNav,
   getShareImage,
 } from "@/lib/blog";
+import { SeriesBar, SeriesPrevNext } from "@/components/Post/Series";
 import { formatPostDate } from "@/lib/date";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { postMdxOptions } from "@/lib/mdx-options";
@@ -105,6 +107,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   const url = `${SITE_URL}/blogs/${post.slug}`;
   const shareImage = getShareImage(post);
+  const series = getPostSeries(post);
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -116,11 +119,16 @@ export default async function BlogPostPage({ params }: PageProps) {
     mainEntityOfPage: post.canonicalUrl ?? url,
     image: shareImage ? `${SITE_URL}${shareImage}` : undefined,
     keywords: post.tags.join(", "),
+    // tells search engines the parts of a series belong together
+    ...(series && {
+      isPartOf: { "@type": "CreativeWorkSeries", name: series.name },
+      position: series.part,
+    }),
   };
 
   // the same three picks feed the desktop rail and, on phones, the end of the post
   const related = getRelatedPosts(post);
-  const series = getPostSeries(post);
+  const seriesNav = getSeriesNav(post);
   // collected from the same compile MDXRemote runs, so the ids match the page
   const headings = await extractHeadings(post.content, postMdxOptions);
   const hasContents = headings.length >= MIN_TOC_HEADINGS;
@@ -134,6 +142,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       <div className="min-w-0">
         <article>
           <header className="grid gap-3">
+            {seriesNav && <SeriesBar series={seriesNav.series} nav={seriesNav.nav} />}
             {post.draft && (
               <span className="w-fit rounded border border-dashed px-2 py-0.5 text-[10px] uppercase tracking-wider text-muted-foreground">
                 Draft
@@ -166,11 +175,6 @@ export default async function BlogPostPage({ params }: PageProps) {
                   </>
                 )}
               </p>
-              {series && (
-                <p>
-                  Part {series.part} of {series.total} · {series.name}
-                </p>
-              )}
             </div>
           </header>
 
@@ -203,6 +207,14 @@ export default async function BlogPostPage({ params }: PageProps) {
             {hasContents && <ContentsBar className="-mx-5 mt-6 lg:mx-0 xl:hidden" />}
             <MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions: postMdxOptions }} />
           </div>
+
+          {seriesNav && (
+            <SeriesPrevNext
+              series={seriesNav.series}
+              nav={seriesNav.nav}
+              teaser={post.seriesNextTeaser}
+            />
+          )}
         </article>
 
         {/* phones and tablets only; at lg and up the right rail has these picks */}
