@@ -24,7 +24,12 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://thantheinthwin.vercel.app"),
-  title: "Thant Hein Thwin - Staff Software Engineer",
+  // every page's title ends with the name, so search results and tabs say
+  // whose site it is; the home page sets its own full title
+  title: {
+    default: "Thant Hein Thwin · Staff Software Engineer",
+    template: "%s · Thant Hein Thwin",
+  },
   description:
     "Portfolio of Thant Hein Thwin, a Staff Software Engineer building production web, mobile and AI platforms with TypeScript, React, Node.js, Python, Golang and AWS",
   manifest: "/manifest.json",
@@ -64,7 +69,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://thantheinthwin.vercel.app",
     siteName: "Thant Hein Thwin Portfolio",
-    title: "Thant Hein Thwin - Staff Software Engineer",
+    title: "Thant Hein Thwin · Staff Software Engineer",
     description:
       "Portfolio of Thant Hein Thwin, a Staff Software Engineer building production web, mobile and AI platforms with TypeScript, React, Node.js, Python, Golang and AWS",
   },
