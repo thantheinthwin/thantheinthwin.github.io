@@ -27,7 +27,7 @@ test("pages outside the range don't exist", () => {
 
 test("page 1 is the blog index itself", () => {
   assert.equal(pageHref(1), "/blogs");
-  assert.equal(pageHref(2), "/blogs/page/2");
+  assert.equal(pageHref(2), "/blogs/2");
 });
 
 test("parses only plain positive integers", () => {

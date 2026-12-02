@@ -24,9 +24,9 @@ export function pageSlice(total: number, page: number, perPage = POSTS_PER_PAGE)
   return { page, totalPages, start, end: Math.min(start + perPage, total) };
 }
 
-// Page 1 is the blog index itself; later pages live under /blogs/page/N.
+// Page 1 is the blog index itself; later pages are /blogs/N, beside the posts.
 export function pageHref(page: number): string {
-  return page <= 1 ? "/blogs" : `/blogs/page/${page}`;
+  return page <= 1 ? "/blogs" : `/blogs/${page}`;
 }
 
 // Parses a route segment like "2". Only plain positive integers count, so
