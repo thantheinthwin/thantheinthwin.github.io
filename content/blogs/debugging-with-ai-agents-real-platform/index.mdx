@@ -1,0 +1,55 @@
+---
+title: "When You Need the Real Platform"
+subtitle: "The crash my web previews couldn't see, and the other ways to test a React Native app with AI agents."
+description: "A crash that only showed on Android, how it was fixed on the emulator, and how emulator-driving agents, Maestro flows and Expo's cloud simulators compare with web previews."
+date: "2026-12-04"
+tags: ["AI", "Debugging", "Mobile", "React Native"]
+coverImage: "/blog/debugging-with-ai-agents-real-platform/cover.svg"
+series: "Debugging My App With AI Agents"
+seriesPart: 3
+seriesTotal: 3
+draft: false
+---
+
+In [Part 1](/blogs/debugging-with-ai-agents-tracing) and [Part 2](/blogs/debugging-with-ai-agents-reproducing-ui), most bugs in Forged, my fitness app, were traced and fixed with logs, checks and web previews, without an emulator. This part is about the bug that broke that streak, and the other ways to test that I didn't choose.
+
+## A Crash Only Android Could Show
+
+Minimizing a running workout crashed the app on Android. Every check passed. The web preview looked fine. Neither could see the problem, because it lived in Android's native rendering, which a browser doesn't use.
+
+![The crash: reproduced on the emulator, traced to a view flattened mid-transition, fixed with one property](/blog/debugging-with-ai-agents-real-platform/crash.svg)
+
+So the agent opened the emulator, reproduced the crash, and read the device logs. The error pointed at one view: Android had flattened it away while the screen transition was still holding on to it. The fix was one property telling Android to keep that view intact. Then it re-checked minimizing and resuming across every tab, with no crash and no errors in the logs.
+
+**Lesson:** checks and previews prove your logic. Only the real platform proves how it renders.
+
+## Other Ways to Test
+
+Plenty of developers test on the real platform all the time, and it's a good approach:
+
+- **An agent driving an emulator.** Open-source tools like [agent-device](https://docs.expo.dev/agents/agent-device/) from Callstack and [Argent](https://docs.expo.dev/agents/argent/) from Software Mansion let a coding agent tap, type and read the screen of a real Android emulator or iOS simulator. That's how my crash got fixed.
+- **Maestro flows.** [Maestro](https://maestro.dev) runs scripted UI tests, like "start a workout, minimize it, open every tab", on an emulator or device. I have flows written, but running them means keeping an emulator up, and on my machine that takes too much memory and CPU to do on every change.
+- **Expo Simulators.** In November, Expo launched [cloud simulators built for coding agents](https://expo.dev/blog/introducing-expo-simulators-cloud-simulators-built-for-agents). An agent gets a real iOS simulator or Android emulator in the cloud, and every session is recorded. It's on [paid plans](https://expo.dev/pricing), at $0.10 a minute with 60 minutes a month included at launch.
+
+![Four ways to test a React Native app with an agent, compared](/blog/debugging-with-ai-agents-real-platform/approaches.svg)
+
+## Why I Chose Web Previews
+
+1. **React Native can already run on the web**, and its building blocks become their web equivalents.
+2. **My screens use those building blocks, not custom native views**, so the preview stays close to the phone.
+3. **It doesn't need my computer.** The agents work in cloud sessions with a browser, so my laptop can stay closed.
+
+That's my app, though. Yours might lean on native views, gestures or the camera, and then the real platform earns its cost much sooner.
+
+## Which Tool, When
+
+![A guide: logic and layout bugs go to the web preview, crashes and native views to an emulator, release flows to Maestro, and native checks without a spare machine to Expo Simulators](/blog/debugging-with-ai-agents-real-platform/choose.svg)
+
+## What I Learned
+
+1. Use the emulator for what only the platform can show: native rendering, the camera, haptics and the keyboard.
+2. A passing check suite and a good-looking preview can still hide a native crash.
+3. Pick the testing setup that fits your app, not the one everyone uses.
+4. Keep the expensive tools for the bugs that need them.
+
+That's the series: trace the cause, prove the fix without a phone when you can, and reach for the real platform when you must.

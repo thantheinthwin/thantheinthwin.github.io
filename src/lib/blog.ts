@@ -3,7 +3,13 @@ import path from "path";
 import matter from "gray-matter";
 import { toPostDate } from "./date";
 import { linkedPostSlugs, rankRelatedPosts } from "./related";
-import { buildSeries, type Series } from "./series";
+import {
+  buildSeries,
+  seriesNav,
+  seriesSiblingSlugs,
+  type Series,
+  type SeriesNav,
+} from "./series";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blogs");
 
@@ -21,6 +27,8 @@ export interface PostMeta {
   series?: string;
   seriesPart?: number;
   seriesTotal?: number;
+  // one line about the next part, shown while that part isn't published
+  seriesNextTeaser?: string;
 }
 
 export interface Post extends PostMeta {
@@ -65,6 +73,7 @@ function parsePost(slug: string): Post | null {
     series: typeof data.series === "string" ? data.series : undefined,
     seriesPart: typeof data.seriesPart === "number" ? data.seriesPart : undefined,
     seriesTotal: typeof data.seriesTotal === "number" ? data.seriesTotal : undefined,
+    seriesNextTeaser: typeof data.seriesNextTeaser === "string" ? data.seriesNextTeaser : undefined,
     content,
   };
 }
@@ -106,17 +115,24 @@ export function getRecentPosts(limit: number): PostMeta[] {
 // leaving out posts the body already links to. Ranks PostMeta copies, so no
 // post `content` is ever returned.
 export function getRelatedPosts(post: Post, limit = 3): PostMeta[] {
-  return rankRelatedPosts(
-    post,
-    getAllPosts().map(toPostMeta),
-    limit,
-    linkedPostSlugs(post.content),
-  );
+  const posts = getAllPosts().map(toPostMeta);
+  // the series bar and Previous / Next already link the post's own series
+  const exclude = [...linkedPostSlugs(post.content), ...seriesSiblingSlugs(post, posts)];
+  return rankRelatedPosts(post, posts, limit, exclude);
 }
 
 // The series line for a post, or null when its series frontmatter is incomplete.
 export function getPostSeries(post: PostMeta): Series | null {
   return buildSeries(post);
+}
+
+// The post's series with every part and its Previous / Next, or null when the
+// post isn't part of a series. Only published parts count (drafts show only
+// where drafts do).
+export function getSeriesNav(post: PostMeta): { series: Series; nav: SeriesNav<PostMeta> } | null {
+  const series = buildSeries(post);
+  if (!series) return null;
+  return { series, nav: seriesNav(series, getAllPosts().map(toPostMeta)) };
 }
 
 export function getPostBySlug(slug: string): Post | null {

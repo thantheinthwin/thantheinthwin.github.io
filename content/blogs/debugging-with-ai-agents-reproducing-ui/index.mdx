@@ -1,0 +1,73 @@
+---
+title: "Reproducing UI Bugs Without an Emulator"
+subtitle: "How I prove UI fixes in my React Native app with web previews and checks, and no phone."
+description: "Why a web preview works for my React Native app, how bugs become checks that fail and then pass, and why my laptop can stay closed while the agents work."
+date: "2026-12-04"
+tags: ["AI", "Debugging", "Mobile", "React Native"]
+coverImage: "/blog/debugging-with-ai-agents-reproducing-ui/cover.svg"
+series: "Debugging My App With AI Agents"
+seriesPart: 2
+seriesTotal: 3
+draft: false
+---
+
+In [Part 1](/blogs/debugging-with-ai-agents-tracing), the agents and I traced four UI bugs in Forged, my fitness app, to their cause. This part is about the next step: proving the fix.
+
+The obvious way is an Android emulator or an iPhone simulator. Almost none of these fixes used one. Here's what I do instead, and why it works for my app.
+
+## Why Not an Emulator?
+
+Two reasons:
+
+- **It's heavy.** An emulator is a whole phone running on my computer. Keeping one up for every change takes a lot of memory and CPU.
+- **It needs my computer on.** I want the agents to keep working when my laptop is closed.
+
+## React Native Already Runs on the Web
+
+Forged is built with React Native. Its building blocks, like views, text, images and scrolling lists, all have web equivalents. So the same screens can run in a browser, looking and behaving closest to the phone without a phone.
+
+![React Native's building blocks map to web elements; native parts like the camera only show on a phone](/blog/debugging-with-ai-agents-reproducing-ui/rn-web.svg)
+
+My screens are made from those building blocks, not custom native views. That's what makes this work for me. The few native parts, like the camera and haptics, are exactly the things I still check on a phone.
+
+## Web Previews With Example Data
+
+The app has dev links that open a screen in a particular state, signed out, with example data. The agents open them in a browser and look:
+
+- **Every state of a new piece.** The running-workout bar had five states, and each one was checked in the browser.
+- **Narrow screens.** The coach's new layouts were checked at 390 and 360 pixels wide, against the designs.
+- **Animations.** The minimize animation for a running workout was recorded in the browser, both ways.
+- **Designs that match the real app.** Design proposals start from screenshots of the web preview, so the mockups use the app's real look instead of a guess.
+
+## Turning a Bug Into a Check
+
+A web preview shows a screen. A check proves the logic behind it. For each bug, the agent writes a small check that fails first, then fixes the code until it passes.
+
+![The bug becomes a check: it fails, the code is fixed, and it passes in four time zones](/blog/debugging-with-ai-agents-reproducing-ui/red-green.svg)
+
+For the editor that named the wrong day, the check used my real week: Day 1 trained on Wednesday. It ran in four time zones, because date bugs love to hide behind the clock.
+
+Other tricks the agents use:
+
+- **Pure functions for tricky UI.** The minimize animation's frames are a plain function of one value, so 13 checks cover them without drawing anything.
+- **Messy input on purpose.** Checks feed the coach's card reader random and cut-off data, to prove it never crashes on a bad reply.
+- **A fake AI.** The coach's loop runs against a stand-in model, so tests don't cost money or change from run to run.
+- **Everything, every time.** The check suite grew from 1,254 to 1,682 checks over a few weeks, and all of them run before anything merges.
+
+## What This Covers, and What It Doesn't
+
+![What can be checked without a phone, and what still needs one](/blog/debugging-with-ai-agents-reproducing-ui/proof.svg)
+
+## My Laptop Can Stay Closed
+
+The agents work in cloud sessions that come with their own browser. They open the web preview, run the checks and push the fix, without my computer. I review when I'm back, and check on my phone last.
+
+## What I Learned
+
+1. If your app is built from React Native's own pieces, the web preview gets you most of the way.
+2. Turn every bug into a check that fails before the fix.
+3. Run date checks in more than one time zone.
+4. Make tricky UI a pure function, so it can be checked without drawing it.
+5. Know what the browser can't show, and keep that list short and honest.
+
+That list of what the browser can't show is where [Part 3](/blogs/debugging-with-ai-agents-real-platform) begins: a crash only Android could show.

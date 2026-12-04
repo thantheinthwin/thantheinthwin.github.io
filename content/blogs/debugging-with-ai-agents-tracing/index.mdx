@@ -1,0 +1,74 @@
+---
+title: "Every Bug Leaves a Trail"
+subtitle: "How AI agents and I trace UI bugs in my app back to their cause."
+description: "Four UI bugs from my fitness app, and how each one was traced to its cause: through the app's own logs, my real data, the code, and a rule that lived in two places."
+date: "2026-12-04"
+tags: ["AI", "Debugging", "Mobile", "React Native"]
+coverImage: "/blog/debugging-with-ai-agents-tracing/cover.svg"
+series: "Debugging My App With AI Agents"
+seriesPart: 1
+seriesTotal: 3
+draft: false
+---
+
+I'm building Forged, a fitness app, mostly with AI agents doing the coding. Over a few weeks I found a run of UI bugs: a coach that wouldn't draw, an editor that named the wrong day, a meal that kept growing, and a crash.
+
+This series is about how those got fixed:
+
+1. **Tracing** (this part): getting from "something's off" to the cause.
+2. **[Reproducing UI without an emulator](/blogs/debugging-with-ai-agents-reproducing-ui)**: proving a fix with no phone.
+3. **[When you need the real platform](/blogs/debugging-with-ai-agents-real-platform)**: the crash, and the other tools out there.
+
+## The Loop
+
+Every bug went the same way.
+
+![The bug loop: I spot it and describe it, agents trace, prove and review the fix, and I merge and check on my phone](/blog/debugging-with-ai-agents-tracing/loop.svg)
+
+The step that does the most work is the third: tracing. Here's where each trace came from.
+
+![Where each trace came from: the app's own logs, my real data, reading the code, and two copies of one rule](/blog/debugging-with-ai-agents-tracing/sources.svg)
+
+## 1. The App's Own Logs: The Coach That Wouldn't Draw
+
+My AI coach is meant to answer data questions with charts. I noticed it was answering in paragraphs and wrote: "it's only replying with text without any card."
+
+The coach keeps a log of how it answered each question, without the words themselves. It showed the coach had fetched the data and never tried to draw. Nothing failed, nothing was blocked. So the bug wasn't in the drawing code at all. It was the AI's choice, and the fix went into its instructions. (The full story is in [My AI Coach Can Draw Now](/blogs/my-ai-coach-can-draw-now).)
+
+**Lesson:** log what your app decided, not just what broke. A clean log is a clue too.
+
+## 2. My Real Data: The Editor That Named the Wrong Day
+
+Last week I trained Day 1 on Wednesday and Day 2 on Saturday, later than planned. When I tapped EDIT on Wednesday, the editor said I'd trained on Monday. Its heading didn't say it was editing next week's copy either; only a small line at the bottom did.
+
+![Planned versus trained days, and the editor's heading before and after the fix](/blog/debugging-with-ai-agents-tracing/weekday.svg)
+
+The agent traced it with my actual week. The editor was reading the day the session was *planned* for, not the day I'd moved it to. The fix shows the real day, and says "NEXT WEEK" when that's what you're editing. (How it was proved without a phone is in [Part 2](/blogs/debugging-with-ai-agents-reproducing-ui).)
+
+**Lesson:** your own real data is the best test case.
+
+## 3. Reading the Code: The Meal That Kept Growing
+
+I logged a meal in chat, then corrected it: "my curry is the pork and the vegetables." Instead of fixing the meal, the coach added those foods beside the four already on it (2,624 kcal). "Remove all except white rice" was refused.
+
+No log was needed here. Reading the code was enough: the coach's food-logging tool could only *add* foods. It had no way to replace or remove them. The fix gave it both, plus changing an amount, so a correction edits the meal you're already logging.
+
+**Lesson:** when the AI "refuses" something, check whether it even had the tool to do it.
+
+## 4. Two Copies of One Rule: A Bug Before It Happens
+
+Not every trace starts with a bug. During a code audit, the agent found that the app and the server each had their own copy of one rule: which session an edit should change. They already had one known difference. If they drifted further, the app could say it's editing one session while the server saves another.
+
+The planned fix is to let the server decide, and have the app only show what it says.
+
+**Lesson:** a rule that exists in two places will eventually disagree with itself.
+
+## What I Learned
+
+1. Most UI bugs are logic bugs wearing a UI. Trace the logic first.
+2. Log decisions, not just errors.
+3. Your own real data makes the best test case.
+4. When an AI can't do something, check its tools before its instructions.
+5. Keep each rule in one place.
+
+Finding the cause is half the job. The other half is proving the fix, which is [Part 2](/blogs/debugging-with-ai-agents-reproducing-ui).
