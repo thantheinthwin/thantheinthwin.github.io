@@ -1,0 +1,252 @@
+---
+title: "Web Search for My AI Coach"
+subtitle: "From OpenRouter's web search to a fetch tool of our own: six tries, and what made each one give way to the next."
+description: "An interview with the AI agent that added web search to Forged's food lookup: an allow-list, OpenRouter's web search, Anthropic's native search on two endpoints, Anthropic's web fetch, and finally our own fetch_page tool. What each step taught us, including a $0.20 bill."
+date: "2026-12-09"
+tags: ["AI", "LLM", "Web Search", "Go"]
+coverImage: "/blog/web-search-for-my-ai-coach/cover.svg"
+draft: true
+---
+
+Forged, the fitness app I'm building, has an AI coach that logs your meals. You tell it what you ate, and it works out the calories.
+
+One day an athlete told it they'd eaten two-thirds of a party-size bag of Lay's BBQ chips, and the coach couldn't give a number. It knew roughly what BBQ chips are per 100 grams, but not how big a party-size bag is, and without the pack size there's nothing to take two-thirds of.
+
+The answer was on the web. Getting the coach to find it, read it and trust it took six tries, from OpenRouter's built-in web search to a small fetch tool of our own.
+
+An AI agent wrote most of the code while I made the calls. So instead of writing this up myself, I interviewed the agent. Here's the conversation, lightly edited.
+
+![Six tries: an allow-list, OpenRouter's web search, native search on the chat endpoint, native search on the Messages endpoint, Anthropic's web_fetch, and our own fetch_page](/blog/web-search-for-my-ai-coach/journey.svg)
+
+## Try 1: An Allow-List
+
+**What was the first fix?**
+
+A fixed list of nutrition and retailer sites. The lookup searched only those and read the pack size from there.
+
+**Why didn't it last?**
+
+You called it "a duct-tape solution", and you were right. It could fix one product, but any snack that wasn't on those sites would fail the same way, and adding sites one at a time never ends. So we changed the rule: search any site, but never trust a page blindly.
+
+## Try 2: OpenRouter's Web Search
+
+**How did searching any site work?**
+
+The coach sends its model calls through OpenRouter, a router in front of many model providers. OpenRouter has a web search tool, so the lookup asked the model to use it. The model came back with the product name, its pack sizes (say, a 180 g pack and a 48 g bag), the numbers per 100 g, and the page it got them from.
+
+**And you trusted that?**
+
+No. The model's answer is a claim, not a fact. The search tool returns citations, and each one carries an excerpt of the page it actually read. The answer only counts if that excerpt:
+
+1. comes from the page the model named,
+2. names the product: the brand as a whole word, or a distinctive word of the dish, and
+3. shows the calories and two macros together in one block, per 100 g or per serving, the way a real label does.
+
+If any of those fail, the coach keeps its plain estimate and records why, like "page not this product". A wrong number is worse than a rough one. When several pages pass, the maker's own page wins over a retailer's, and a retailer's wins over a food database.
+
+![Three checks on the page excerpt: same page, right product, real label. Any failure keeps the estimate](/blog/web-search-for-my-ai-coach/page-check.svg)
+
+That check stayed the same through every try that followed. Only where the page text came from kept changing.
+
+**So what went wrong?**
+
+The bill. Soon after this reached testing, the coach started failing with HTTP 402, "Payment Required". The OpenRouter account had gone slightly negative, by about $0.20.
+
+That was a surprise, because you'd set up "bring your own key" (BYOK). The model runs on your own Anthropic key, and Anthropic bills you directly, so you expected OpenRouter to charge nothing. For the model calls, it nearly didn't: almost every call in the log was on your key. But the search ran on Exa, one of the search engines OpenRouter offers, and those searches were billed to OpenRouter credits, even though the model itself ran on your key.
+
+Reading the docs afterwards, there were a few more ways BYOK can still cost something:
+
+- **A platform fee.** BYOK is free up to a monthly allowance, then [OpenRouter charges 5%](https://openrouter.ai/pricing) of what the call would normally cost.
+- **Shared-capacity fallback.** [By default](https://openrouter.ai/docs/guides/overview/auth/byok), if your key fails, OpenRouter tries its own capacity instead, which is paid for with credits. A setting on each key turns this off.
+- **A negative balance.** OpenRouter's [docs](https://openrouter.ai/docs/api-reference/limits) say a negative balance can cause 402 errors, even for free models. In our case, it stopped the coach.
+
+None of this is hidden. It's all in the docs. I just hadn't read them asking "how could this cost money?"
+
+![BYOK runs the model on your own key, but a paid search tool, a fee past the allowance, shared-capacity fallback and a negative balance can still cost you](/blog/web-search-for-my-ai-coach/byok.svg)
+
+## Keeping the Router's Bill at Zero
+
+**What did you change?**
+
+You set one rule: OpenRouter must charge nothing, and a test must enforce it. A note in a doc wouldn't stop this from happening again. A test that fails the build would.
+
+So the search moved to OpenRouter's "native" engine: Anthropic's own web search, billed to your Anthropic key like the model is. And a guard in the client that talks to OpenRouter checks every request before it's sent:
+
+```go
+// Simplified. Runs before every request is sent.
+func checkNoCharge(req Request) error {
+	model := req.Model
+	if !strings.HasPrefix(model, "anthropic/") || strings.TrimSpace(model) != model {
+		return ErrWouldCharge // only models on my own key
+	}
+	if strings.HasSuffix(model, ":online") {
+		return ErrWouldCharge // this suffix turns on a paid web plugin
+	}
+	for _, tool := range req.Tools {
+		if tool.Type == "function" {
+			continue // my own tools, run by my server
+		}
+		nativeSearch := tool.Type == "openrouter:web_search" &&
+			tool.Engine == "native"
+		if nativeSearch {
+			continue // Anthropic's search, on my key
+		}
+		return ErrWouldCharge
+	}
+	return nil
+}
+```
+
+Every request also pins the provider, so OpenRouter can't send it anywhere else:
+
+```json
+"provider": { "only": ["anthropic"], "allow_fallbacks": false }
+```
+
+Any response that still reports a cost, or says it wasn't served on your key, is logged as an error. And 37 tests make sure a refused request never leaves: no HTTP call reaches the test server, and nothing is written to the log of model calls.
+
+![Every request passes the no-charge guard, then goes out pinned to Anthropic. A failed check is refused before sending; a charged response is logged as an error](/blog/web-search-for-my-ai-coach/guard.svg)
+
+**Did the guard work the first time?**
+
+Not quite. The first version skipped any tool whose type didn't start with `openrouter:`, assuming those were our own tools. A review found that a tool typed `web_search`, `OpenRouter:datetime` (wrong case) or an empty string would have slipped through. So the rule flipped from "skip what looks safe" to "allow only what's known to be safe", the way the code above reads now. Those cases are tests too.
+
+## Try 3: Native Search on the Chat Endpoint
+
+**The bill was fixed. Did the search still work?**
+
+We didn't know yet. OpenRouter documents page excerpts for Exa, but not for native search, and the page check depends on them. So we ran a live probe: the new code on a laptop, the real API and a throwaway in-memory database. Never production.
+
+Native search cost $0 on OpenRouter, as planned. But through OpenRouter's usual chat completions endpoint, it returned no citations and no page text at all. The page check had nothing to look at, so every lookup would have quietly fallen back to the plain estimate.
+
+**Why not switch back to Exa, or call Anthropic directly?**
+
+You asked both. Going back to Exa meant going back to the bill. Calling Anthropic directly would have worked, but you turned it down as a hard-coded shortcut. You wanted every model call to stay behind the router, and the lookup to stay easy to replace.
+
+## Try 4: The Same Search, in Anthropic's Format
+
+**So where did the page text come from?**
+
+It was already on OpenRouter. Besides chat completions, OpenRouter also serves Anthropic's own Messages format. There, the same native search returns the real blocks: search results, fetched pages with their text, and answers with citations.
+
+So the lookup moved to that endpoint. The no-charge guard now covers both, and the rest of the app talks to the lookup through one interface, without knowing which endpoint is behind it.
+
+![The same native search costs $0 on both endpoints, but only the Messages format returns page text to check](/blog/web-search-for-my-ai-coach/endpoints.svg)
+
+## Try 5: Anthropic's Web Fetch
+
+**Was a search snippet enough?**
+
+Not for a full nutrition table. So the first version on the new endpoint also gave the model Anthropic's web fetch tool, which reads a whole page. Live runs on the Thai product showed where it struggled:
+
+- `url_too_long`: Thai product addresses get long once the Thai characters are encoded.
+- `url_not_in_prior_context`: it only fetches an address that's already in the conversation, written exactly the same way.
+- `max_uses_exceeded`: it ran out of fetches.
+
+We patched around it. When Anthropic's fetch failed, our server fetched the page itself, through a careful fetcher: https only, public addresses checked at connect time, a few redirects, a short timeout and a size cap.
+
+Then a second problem showed up. Sometimes the model answered without naming a page at all, so there was nothing for our server to fetch. We were working around someone else's tool from the outside.
+
+## Try 6: Our Own fetch_page
+
+**So you built your own.**
+
+After you'd seen a system design for it, yes. The model now gets two tools: Anthropic's native web search, and our own `fetch_page`. Because `fetch_page` is a plain function tool that our server runs, the no-charge guard allows it, and Anthropic's fetch tool is now refused.
+
+![The model searches with Anthropic's search and reads pages through our own fetch_page tool; the verifier checks the exact text the model read](/blog/web-search-for-my-ai-coach/fetch-loop.svg)
+
+**What does owning it give you?**
+
+Control over every rule that used to be someone else's:
+
+- **It's short.** At most 4 model rounds and 2 page fetches, all under one deadline.
+- **Only pages the search found.** A requested address has to match a search result, and we fetch the search result's own address, not whatever the model typed. Long Thai addresses aren't a problem anymore. Asking for the same page twice hits a cache.
+- **One text for both.** The page text the model reads is exactly the text we verify, so the model is never judged on text it didn't see.
+- **Replayed byte for byte.** Each round's reply is sent back exactly as it arrived, because the search blocks carry encrypted content that has to match.
+- **A charge stops it.** If any round reports an OpenRouter cost, the loop ends.
+
+```go
+// Simplified.
+for round := 0; round < maxRounds; round++ {
+	resp, err := router.Messages(ctx, convo) // the guard runs in here
+	if err != nil || resp.ChargedByRouter() {
+		return keepEstimate()
+	}
+	convo.AppendRaw(resp.RawContent) // sent back byte for byte
+
+	call, wantsPage := resp.FetchPageCall()
+	if !wantsPage {
+		return verify(resp.Answer(), pages) // done reading
+	}
+	page, err := fetchFromSearchResults(call.URL, convo.SearchResults())
+	if err != nil {
+		convo.AppendToolError(call.ID, err)
+		continue
+	}
+	pages[page.URL] = page.Text                // the text we verify...
+	convo.AppendToolResult(call.ID, page.Text) // ...is the text the model reads
+}
+return keepEstimate()
+```
+
+Before building it, a small probe confirmed that a tool loop like this works through OpenRouter's Messages endpoint.
+
+## Owning the Tool Means Owning the Page
+
+**Did it work straight away?**
+
+No, and this is where most of the engineering went. Once the page text was ours, so was every way of getting it wrong.
+
+A live run fetched exactly the right page, the product's page on Open Food Facts, and still failed with "numbers not on page". The numbers were there. Our HTML-to-text step had kept the page's source whitespace, so every indented line of HTML became its own line of text. The nutrition table came out as about 3,000 tiny blocks, and none of them held the calories and two macros together.
+
+The fix was to lay out the text the way a browser does. Whitespace collapses, lines break only at block elements, and each table row becomes one line.
+
+![Before, the page's own line breaks split the label into about 3,000 tiny blocks. After, each table row is one line and the label is one block](/blog/web-search-for-my-ai-coach/page-text.svg)
+
+The review of the new renderer found real bugs. Valid HTML can leave out `</td>`, which glued cells into "Energy538 kcal". Minified pages glued text at block elements we hadn't listed, like `aside`. `colspan` and `rowspan` shifted the columns. We also threw hostile pages at it, like millions of empty cells, and every one ran in milliseconds.
+
+**Anything else on the page?**
+
+Two label traps:
+
+- **A heading in the middle.** Thai labels put a "% of daily value" heading (ร้อยละของปริมาณที่แนะนำต่อวัน) between the calories and the macros, splitting one label into two blocks. Now two blocks may join across one short title with no digits on it. The limit counts characters as well as words, because Thai doesn't put spaces between words.
+- **A column that isn't this bag.** Open Food Facts shows the average for the product's category next to its own numbers, with markers like "+9%". Copied by mistake, those numbers would agree with each other and pass the check, while describing salty snacks in general. So comparison columns are dropped while the page is turned into text, and neither the model nor the verifier sees them. A review stopped the first version from also dropping real UK and EU labels headed "Average values per 100 g".
+
+## The Result
+
+**So did it finally price the chips?**
+
+Yes. The final live run for Lay's Extra BBQ in Thailand searched twice, fetched two pages, and verified the label on Open Food Facts: 538 kcal, 7.7 g protein, 53.8 g carbs and 34.6 g fat per 100 g. It took 25 seconds and three model rounds.
+
+The page was for a small 20 g pack, not the party-size bag. That's fine by design. The numbers per 100 g are the same for every pack size, and the app asks the athlete to check the net weight on their own bag.
+
+**What did it cost?**
+
+OpenRouter: $0.00 on every round. Each response reported that it ran on your key with no OpenRouter cost. Anthropic: about 3 cents, of which about 2 cents was the search fee, roughly a cent per search.
+
+That's also why live tests are affordable. Scoped to one lookup, with an in-memory database and never production, a run costs about 3 cents.
+
+**Any last bug?**
+
+One, found by looking at the result rather than the tests. The saved product photo was Open Food Facts' logo, which the site uses as the share image when nobody has photographed a product. Images whose file names mark them as the site's own, like a logo or a placeholder, are now rejected.
+
+## What's Still Open
+
+- **Up to five searches per lookup.** Anthropic's search limit applies to each request, and the loop makes several. We accepted that and wrote it down.
+- **Paused turns aren't resumed.** If Anthropic pauses a long turn, the lookup keeps the plain estimate.
+- **The worst case is slow.** In theory, a lookup could take almost two minutes, and we haven't checked whether the hosting proxy allows that long.
+- **One setting on my side.** Set the key's shared-capacity fallback to "never", so a failing key fails instead of spending credits.
+
+## What I Learned
+
+1. **An allow-list is a stopgap, not a fix.** It fixes the case in front of you and fails on the next one.
+2. **Check what the model cites against the page itself.** The model's answer is a claim, not a fact.
+3. **"Bring your own key" can still bill the router.** Paid tools, platform fees and fallbacks all spend credits.
+4. **Turn a cost rule into a test.** A note gets forgotten. A test that fails the build doesn't.
+5. **"Allow only" beats "skip if safe".** A check that lists what's allowed fails closed when something unexpected shows up.
+6. **Probe the real API before building on the docs.** The same native search behaved completely differently on two endpoints.
+7. **When a vendor tool fights your use case, own the tool.** A small `fetch_page` of our own beat working around someone else's rules.
+8. **Owning the tool means owning the page.** Get whitespace or tables wrong, and the numbers are "not on the page" even when they are.
+9. **Live tests are cheap if you scope them.** About 3 cents a run, an in-memory database, and never production.
+
+Looking back, each try was right for what we knew at the time. The router's search was the quickest start, native search fixed the bill, and the Messages endpoint gave us the page. Our own tool was the step where we stopped bending around other people's rules and wrote the one we needed.
