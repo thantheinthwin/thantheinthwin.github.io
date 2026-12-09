@@ -1,0 +1,187 @@
+---
+title: "The $0.20 That Broke My Coach"
+subtitle: "Adding web search to my fitness app's food lookup, and the bill I didn't expect from “bring your own key”."
+description: "An interview with the AI agent that added web search to Forged's nutrition lookup: why an allow-list wasn't enough, how every page is checked before a number is trusted, and how a $0.20 negative balance led to a test that keeps the router's bill at zero."
+date: "2026-12-09"
+tags: ["AI", "LLM", "Cost", "Go"]
+coverImage: "/blog/web-search-without-a-surprise-bill/cover.svg"
+draft: true
+---
+
+Forged, the fitness app I'm building, has an AI coach that logs your meals. You tell it what you ate, and it works out the calories.
+
+One day an athlete told it they'd eaten two-thirds of a party-size bag of Lay's BBQ chips, and the coach couldn't give a number. Fixing that took a web search tool, a check on every page it reads, and an unexpected bill from a service I thought was charging me nothing.
+
+An AI agent wrote most of the code while I made the calls. So instead of writing it up myself, I interviewed the agent. Here's the conversation, lightly edited.
+
+## The Bug
+
+**Why couldn't the coach price a bag of chips?**
+
+The food estimator knew roughly what BBQ chips are per 100 grams. What it didn't know was how big a party-size bag is. "Two-thirds of a bag" is a portion, and without the pack size there's nothing to take two-thirds of. So the lookup failed, and the coach had no calorie number to give.
+
+**What was the first fix?**
+
+An allow-list. We searched a fixed list of nutrition and retailer sites for the product and read the pack size from there.
+
+**So why didn't it stay?**
+
+You called it "a duct-tape solution", and you were right. It fixed one product. The next snack that wasn't on those sites would fail in exactly the same way, and adding sites one at a time never ends. So we changed the rule: search any site, but never trust a page blindly.
+
+![Before: a fixed list of sites misses the product. After: search any site, check the page, then price it](/blog/web-search-without-a-surprise-bill/lookup.svg)
+
+## Searching Any Site, Safely
+
+**How does a lookup work now?**
+
+The lookup asks the model to use a web search tool. It comes back with the product name, its pack sizes (say, a 180 g pack and a 48 g bag), the numbers per 100 g, and the page it got them from.
+
+Then we check that answer before using it. The model's own claim isn't enough.
+
+**What do you check?**
+
+The search tool returns citations, and each one carries an excerpt of the page it actually read. The answer only counts if that excerpt:
+
+1. comes from the page the model named,
+2. names the product: the brand as a whole word, or a distinctive word of the dish, and
+3. shows the calories and two macros together in one block, per 100 g or per serving, the way a real label does.
+
+If any of those fail, the coach keeps its plain estimate and records why, for example "page not this product". A wrong number is worse than a rough one.
+
+![Three checks on the page excerpt: same page, right product, real label. Any failure keeps the estimate](/blog/web-search-without-a-surprise-bill/page-check.svg)
+
+**What if several pages pass?**
+
+The maker's own page wins over a retailer's, and a retailer's wins over a food database. There are rules for the pages themselves too: only plain public web addresses over https, with no raw IP addresses or lookalike characters in the name. A product photo is only kept if it comes from the page's own site or a maker's or retailer's page.
+
+**Does the athlete wait for all of this?**
+
+Usually not. The lookup often finishes inside the coach's reply, so the first meal card is already priced. If it finishes later, the card waits and is priced when the result lands.
+
+## The Bill
+
+**Then something broke.**
+
+Soon after the rebuild reached testing, the coach started failing with HTTP 402, "Payment Required". The OpenRouter account, the router the coach sends its model calls through, had gone slightly negative, by about $0.20.
+
+**Why was that a surprise?**
+
+Because you'd set up "bring your own key" (BYOK). The model runs on your own Anthropic key, and Anthropic bills you directly. You expected OpenRouter to charge nothing, and for the model calls it nearly didn't: almost every call in the log was on your key.
+
+**So where did the charge come from?**
+
+Mostly from the new feature. The web search we'd turned on ran through Exa, one of the search engines OpenRouter offers, and those searches were billed to OpenRouter credits, even though the model itself ran on your key. A few older calls to a different model provider added a little more.
+
+Reading the docs afterwards, there were a few more ways BYOK can still cost something:
+
+- **A platform fee.** BYOK is free up to a monthly allowance, then [OpenRouter charges 5%](https://openrouter.ai/pricing) of what the call would normally cost.
+- **Shared-capacity fallback.** [By default](https://openrouter.ai/docs/guides/overview/auth/byok), if your key fails, OpenRouter tries its own capacity instead, which is paid for with credits. A setting on each key turns this off.
+- **A negative balance.** OpenRouter's [docs](https://openrouter.ai/docs/api-reference/limits) say a negative balance can cause 402 errors, even for free models. In our case, it stopped the coach.
+
+None of this is hidden. It's all in the docs. I just hadn't read them with "how could this cost money?" in mind, and that's the lesson.
+
+![BYOK runs the model on your own key, but a paid search tool, a fee past the allowance, shared-capacity fallback and a negative balance can still cost you](/blog/web-search-without-a-surprise-bill/byok.svg)
+
+## Making "Charge Nothing" a Test
+
+**What did you change?**
+
+You set one rule: OpenRouter must charge nothing, and a test must enforce it. A note in a doc wouldn't have stopped this from happening again. A test that fails the build would.
+
+First, the search tool now uses the "native" engine, Anthropic's own web search, which bills to your Anthropic key like the model does.
+
+Then there's a guard in the client that talks to OpenRouter. Before any request is sent, it checks three things, and refuses the request if any fails:
+
+```go
+// Simplified. Runs before every request is sent.
+func checkNoCharge(req Request) error {
+	model := req.Model
+	if !strings.HasPrefix(model, "anthropic/") || strings.TrimSpace(model) != model {
+		return ErrWouldCharge // only models on my own key
+	}
+	if strings.HasSuffix(model, ":online") {
+		return ErrWouldCharge // this suffix turns on a paid web plugin
+	}
+	for _, tool := range req.Tools {
+		if tool.Type == "function" {
+			continue // my own tools, run by my server
+		}
+		nativeSearch := tool.Type == "openrouter:web_search" &&
+			tool.Engine == "native"
+		if nativeSearch {
+			continue // Anthropic's search, on my key
+		}
+		return ErrWouldCharge
+	}
+	return nil
+}
+```
+
+Every request also pins the provider, so OpenRouter can't send it anywhere else:
+
+```json
+"provider": { "only": ["anthropic"], "allow_fallbacks": false }
+```
+
+And in case something still slips past, any response that reports a cost, or says it wasn't served on your key, is logged as an error. The server also refuses to start if any model setting names a non-Anthropic model.
+
+![Every request passes the no-charge guard, then goes out pinned to Anthropic. A failed check is refused before sending; a charged response is logged as an error](/blog/web-search-without-a-surprise-bill/guard.svg)
+
+**How do you test that?**
+
+There are 37 tests. The most important ones check that a refused request never leaves the building: no HTTP call reaches the test server, and no row is written to the log of model calls.
+
+```go
+// Simplified.
+func TestRefusedRequestIsNeverSent(t *testing.T) {
+	server := newCountingServer(t)
+	client := newClient(server.URL)
+
+	_, err := client.Chat(ctx, Request{Model: "other-provider/some-model"})
+
+	require.ErrorIs(t, err, ErrWouldCharge)
+	require.Zero(t, server.Calls())     // nothing went out
+	require.Zero(t, ledger.Count(t))    // nothing was recorded
+}
+```
+
+Others check that the provider block is on both normal and streaming calls, that a provider block set by the caller gets overwritten, and that a charged response is logged.
+
+## What the Review Caught
+
+**Did the guard work the first time?**
+
+Not quite. A review found a way around it. The first version skipped any tool whose type didn't start with `openrouter:`, on the idea that those were our own tools and couldn't cost anything.
+
+But a tool typed `web_search`, `OpenRouter:datetime` (wrong case) or an empty string would have slipped through unchecked.
+
+**How was it fixed?**
+
+By flipping the rule. Instead of "skip what looks safe", it's "allow only what's known to be safe". A plain function tool is allowed. Native web search is allowed. Everything else is refused. Those bypass cases are now tests too.
+
+![The first version skipped anything that looked safe, so odd tool types slipped through. After review, only known-safe tools are allowed and the rest are refused](/blog/web-search-without-a-surprise-bill/allow-list.svg)
+
+**Anything else go wrong?**
+
+A test broke quietly. We have an end-to-end replay of the original chips message. It needs a database, so it skips on a laptop and only runs in CI. When the page check got stricter, the replay started failing: its fake search result had no page excerpt, so the new check rightly rejected it, and the bag was never priced.
+
+The fix was to give the fake citation a realistic label excerpt. Fakes have to look like what the real tool returns, or a stricter check fails for the wrong reason.
+
+## What's Still Open
+
+**Is it finished?**
+
+Not completely. Two things are left.
+
+- **Native excerpts are unconfirmed.** OpenRouter documents page excerpts for Exa, but doesn't say how long native search excerpts are. If they're short, the page check might reject good pages. One real search will settle it.
+- **A few settings on my side.** Turn off shared-capacity fallback on the key, clear the negative balance, and move one leftover non-Anthropic model setting.
+
+## What I Learned
+
+1. **An allow-list is a stopgap, not a fix.** It fixes the case in front of you and fails on the next one.
+2. **"Bring your own key" can still bill the router.** Paid tools, platform fees and fallbacks all spend credits. Read the pricing docs asking "how could this cost me?"
+3. **Turn a cost rule into a test.** A note gets forgotten. A test that fails the build doesn't.
+4. **Check what the model cites against the page itself.** The model's answer is a claim, not a fact.
+5. **"Allow only" beats "skip if safe".** A check that lists what's allowed fails closed when something unexpected shows up.
+
+The $0.20 was the cheapest lesson I've had in a while. It cost almost nothing, and it turned a cost rule I'd only assumed into one the build enforces.

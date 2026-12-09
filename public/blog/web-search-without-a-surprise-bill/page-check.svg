@@ -1,0 +1,71 @@
+<svg viewBox="0 0 728 380" width="728" height="380" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-magnifying-glass" viewBox="0 0 256 256"><g fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></g></symbol>
+    <symbol id="i-link" viewBox="0 0 256 256"><g fill="currentColor"><path d="M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z"/></g></symbol>
+    <symbol id="i-tag" viewBox="0 0 256 256"><g fill="currentColor"><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></g></symbol>
+    <symbol id="i-barcode" viewBox="0 0 256 256"><g fill="currentColor"><path d="M232,48V88a8,8,0,0,1-16,0V56H184a8,8,0,0,1,0-16h40A8,8,0,0,1,232,48ZM72,200H40V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16Zm152-40a8,8,0,0,0-8,8v32H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,224,160ZM32,96a8,8,0,0,0,8-8V56H72a8,8,0,0,0,0-16H32a8,8,0,0,0-8,8V88A8,8,0,0,0,32,96ZM80,80a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,80,80Zm104,88V88a8,8,0,0,0-16,0v80a8,8,0,0,0,16,0ZM144,80a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,144,80Zm-32,0a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,112,80Z"/></g></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 256 256"><g fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></g></symbol>
+    <symbol id="i-warning" viewBox="0 0 256 256"><g fill="currentColor"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></g></symbol>
+    <symbol id="i-factory" viewBox="0 0 256 256"><g fill="currentColor"><path d="M116,176a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h28A8,8,0,0,1,116,176Zm60-8H148a8,8,0,0,0,0,16h28a8,8,0,0,0,0-16Zm64,48a8,8,0,0,1-8,8H24a8,8,0,0,1,0-16h8V88a8,8,0,0,1,12.8-6.4L96,120V88a8,8,0,0,1,12.8-6.4l38.74,29.05L159.1,29.74A16.08,16.08,0,0,1,174.94,16h18.12A16.08,16.08,0,0,1,208.9,29.74l15,105.13s.08.78.08,1.13v72h8A8,8,0,0,1,240,216Zm-77.86-94.4,8.53,6.4h36.11L193.06,32H174.94ZM48,208H208V144H168a8,8,0,0,1-4.8-1.6l-14.4-10.8,0,0L112,104v32a8,8,0,0,1-12.8,6.4L48,104Z"/></g></symbol>
+    <symbol id="i-storefront" viewBox="0 0 256 256"><g fill="currentColor"><path d="M232,96a7.89,7.89,0,0,0-.3-2.2L217.35,43.6A16.07,16.07,0,0,0,202,32H54A16.07,16.07,0,0,0,38.65,43.6L24.31,93.8A7.89,7.89,0,0,0,24,96h0v16a40,40,0,0,0,16,32v72a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V144a40,40,0,0,0,16-32V96ZM54,48H202l11.42,40H42.61Zm50,56h48v8a24,24,0,0,1-48,0Zm-16,0v8a24,24,0,0,1-35.12,21.26,7.88,7.88,0,0,0-1.82-1.06A24,24,0,0,1,40,112v-8ZM200,208H56V151.2a40.57,40.57,0,0,0,8,.8,40,40,0,0,0,32-16,40,40,0,0,0,64,0,40,40,0,0,0,32,16,40.57,40.57,0,0,0,8-.8Zm4.93-75.8a8.08,8.08,0,0,0-1.8,1.05A24,24,0,0,1,168,112v-8h48v8A24,24,0,0,1,204.93,132.2Z"/></g></symbol>
+    <symbol id="i-database" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></g></symbol>
+  </defs>
+  <rect width="728" height="380" rx="14" fill="#0e0e10"/>
+  <rect width="728" height="380" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="727" height="379" rx="14" fill="none" stroke="#202024"/>
+  <rect x="32" y="32" width="190" height="128" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-magnifying-glass" x="46" y="49" width="20" height="20" color="#a5b4fc"/>
+  <text x="74" y="65" font-size="15" font-weight="600" fill="#f4f4f5">Search result</text>
+  <text x="46" y="88" font-size="13" fill="#a1a1aa">the model's answer:</text>
+  <text x="46" y="106" font-size="13" fill="#a1a1aa">pack sizes, per 100 g,</text>
+  <text x="46" y="124" font-size="13" fill="#a1a1aa">and a source page</text>
+  <text x="32" y="196" font-size="12" fill="#8b8b94">Each citation carries</text>
+  <text x="32" y="214" font-size="12" fill="#8b8b94">an excerpt of the page</text>
+  <text x="32" y="232" font-size="12" fill="#8b8b94">the search tool read.</text>
+  <rect x="262" y="32" width="236" height="76" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-link" x="276" y="49" width="20" height="20" color="#a5b4fc"/>
+  <text x="304" y="65" font-size="15" font-weight="600" fill="#f4f4f5">1. Same page</text>
+  <text x="276" y="88" font-size="13" fill="#a1a1aa">from the page the model named</text>
+  <rect x="262" y="124" width="236" height="76" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-tag" x="276" y="141" width="20" height="20" color="#a5b4fc"/>
+  <text x="304" y="157" font-size="15" font-weight="600" fill="#f4f4f5">2. Right product</text>
+  <text x="276" y="180" font-size="13" fill="#a1a1aa">names the brand or the dish</text>
+  <rect x="262" y="216" width="236" height="76" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-barcode" x="276" y="233" width="20" height="20" color="#a5b4fc"/>
+  <text x="304" y="249" font-size="15" font-weight="600" fill="#f4f4f5">3. Real label</text>
+  <text x="276" y="272" font-size="13" fill="#a1a1aa">kcal + 2 macros in one block</text>
+  <polyline points="222,96 256,70" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="380,108 380,118" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="380,200 380,210" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="498,254 546,254" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="522" y="246" font-size="11" fill="#8b8b94" text-anchor="middle">all</text>
+  <rect x="552" y="212" width="144" height="84" rx="9" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7"/>
+  <use href="#i-check-circle" x="566" y="229" width="20" height="20" color="#86efac"/>
+  <text x="594" y="245" font-size="15" font-weight="600" fill="#f4f4f5">Use it</text>
+  <text x="566" y="268" font-size="13" fill="#86efac">price the food</text>
+  <polyline points="498,70 546,70" fill="none" stroke="#63636b" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="522" y="62" font-size="11" fill="#8b8b94" text-anchor="middle">any no</text>
+  <rect x="552" y="28" width="144" height="100" rx="9" fill="#e0a85a" stroke="#e0a85a" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7"/>
+  <use href="#i-warning" x="566" y="45" width="20" height="20" color="#f2c27b"/>
+  <text x="594" y="61" font-size="15" font-weight="600" fill="#f4f4f5">Keep estimate</text>
+  <text x="566" y="84" font-size="13" fill="#f2c27b">with a reason:</text>
+  <text x="566" y="102" font-size="13" fill="#f2c27b">“page not this</text>
+  <text x="566" y="120" font-size="13" fill="#f2c27b">product”</text>
+  <rect x="32" y="316" width="664" height="44" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="48" y="343" font-size="13" font-weight="600" fill="#f4f4f5">Several pages pass?</text>
+  <use href="#i-factory" x="210" y="328" width="18" height="18" color="#a5b4fc"/>
+  <text x="234" y="343" font-size="13" fill="#f4f4f5">Maker</text>
+  <text x="290" y="343" font-size="13" fill="#8b8b94">&gt;</text>
+  <use href="#i-storefront" x="308" y="328" width="18" height="18" color="#a5b4fc"/>
+  <text x="332" y="343" font-size="13" fill="#f4f4f5">Retailer</text>
+  <text x="404" y="343" font-size="13" fill="#8b8b94">&gt;</text>
+  <use href="#i-database" x="422" y="328" width="18" height="18" color="#a5b4fc"/>
+  <text x="446" y="343" font-size="13" fill="#f4f4f5">Food database</text>
+</svg>
