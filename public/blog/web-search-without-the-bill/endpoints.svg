@@ -1,0 +1,47 @@
+<svg viewBox="0 0 728 300" width="728" height="300" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-magnifying-glass" viewBox="0 0 256 256"><g fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></g></symbol>
+    <symbol id="i-plug" viewBox="0 0 256 256"><g fill="currentColor"><path d="M237.66,66.34a8,8,0,0,0-11.32,0L192,100.69,155.31,64l34.35-34.34a8,8,0,1,0-11.32-11.32L144,52.69,117.66,26.34a8,8,0,0,0-11.32,11.32L112.69,44l-53,53a40,40,0,0,0,0,56.57l15.71,15.71L26.34,218.34a8,8,0,0,0,11.32,11.32l49.09-49.09,15.71,15.71a40,40,0,0,0,56.57,0l53-53,6.34,6.35a8,8,0,0,0,11.32-11.32L203.31,112l34.35-34.34A8,8,0,0,0,237.66,66.34ZM147.72,185a24,24,0,0,1-33.95,0L71,142.23a24,24,0,0,1,0-33.95l53-53L200.69,132Z"/></g></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 256 256"><g fill="currentColor"><path d="M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></g></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 256 256"><g fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></g></symbol>
+  </defs>
+  <rect width="728" height="300" rx="14" fill="#0e0e10"/>
+  <rect width="728" height="300" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="727" height="299" rx="14" fill="none" stroke="#202024"/>
+  <rect x="32" y="102" width="180" height="96" rx="9" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
+  <use href="#i-magnifying-glass" x="46" y="119" width="20" height="20" color="#f4f4f5"/>
+  <text x="74" y="135" font-size="15" font-weight="600" fill="#f4f4f5">Native search</text>
+  <text x="46" y="158" font-size="13" fill="#a1a1aa">on my Anthropic key,</text>
+  <text x="46" y="176" font-size="13" fill="#a1a1aa">$0 on OpenRouter</text>
+  <polyline points="212,140 230,140 230,84 250,84" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="212,160 230,160 230,216 250,216" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="256" y="40" width="200" height="88" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-plug" x="270" y="57" width="20" height="20" color="#a5b4fc"/>
+  <text x="298" y="73" font-size="15" font-weight="600" fill="#f4f4f5">Chat completions</text>
+  <text x="270" y="96" font-size="13" fill="#a1a1aa">OpenRouter's usual</text>
+  <text x="270" y="114" font-size="13" fill="#a1a1aa">endpoint</text>
+  <polyline points="456,84 484,84" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="490" y="40" width="206" height="88" rx="9" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7"/>
+  <use href="#i-x-circle" x="504" y="57" width="20" height="20" color="#fda4af"/>
+  <text x="532" y="73" font-size="15" font-weight="600" fill="#f4f4f5">Nothing to check</text>
+  <text x="504" y="96" font-size="13" fill="#fda4af">no citations,</text>
+  <text x="504" y="114" font-size="13" fill="#fda4af">no page text</text>
+  <rect x="256" y="172" width="200" height="88" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-plug" x="270" y="189" width="20" height="20" color="#a5b4fc"/>
+  <text x="298" y="205" font-size="15" font-weight="600" fill="#f4f4f5">Messages</text>
+  <text x="270" y="228" font-size="13" fill="#a1a1aa">Anthropic's format,</text>
+  <text x="270" y="246" font-size="13" fill="#a1a1aa">also on OpenRouter</text>
+  <polyline points="456,216 484,216" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="490" y="172" width="206" height="88" rx="9" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7"/>
+  <use href="#i-check-circle" x="504" y="189" width="20" height="20" color="#86efac"/>
+  <text x="532" y="205" font-size="15" font-weight="600" fill="#f4f4f5">Page text</text>
+  <text x="504" y="228" font-size="13" fill="#86efac">search results, fetched</text>
+  <text x="504" y="246" font-size="13" fill="#86efac">pages and citations</text>
+</svg>
