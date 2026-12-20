@@ -5,6 +5,8 @@ import About from "../components/Sections/About";
 import Experience from "../components/Sections/Experience";
 import Skills from "../components/Sections/Skills";
 import Projects from "../components/Sections/Projects";
+import Education from "../components/Sections/Education";
+import Languages from "../components/Sections/Languages";
 import Blogs from "@/components/SideBar/Blogs";
 import CoffeeChat from "@/components/SideBar/CoffeeChat";
 import type { PostMeta } from "@/lib/blog";
@@ -21,6 +23,8 @@ export default function HomePage({ posts }: { posts: PostMeta[] }) {
       <CoffeeChat />
     </div>,
     <Skills key="skills" id="skills" />,
+    <Education key="education" id="education" />,
+    <Languages key="languages" id="languages" />,
   ];
 
   return (

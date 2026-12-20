@@ -11,7 +11,7 @@ interface Profile {
 
 const profile: Profile = {
   name: "Thant Hein Thwin",
-  title: "Staff Software Engineer",
+  title: "Lead Full Stack & AI Engineer",
   email: "thantheinthwin.dev@gmail.com",
   avatar: "/profile.webp",
 };

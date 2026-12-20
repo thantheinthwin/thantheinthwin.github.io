@@ -5,7 +5,7 @@ export const AvailabilityStatus: React.FC = () => {
         <span className="absolute inline-flex h-3 w-3 rounded-full bg-green-400 opacity-75 animate-ping"></span>
         <span className="relative inline-flex w-2 h-2 bg-green-500 rounded-full"></span>
       </div>
-      <span>Available for work</span>
+      <span>Open to work. Based in Bangkok, open to relocation.</span>
     </div>
   );
 };

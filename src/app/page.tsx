@@ -6,9 +6,9 @@ import Blogs from "@/components/SideBar/Blogs";
 export async function generateMetadata() {
   return {
     // absolute: the name leads here, so the layout's "· Name" template is skipped
-    title: { absolute: "Thant Hein Thwin · Staff Software Engineer" },
+    title: { absolute: "Thant Hein Thwin · Lead Full Stack & AI Engineer" },
     description:
-      "Portfolio of Thant Hein Thwin, a Staff Software Engineer building production web, mobile and AI platforms with TypeScript, React, Node.js, Python, Golang and AWS",
+      "Portfolio of Thant Hein Thwin, a Lead Full Stack & AI Engineer building production web, mobile and AI platforms with TypeScript, React, Node.js, Python, Golang and AWS",
   };
 }
 
