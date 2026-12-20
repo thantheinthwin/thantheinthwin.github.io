@@ -3,6 +3,8 @@ import { Download } from "lucide-react";
 export type Section =
   | "about"
   | "skills"
+  | "education"
+  | "languages"
   | "experience"
   | "projects"
   | "blogs"

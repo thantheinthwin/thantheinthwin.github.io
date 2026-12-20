@@ -3,9 +3,9 @@ export default function StructuredData() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Thant Hein Thwin",
-    jobTitle: "Staff Software Engineer",
+    jobTitle: "Lead Full Stack & AI Engineer",
     description:
-      "Portfolio of Thant Hein Thwin, a Staff Software Engineer building production web, mobile and AI platforms with TypeScript, React, Node.js, Python, Golang and AWS",
+      "Portfolio of Thant Hein Thwin, a Lead Full Stack & AI Engineer building production web, mobile and AI platforms with TypeScript, React, Node.js, Python, Golang and AWS",
     url: "https://thantheinthwin.vercel.app",
     image: "https://thantheinthwin.vercel.app/profile.webp",
     sameAs: [

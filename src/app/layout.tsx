@@ -27,15 +27,15 @@ export const metadata: Metadata = {
   // every page's title ends with the name, so search results and tabs say
   // whose site it is; the home page sets its own full title
   title: {
-    default: "Thant Hein Thwin · Staff Software Engineer",
+    default: "Thant Hein Thwin · Lead Full Stack & AI Engineer",
     template: "%s · Thant Hein Thwin",
   },
   description:
-    "Portfolio of Thant Hein Thwin, a Staff Software Engineer building production web, mobile and AI platforms with TypeScript, React, Node.js, Python, Golang and AWS",
+    "Portfolio of Thant Hein Thwin, a Lead Full Stack & AI Engineer building production web, mobile and AI platforms with TypeScript, React, Node.js, Python, Golang and AWS",
   manifest: "/manifest.json",
   keywords: [
     "Thant Hein Thwin",
-    "Staff Software Engineer",
+    "Lead Full Stack & AI Engineer",
     "AI Engineering",
     "TypeScript",
     "Python",
@@ -69,9 +69,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://thantheinthwin.vercel.app",
     siteName: "Thant Hein Thwin Portfolio",
-    title: "Thant Hein Thwin · Staff Software Engineer",
+    title: "Thant Hein Thwin · Lead Full Stack & AI Engineer",
     description:
-      "Portfolio of Thant Hein Thwin, a Staff Software Engineer building production web, mobile and AI platforms with TypeScript, React, Node.js, Python, Golang and AWS",
+      "Portfolio of Thant Hein Thwin, a Lead Full Stack & AI Engineer building production web, mobile and AI platforms with TypeScript, React, Node.js, Python, Golang and AWS",
   },
   alternates: {
     canonical: "https://thantheinthwin.vercel.app",
