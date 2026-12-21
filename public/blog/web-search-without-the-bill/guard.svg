@@ -1,0 +1,56 @@
+<svg viewBox="0 0 728 360" width="728" height="360" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-robot" viewBox="0 0 256 256"><g fill="currentColor"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></g></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 256 256"><g fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 256 256"><g fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 256 256"><g fill="currentColor"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z"/></g></symbol>
+    <symbol id="i-prohibit" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.56,87.56,0,0,1-20.41,56.28L71.72,60.4A88,88,0,0,1,216,128ZM40,128A87.56,87.56,0,0,1,60.41,71.72L184.28,195.6A88,88,0,0,1,40,128Z"/></g></symbol>
+    <symbol id="i-warning" viewBox="0 0 256 256"><g fill="currentColor"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></g></symbol>
+  </defs>
+  <rect width="728" height="360" rx="14" fill="#0e0e10"/>
+  <rect width="728" height="360" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="727" height="359" rx="14" fill="none" stroke="#202024"/>
+  <rect x="32" y="40" width="150" height="84" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-robot" x="46" y="57" width="20" height="20" color="#a5b4fc"/>
+  <text x="74" y="73" font-size="15" font-weight="600" fill="#f4f4f5">Coach</text>
+  <text x="46" y="96" font-size="13" fill="#a1a1aa">any request</text>
+  <text x="46" y="114" font-size="13" fill="#a1a1aa">to the router</text>
+  <polyline points="182,82 206,82" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="212" y="24" width="240" height="150" rx="9" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
+  <use href="#i-shield-check" x="226" y="41" width="20" height="20" color="#f4f4f5"/>
+  <text x="254" y="57" font-size="15" font-weight="600" fill="#f4f4f5">No-charge guard</text>
+  <use href="#i-check" x="228" y="74" width="14" height="14" color="#86efac"/>
+  <text x="250" y="86" font-size="13" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">model is anthropic/…</text>
+  <use href="#i-check" x="228" y="96" width="14" height="14" color="#86efac"/>
+  <text x="250" y="108" font-size="13" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">no :online suffix</text>
+  <use href="#i-check" x="228" y="118" width="14" height="14" color="#86efac"/>
+  <text x="250" y="130" font-size="13" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">every tool is a function,</text>
+  <text x="250" y="152" font-size="13" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">or native web search</text>
+  <polyline points="452,82 476,82" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="482" y="40" width="214" height="84" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-lock" x="496" y="57" width="20" height="20" color="#a5b4fc"/>
+  <text x="524" y="73" font-size="15" font-weight="600" fill="#f4f4f5">Pinned provider</text>
+  <text x="496" y="96" font-size="13" fill="#a1a1aa">only Anthropic,</text>
+  <text x="496" y="114" font-size="13" fill="#a1a1aa">no fallbacks</text>
+  <polyline points="332,174 332,214" fill="none" stroke="#63636b" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="342" y="198" font-size="12" fill="#8b8b94">any check fails</text>
+  <rect x="212" y="220" width="240" height="100" rx="9" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7"/>
+  <use href="#i-prohibit" x="226" y="237" width="20" height="20" color="#fda4af"/>
+  <text x="254" y="253" font-size="15" font-weight="600" fill="#f4f4f5">Refused</text>
+  <text x="226" y="276" font-size="13" fill="#fda4af">before anything is sent:</text>
+  <text x="226" y="294" font-size="13" fill="#fda4af">no HTTP call, no ledger row</text>
+  <polyline points="589,124 589,214" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="599" y="174" font-size="12" fill="#8b8b94">response</text>
+  <rect x="482" y="220" width="214" height="100" rx="9" fill="#e0a85a" stroke="#e0a85a" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7"/>
+  <use href="#i-warning" x="496" y="237" width="20" height="20" color="#f2c27b"/>
+  <text x="524" y="253" font-size="15" font-weight="600" fill="#f4f4f5">Still charged?</text>
+  <text x="496" y="276" font-size="13" fill="#f2c27b">a cost or a non-BYOK</text>
+  <text x="496" y="294" font-size="13" fill="#f2c27b">call is logged as an error</text>
+</svg>

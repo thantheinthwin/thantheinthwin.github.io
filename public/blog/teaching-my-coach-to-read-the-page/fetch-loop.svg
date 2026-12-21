@@ -1,0 +1,59 @@
+<svg viewBox="0 0 728 372" width="728" height="372" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-robot" viewBox="0 0 256 256"><g fill="currentColor"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></g></symbol>
+    <symbol id="i-magnifying-glass" viewBox="0 0 256 256"><g fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></g></symbol>
+    <symbol id="i-file-text" viewBox="0 0 256 256"><g fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></g></symbol>
+    <symbol id="i-prohibit" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.56,87.56,0,0,1-20.41,56.28L71.72,60.4A88,88,0,0,1,216,128ZM40,128A87.56,87.56,0,0,1,60.41,71.72L184.28,195.6A88,88,0,0,1,40,128Z"/></g></symbol>
+    <symbol id="i-seal-check" viewBox="0 0 256 256"><g fill="currentColor"><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z"/></g></symbol>
+  </defs>
+  <rect width="728" height="372" rx="14" fill="#0e0e10"/>
+  <rect width="728" height="372" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="727" height="371" rx="14" fill="none" stroke="#202024"/>
+  <rect x="32" y="104" width="170" height="96" rx="9" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
+  <use href="#i-robot" x="46" y="121" width="20" height="20" color="#f4f4f5"/>
+  <text x="74" y="137" font-size="15" font-weight="600" fill="#f4f4f5">Model</text>
+  <text x="46" y="160" font-size="13" fill="#a1a1aa">searches, then</text>
+  <text x="46" y="178" font-size="13" fill="#a1a1aa">asks for a page</text>
+  <polyline points="202,136 226,136 226,84 250,84" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="202,168 226,168 226,220 250,220" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="256" y="40" width="200" height="88" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-magnifying-glass" x="270" y="57" width="20" height="20" color="#a5b4fc"/>
+  <text x="298" y="73" font-size="15" font-weight="600" fill="#f4f4f5">web_search</text>
+  <text x="270" y="96" font-size="13" fill="#a1a1aa">Anthropic's search,</text>
+  <text x="270" y="114" font-size="13" fill="#a1a1aa">on my key</text>
+  <rect x="256" y="176" width="190" height="88" rx="9" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
+  <use href="#i-file-text" x="270" y="193" width="20" height="20" color="#f4f4f5"/>
+  <text x="298" y="209" font-size="15" font-weight="600" fill="#f4f4f5">fetch_page</text>
+  <text x="270" y="232" font-size="13" fill="#a1a1aa">my own tool, run</text>
+  <text x="270" y="250" font-size="13" fill="#a1a1aa">by my server</text>
+  <rect x="504" y="40" width="192" height="88" rx="9" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7" stroke-dasharray="5 4"/>
+  <use href="#i-prohibit" x="518" y="57" width="20" height="20" color="#fda4af"/>
+  <text x="546" y="73" font-size="15" font-weight="600" fill="#f4f4f5">web_fetch</text>
+  <text x="518" y="96" font-size="13" fill="#fda4af">Anthropic's fetch:</text>
+  <text x="518" y="114" font-size="13" fill="#fda4af">refused by the guard</text>
+  <polyline points="446,220 498,220" fill="none" stroke="#63636b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="472" y="210" font-size="11" fill="#8b8b94" text-anchor="middle">same text</text>
+  <rect x="504" y="176" width="192" height="88" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-seal-check" x="518" y="193" width="20" height="20" color="#a5b4fc"/>
+  <text x="546" y="209" font-size="15" font-weight="600" fill="#f4f4f5">Verifier</text>
+  <text x="518" y="232" font-size="13" fill="#a1a1aa">checks the exact</text>
+  <text x="518" y="250" font-size="13" fill="#a1a1aa">text the model read</text>
+  <rect x="32" y="292" width="664" height="52" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <rect x="46" y="307" width="84" height="22" rx="11" fill="#818cf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="88" y="322" font-size="12" font-weight="500" fill="#a5b4fc" text-anchor="middle">≤ 4 rounds</text>
+  <rect x="138" y="307" width="90.4" height="22" rx="11" fill="#818cf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="183.2" y="322" font-size="12" font-weight="500" fill="#a5b4fc" text-anchor="middle">≤ 2 fetches</text>
+  <rect x="236.4" y="307" width="96.80000000000001" height="22" rx="11" fill="#818cf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="284.8" y="322" font-size="12" font-weight="500" fill="#a5b4fc" text-anchor="middle">one deadline</text>
+  <rect x="341.20000000000005" y="307" width="192.8" height="22" rx="11" fill="#818cf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="437.6" y="322" font-size="12" font-weight="500" fill="#a5b4fc" text-anchor="middle">only pages the search found</text>
+  <rect x="542" y="307" width="128.8" height="22" rx="11" fill="#818cf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="606.4" y="322" font-size="12" font-weight="500" fill="#a5b4fc" text-anchor="middle">a charge stops it</text>
+</svg>
