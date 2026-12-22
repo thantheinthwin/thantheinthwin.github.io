@@ -101,14 +101,6 @@ I tried the delayed version anyway and said no. I could feel the lag between my 
 
 What shipped is designed around the gap: a highlight fades in the instant your finger lands, finished before the gap begins, and the tab and screen change together in one frame.
 
-## Two More Bugs
-
-**One in someone else's code.** Screens now fade into each other, but on a tab's first visit, the old screen vanished mid-fade. The agent's first fix was a guess, and it undid it before it shipped. Then it read the navigation library's source and found the library itself snapping the old screen away. The fix was a ten-line patch, plus a check that fails the build if an update ever drops it.
-
-**One in my photos.** I sent the agent two photos: buttons drawn on top of a pop-up sheet that should have covered them. Android had removed layers it thought it didn't need, and the buttons climbed above the sheet. One style on the app's frame fixed it, and a test now taps where that button sits while a sheet is open. It failed without the fix, exactly like my photo, and passed with it.
-
-![Before: a button climbs above the pop-up sheet. After: the app's frame is one layer, and sheets stay on top.](/blog/measure-before-you-animate/layers.svg)
-
 ## What's Still Open
 
 The chat improved the most, including at idle, where its UI-thread work fell from 5.7 to 1.3 seconds per 8. Two tabs didn't improve on the UI thread, and I don't know why yet. One tab still takes 0.6 to 0.7 seconds of JavaScript to return to. The pulsing dot still keeps the phone drawing.
