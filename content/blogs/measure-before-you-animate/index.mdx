@@ -38,6 +38,8 @@ A phone has a few places where time goes, so the agent measured each one:
 
 One honest gap: we never measured how hard the graphics chip (GPU) was working. Android has a "GPU rendering" graph, and I did look at it, but despite its name it shows how long each frame takes, not how busy the GPU is.
 
+![The layers every frame passes through, and the CPU time each one used](/blog/measure-before-you-animate/stack.svg)
+
 ## Problem One: The Glass
 
 The redesign gave the header and tab bar a frosted-glass look: four live blur layers, three in the header and one always on in the tab bar.
