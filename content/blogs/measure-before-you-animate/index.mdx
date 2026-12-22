@@ -73,15 +73,21 @@ This is the part I enjoyed most: a list of suspects, crossed off one at a time.
 3. **Something always drawing?** With nothing moving, three tabs drew about 310 frames every 5 seconds, and two drew none. The three that drew were exactly the ones with a small pulsing status dot. That's a match, not proof: we never turned off only the dot to test it.
 4. **My suspect: loops in the code, or a missing data library?** JavaScript was nearly silent at idle, so no loops. A data library wouldn't stop a rebuild. Both ruled out. But it did turn up two tabs reloading data on every visit.
 5. **The obvious fix:** keep every tab alive instead of rebuilding it. The flash disappeared.
-6. **The surprise:** the chat still took about 1.1 seconds to appear. Rebuilding wasn't most of the cost. Memory rose to 714 MB with five tabs alive.
+6. **The surprise:** the chat still took about 1.1 seconds to appear. Rebuilding wasn't most of the cost. And with five tabs alive, memory went up.
 7. **A profile of the JavaScript:** 300 to 400 ms went to updating the chat's 1,300 views, 125 to 206 ms to the tab component the agent had picked for the fix, and 50 to 124 ms to checking all five tabs.
 8. **A partial dead end:** replacing that tab component removed its cost, but the total barely moved, from 1,095 to 1,059 ms.
 9. **The real culprit:** a temporary logging build showed every switch drawing the new screen **three times**. A compiler that's meant to prevent repeated work had silently skipped four of the five tabs, because of one code pattern it doesn't support. The agent had earlier told me this was already handled because the compiler was on. It wasn't.
 10. **The fix that moved the number:** stop the repeated drawing, and make the chat draw only the messages on screen. Switching to the chat dropped from about 1.1 seconds to about 0.3, and it appears in under half a second, with the latest message.
 
-![Before and after: JavaScript per switch, time until the chat appears, worst frames, idle UI work and memory](/blog/measure-before-you-animate/results.svg)
+![Before and after: JavaScript per switch, time until the chat appears, worst frames and idle UI work](/blog/measure-before-you-animate/results.svg)
 
-Memory ended at 612 MB with all five tabs alive, about the same as the original app with only one. So keeping tabs alive didn't end up costing memory.
+### Five Tabs for Less Than the Price of One
+
+Memory is the result I'm happiest with. The original app held about 675 MB with **one** tab alive. The final build holds 612 MB with **all five**.
+
+It didn't start that way. Keeping five tabs alive first pushed memory up to 714 MB, which is the price you'd expect. The later fixes brought it back down, to below where it started. One of them made the chat build only the messages on or near the screen: the chat alone used to need about 1,300 views, and now all five tabs together need about 1,700.
+
+![Memory at three stages: one tab alive at about 675 MB, five tabs alive at 714 MB, and five tabs alive at 612 MB](/blog/measure-before-you-animate/memory.svg)
 
 ## The Animation I Couldn't Have
 

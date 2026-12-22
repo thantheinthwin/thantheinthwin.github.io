@@ -1,0 +1,70 @@
+<svg viewBox="0 0 960 470" width="960" height="470" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-house" viewBox="0 0 256 256"><g fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></g></symbol>
+    <symbol id="i-calendar-blank" viewBox="0 0 256 256"><g fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></g></symbol>
+    <symbol id="i-chat-circle" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></g></symbol>
+    <symbol id="i-fork-knife" viewBox="0 0 256 256"><g fill="currentColor"><path d="M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></g></symbol>
+    <symbol id="i-clock-counter-clockwise" viewBox="0 0 256 256"><g fill="currentColor"><path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z"/></g></symbol>
+  </defs>
+  <rect width="960" height="470" rx="14" fill="#0e0e10"/>
+  <rect width="960" height="470" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="959" height="469" rx="14" fill="none" stroke="#202024"/>
+  <text x="40" y="54" font-size="20" font-weight="700" fill="#f4f4f5">Five tabs alive, in less memory than one used to take</text>
+  <text x="40" y="80" font-size="13" fill="#8b8b94">Whole app, on a 2017 Galaxy S8+ with 4 GB of RAM</text>
+  <rect x="40" y="108" width="880" height="94" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="62" y="148" font-size="16" font-weight="600" fill="#f4f4f5">Original app</text>
+  <text x="62" y="170" font-size="13" fill="#a1a1aa">1 tab alive, the rest thrown away</text>
+  <rect x="306" y="136" width="38" height="38" rx="9" fill="none" stroke="#2e2e34" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <use href="#i-house" x="315" y="145" width="20" height="20" color="#3f3f46"/>
+  <rect x="352" y="136" width="38" height="38" rx="9" fill="none" stroke="#2e2e34" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <use href="#i-calendar-blank" x="361" y="145" width="20" height="20" color="#3f3f46"/>
+  <rect x="398" y="136" width="38" height="38" rx="9" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-chat-circle" x="407" y="145" width="20" height="20" color="#fda4af"/>
+  <rect x="444" y="136" width="38" height="38" rx="9" fill="none" stroke="#2e2e34" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <use href="#i-fork-knife" x="453" y="145" width="20" height="20" color="#3f3f46"/>
+  <rect x="490" y="136" width="38" height="38" rx="9" fill="none" stroke="#2e2e34" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <use href="#i-clock-counter-clockwise" x="499" y="145" width="20" height="20" color="#3f3f46"/>
+  <rect x="560" y="132" width="217.43697478991598" height="22" rx="5" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.18" stroke-opacity="0.7"/>
+  <text x="789.436974789916" y="148" font-size="15" font-weight="700" fill="#fda4af">668–681 MB</text>
+  <text x="560" y="176" font-size="13" fill="#a1a1aa">1,296 views, for the chat alone</text>
+  <rect x="40" y="216" width="880" height="94" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="62" y="256" font-size="16" font-weight="600" fill="#f4f4f5">Tabs kept alive, first try</text>
+  <text x="62" y="278" font-size="13" fill="#a1a1aa">5 tabs alive, but heavier</text>
+  <rect x="306" y="244" width="38" height="38" rx="9" fill="#e0a85a" stroke="#e0a85a" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-house" x="315" y="253" width="20" height="20" color="#f2c27b"/>
+  <rect x="352" y="244" width="38" height="38" rx="9" fill="#e0a85a" stroke="#e0a85a" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-calendar-blank" x="361" y="253" width="20" height="20" color="#f2c27b"/>
+  <rect x="398" y="244" width="38" height="38" rx="9" fill="#e0a85a" stroke="#e0a85a" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-chat-circle" x="407" y="253" width="20" height="20" color="#f2c27b"/>
+  <rect x="444" y="244" width="38" height="38" rx="9" fill="#e0a85a" stroke="#e0a85a" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-fork-knife" x="453" y="253" width="20" height="20" color="#f2c27b"/>
+  <rect x="490" y="244" width="38" height="38" rx="9" fill="#e0a85a" stroke="#e0a85a" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-clock-counter-clockwise" x="499" y="253" width="20" height="20" color="#f2c27b"/>
+  <rect x="560" y="240" width="230" height="22" rx="5" fill="#e0a85a" stroke="#e0a85a" stroke-width="1.5" fill-opacity="0.18" stroke-opacity="0.7"/>
+  <text x="802" y="256" font-size="15" font-weight="700" fill="#f2c27b">714 MB</text>
+  <text x="560" y="284" font-size="13" fill="#a1a1aa">2,584 views, for all five</text>
+  <rect x="40" y="324" width="880" height="94" rx="12" fill="#1c1c21" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="62" y="364" font-size="16" font-weight="600" fill="#f4f4f5">Final build</text>
+  <text x="62" y="386" font-size="13" fill="#a1a1aa">5 tabs alive, and lighter</text>
+  <rect x="306" y="352" width="38" height="38" rx="9" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-house" x="315" y="361" width="20" height="20" color="#86efac"/>
+  <rect x="352" y="352" width="38" height="38" rx="9" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-calendar-blank" x="361" y="361" width="20" height="20" color="#86efac"/>
+  <rect x="398" y="352" width="38" height="38" rx="9" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-chat-circle" x="407" y="361" width="20" height="20" color="#86efac"/>
+  <rect x="444" y="352" width="38" height="38" rx="9" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-fork-knife" x="453" y="361" width="20" height="20" color="#86efac"/>
+  <rect x="490" y="352" width="38" height="38" rx="9" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.16" stroke-opacity="0.8"/>
+  <use href="#i-clock-counter-clockwise" x="499" y="361" width="20" height="20" color="#86efac"/>
+  <rect x="560" y="348" width="197.14285714285714" height="22" rx="5" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.18" stroke-opacity="0.7"/>
+  <text x="769.1428571428571" y="364" font-size="15" font-weight="700" fill="#86efac">612 MB</text>
+  <text x="560" y="392" font-size="13" fill="#a1a1aa">1,693 views, for all five</text>
+  <text x="40" y="450" font-size="12" fill="#8b8b94">Memory shifts a little between runs. Views are the on-screen pieces Android has to keep track of.</text>
+</svg>
