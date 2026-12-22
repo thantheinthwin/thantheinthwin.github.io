@@ -12,27 +12,27 @@
   <rect width="960" height="440" rx="14" fill="#0e0e10"/>
   <rect width="960" height="440" rx="14" fill="url(#dots)"/>
   <rect x="0.5" y="0.5" width="959" height="439" rx="14" fill="none" stroke="#202024"/>
-  <text x="40" y="50" font-size="18" font-weight="700" fill="#f4f4f5">Galaxy S8+, release build: before and after</text>
-  <text x="40" y="106" font-size="15" font-weight="600" fill="#f4f4f5">JavaScript per switch</text>
-  <text x="40" y="126" font-size="13" fill="#8b8b94">Plan → Coach</text>
+  <text x="40" y="50" font-size="18" font-weight="700" fill="#f4f4f5">On a 2017 Galaxy S8+: before and after</text>
+  <text x="40" y="106" font-size="15" font-weight="600" fill="#f4f4f5">Busy per tab switch</text>
+  <text x="40" y="126" font-size="13" fill="#8b8b94">opening the chat</text>
   <rect x="300" y="90" width="460" height="22" rx="5" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.12" stroke-opacity="0.6"/>
-  <text x="770" y="106" font-size="13" font-weight="600" fill="#fda4af">1,059 ms</text>
+  <text x="770" y="106" font-size="13" font-weight="600" fill="#fda4af">1.06 s</text>
   <rect x="300" y="120" width="132.4834749763928" height="22" rx="5" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.15" stroke-opacity="0.7"/>
-  <text x="442.4834749763928" y="136" font-size="13" font-weight="600" fill="#86efac">~305 ms</text>
-  <text x="40" y="190" font-size="15" font-weight="600" fill="#f4f4f5">Coach on screen</text>
+  <text x="442.4834749763928" y="136" font-size="13" font-weight="600" fill="#86efac">~0.3 s</text>
+  <text x="40" y="190" font-size="15" font-weight="600" fill="#f4f4f5">Chat on screen</text>
   <text x="40" y="210" font-size="13" fill="#8b8b94">after the tap</text>
   <rect x="300" y="174" width="460" height="22" rx="5" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.12" stroke-opacity="0.6"/>
   <text x="770" y="190" font-size="13" font-weight="600" fill="#fda4af">~1.1 s, flickers</text>
   <rect x="300" y="204" width="204.9090909090909" height="22" rx="5" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.15" stroke-opacity="0.7"/>
-  <text x="514.9090909090909" y="220" font-size="13" font-weight="600" fill="#86efac">0.35–0.49 s</text>
-  <text x="40" y="274" font-size="15" font-weight="600" fill="#f4f4f5">Idle frames per 8 s</text>
-  <text x="40" y="294" font-size="13" fill="#8b8b94">Home screen</text>
+  <text x="514.9090909090909" y="220" font-size="13" font-weight="600" fill="#86efac">under 0.5 s</text>
+  <text x="40" y="274" font-size="15" font-weight="600" fill="#f4f4f5">Idle redraws, per 8 s</text>
+  <text x="40" y="294" font-size="13" fill="#8b8b94">nothing moving</text>
   <rect x="300" y="258" width="460" height="22" rx="5" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.12" stroke-opacity="0.6"/>
   <text x="770" y="274" font-size="13" font-weight="600" fill="#fda4af">489</text>
   <rect x="300" y="288" width="4" height="22" rx="5" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.15" stroke-opacity="0.7"/>
   <text x="314" y="304" font-size="13" font-weight="600" fill="#86efac">0</text>
-  <text x="40" y="358" font-size="15" font-weight="600" fill="#f4f4f5">Memory (PSS)</text>
-  <text x="40" y="378" font-size="13" fill="#8b8b94">the app process</text>
+  <text x="40" y="358" font-size="15" font-weight="600" fill="#f4f4f5">Memory</text>
+  <text x="40" y="378" font-size="13" fill="#8b8b94">the whole app</text>
   <rect x="300" y="342" width="460" height="22" rx="5" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.12" stroke-opacity="0.6"/>
   <text x="770" y="358" font-size="13" font-weight="600" fill="#fda4af">669 MB</text>
   <rect x="300" y="372" width="420.80717488789236" height="22" rx="5" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.15" stroke-opacity="0.7"/>

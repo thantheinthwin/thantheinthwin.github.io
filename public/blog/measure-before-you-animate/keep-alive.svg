@@ -30,20 +30,20 @@
   <rect x="168" y="120" width="40" height="22" rx="11" fill="#818cf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.5"/>
   <text x="188" y="135" font-size="12" font-weight="500" fill="#a5b4fc" text-anchor="middle">tap</text>
   <rect x="212" y="80" width="120" height="150" rx="14" fill="#e0a85a" stroke="#e0a85a" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7"/>
-  <text x="272" y="106" font-size="14" font-weight="600" fill="#f2c27b" text-anchor="middle">Coach</text>
+  <text x="272" y="106" font-size="14" font-weight="600" fill="#f2c27b" text-anchor="middle">Chat</text>
   <text x="272" y="128" font-size="12" fill="#f2c27b" text-anchor="middle">rebuilt</text>
   <text x="272" y="145" font-size="12" fill="#f2c27b" text-anchor="middle">old message first</text>
   <use href="#i-arrows-clockwise" x="258" y="178" width="28" height="28" color="#f2c27b"/>
-  <text x="40" y="270" font-size="14" fill="#a1a1aa">The store kept the data,</text>
-  <text x="40" y="290" font-size="14" fill="#a1a1aa">but every screen was thrown away</text>
-  <text x="40" y="310" font-size="14" fill="#a1a1aa">and built again on each tap.</text>
-  <rect x="40" y="340" width="200" height="22" rx="11" fill="#fb7185" fill-opacity="0.1" stroke="#fb7185" stroke-opacity="0.5"/>
-  <text x="140" y="355" font-size="12" font-weight="500" fill="#fda4af" text-anchor="middle">JS per switch: 1,059 ms</text>
-  <rect x="250" y="340" width="70" height="22" rx="11" fill="#fb7185" fill-opacity="0.1" stroke="#fb7185" stroke-opacity="0.5"/>
-  <text x="285" y="355" font-size="12" font-weight="500" fill="#fda4af" text-anchor="middle">flicker</text>
+  <text x="40" y="270" font-size="14" fill="#a1a1aa">The app kept the data,</text>
+  <text x="40" y="290" font-size="14" fill="#a1a1aa">but each tap threw a screen away</text>
+  <text x="40" y="310" font-size="14" fill="#a1a1aa">and built the next from scratch.</text>
+  <rect x="40" y="340" width="180" height="22" rx="11" fill="#fb7185" fill-opacity="0.1" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text x="130" y="355" font-size="12" font-weight="500" fill="#fda4af" text-anchor="middle">busy ~1 s per switch</text>
+  <rect x="230" y="340" width="70" height="22" rx="11" fill="#fb7185" fill-opacity="0.1" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text x="265" y="355" font-size="12" font-weight="500" fill="#fda4af" text-anchor="middle">flicker</text>
   <rect x="500" y="80" width="96" height="150" rx="14" fill="#17171b" stroke="#2e2e34" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.75"/>
   <use href="#i-house" x="534" y="104" width="28" height="28" color="#8b8b94"/>
-  <text x="548" y="158" font-size="14" font-weight="600" fill="#a1a1aa" text-anchor="middle">Today</text>
+  <text x="548" y="158" font-size="14" font-weight="600" fill="#a1a1aa" text-anchor="middle">Home</text>
   <text x="548" y="182" font-size="12" fill="#8b8b94" text-anchor="middle">paused</text>
   <use href="#i-pause" x="538" y="192" width="20" height="20" color="#8b8b94"/>
   <rect x="608" y="80" width="96" height="150" rx="14" fill="#17171b" stroke="#2e2e34" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.75"/>
@@ -53,19 +53,19 @@
   <use href="#i-pause" x="646" y="192" width="20" height="20" color="#8b8b94"/>
   <rect x="716" y="80" width="96" height="150" rx="14" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
   <use href="#i-chat-circle" x="750" y="104" width="28" height="28" color="#f4f4f5"/>
-  <text x="764" y="158" font-size="14" font-weight="600" fill="#f4f4f5" text-anchor="middle">Coach</text>
+  <text x="764" y="158" font-size="14" font-weight="600" fill="#f4f4f5" text-anchor="middle">Chat</text>
   <text x="764" y="182" font-size="12" fill="#86efac" text-anchor="middle">shown</text>
   <use href="#i-check-circle" x="754" y="192" width="20" height="20" color="#86efac"/>
   <rect x="824" y="80" width="96" height="150" rx="14" fill="#17171b" stroke="#2e2e34" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.75"/>
   <use href="#i-fork-knife" x="858" y="104" width="28" height="28" color="#8b8b94"/>
-  <text x="872" y="158" font-size="14" font-weight="600" fill="#a1a1aa" text-anchor="middle">Fuel</text>
+  <text x="872" y="158" font-size="14" font-weight="600" fill="#a1a1aa" text-anchor="middle">Food</text>
   <text x="872" y="182" font-size="12" fill="#8b8b94" text-anchor="middle">paused</text>
   <use href="#i-pause" x="862" y="192" width="20" height="20" color="#8b8b94"/>
-  <text x="500" y="270" font-size="14" fill="#a1a1aa">Hidden tabs sit in React's &lt;Activity&gt;:</text>
-  <text x="500" y="290" font-size="14" fill="#a1a1aa">they keep their state, but run no</text>
-  <text x="500" y="310" font-size="14" fill="#a1a1aa">effects or animations.</text>
-  <rect x="500" y="340" width="196" height="22" rx="11" fill="#4ade80" fill-opacity="0.1" stroke="#4ade80" stroke-opacity="0.5"/>
-  <text x="598" y="355" font-size="12" font-weight="500" fill="#86efac" text-anchor="middle">JS per switch: ~305 ms</text>
-  <rect x="706" y="340" width="124" height="22" rx="11" fill="#4ade80" fill-opacity="0.1" stroke="#4ade80" stroke-opacity="0.5"/>
-  <text x="768" y="355" font-size="12" font-weight="500" fill="#86efac" text-anchor="middle">latest message</text>
+  <text x="500" y="270" font-size="14" fill="#a1a1aa">Every tab stays alive once opened.</text>
+  <text x="500" y="290" font-size="14" fill="#a1a1aa">A hidden tab keeps its place,</text>
+  <text x="500" y="310" font-size="14" fill="#a1a1aa">but pauses until you come back.</text>
+  <rect x="500" y="340" width="186" height="22" rx="11" fill="#4ade80" fill-opacity="0.1" stroke="#4ade80" stroke-opacity="0.5"/>
+  <text x="593" y="355" font-size="12" font-weight="500" fill="#86efac" text-anchor="middle">busy ~0.3 s per switch</text>
+  <rect x="696" y="340" width="124" height="22" rx="11" fill="#4ade80" fill-opacity="0.1" stroke="#4ade80" stroke-opacity="0.5"/>
+  <text x="758" y="355" font-size="12" font-weight="500" fill="#86efac" text-anchor="middle">latest message</text>
 </svg>

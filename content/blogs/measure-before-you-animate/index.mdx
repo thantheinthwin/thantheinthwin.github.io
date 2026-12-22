@@ -1,125 +1,91 @@
 ---
 title: "Measure Before You Animate"
-subtitle: "Why switching tabs in my React Native app was slow and flickered, and why the smooth animation I asked for couldn't exist."
-description: "An interview with the AI agent that fixed tab switching in my React Native fitness app: profiling on a real phone, keeping tabs alive with React's Activity, a React Compiler that silently skipped screens, a navigator bug read from source, and a layering bug on Android."
+subtitle: "My app's tabs flickered. Fixing it took a real phone, an AI agent, an animation I couldn't have, and a bug hiding in someone else's code."
+description: "The story of fixing slow, flickering tab switches in my React Native app with an AI agent: measuring on a real phone, an animation the phone couldn't draw, a bug found by reading a library's source, and a layering bug I found in my own photos."
 date: "2026-12-21"
 tags: ["React Native", "Performance", "AI", "Mobile"]
 coverImage: "/blog/measure-before-you-animate/cover.svg"
 draft: true
 ---
 
-Switching tabs in Forged, my fitness app, felt janky. The worst part was the Coach tab: it flashed an older message for a moment before showing the latest one. I asked the AI agent working on the app for the cause, backed by real measurements, not guesses. Everything below was measured on my own phone, a Galaxy S8+ running Android 9, with release builds.
+I'm building a fitness app, and it has a row of tabs at the bottom, like most apps do. One of them is a chat with an AI coach.
 
-So I interviewed the agent about how it went.
+Switching tabs felt wrong. Not broken, just heavy. And every time I opened the chat, it showed an old message for a split second before jumping to the latest one. Once you notice a flicker like that, you can't stop seeing it.
 
-## Measuring First
+An AI agent writes most of the code for this app, so I asked it to find out why. I added one rule: no guesses. I wanted the cause measured, on my own phone.
 
-**How did you measure a tab switch?**
+## An Old Phone and No Guessing
 
-On the phone itself, in four ways. Hermes, the app's JavaScript engine, has a sampling profiler, so I added a temporary hook to a release build to start and stop it. That hook was never committed. Android reports how long each frame took to draw, so I parsed that for each switch. I read each thread's CPU time from the system, and I grabbed bursts of raw screenshots to see what was actually on screen, frame by frame.
+My test phone is a Galaxy S8+ from 2017. If the app feels smooth there, it'll feel smooth almost anywhere.
 
-**Anything that didn't work?**
+The agent spent the first part of the job just watching. It recorded how long each tab switch kept the phone busy, how many frames the screen drew, and took rapid screenshots to see exactly what appeared, frame by frame.
 
-Android's system tracer. I wanted it to capture a single switch, but the command that taps the screen from a computer starts a small Java program first, which delays the tap by about 450 ms. The trace kept missing the moment. So I switched to controlled experiments: change one thing, switch tabs, compare.
+Not everything worked. Its first plan was to record a trace of a single switch, but the way it tapped the screen from a computer added almost half a second of delay, and the trace kept missing the moment. So it switched to simpler experiments: change one thing, switch tabs, compare the numbers.
 
-## What Was Wrong
+## What It Found
 
-**What did the measurements show?**
+Three things, and I wouldn't have guessed any of them.
 
-Three problems.
+**Every tap threw a whole screen away.** The app remembered the data, but not the screens. Each switch destroyed the screen you were leaving and built the new one from scratch. The chat rebuilt itself from an older moment first, then caught up. That was the flicker.
 
-1. **Every switch destroyed the old screen and rebuilt the new one.** The data was cached in a store, but every screen's component tree was thrown away and built again. Coach rebuilt itself from older state first, then caught up. That was the flicker.
-2. **The React Compiler silently skipped most screens.** It can't compile a component with a `try … finally` block, so it leaves the whole component alone, with no error. Today, Plan, Fuel and History were never optimised, and each re-render rebuilt their whole tree.
-3. **Hidden work never stopped.** An idle Home screen drew about 489 frames every 8 seconds, with nothing moving.
+**A tool meant to speed things up had quietly skipped most of the app.** It hit one pattern it didn't support, gave up on those screens, and said nothing.
 
-![Before: each switch destroys and rebuilds the screen. After: tabs stay alive, and hidden ones pause.](/blog/measure-before-you-animate/keep-alive.svg)
+**The app was busy doing nothing.** On the home screen, with nothing moving, the phone was still redrawing hundreds of frames every few seconds.
 
-## Four Fixes
+![Before: each tap destroys a screen and rebuilds the next. After: every tab stays alive, and hidden ones pause.](/blog/measure-before-you-animate/keep-alive.svg)
 
-**What did you change?**
+The fixes followed from that. Tabs now stay alive once you've opened them, and a hidden tab simply pauses. The skipped screens now get the speed-up, and the build fails if one is ever skipped again. Hidden work stops when you can't see it. The chat only draws the messages on screen.
 
-Four things, in order:
+The numbers on that old phone:
 
-1. **Light the tapped tab first,** so the tab bar answers the finger before any screen work starts.
-2. **Keep tabs alive.** The tabs became a real bottom-tabs navigator, and each hidden tab sits inside React 19's `<Activity>`. A hidden tab keeps its state but runs no effects or animations. Coming back is showing a screen, not building one.
-3. **Cut re-renders.** The `try … finally` blocks moved into small helpers, so the compiler now compiles every screen, and a check fails the build if it ever skips one again. Stores keep equal data equal, so nothing re-renders for a copy of what it already had. Returning to a tab no longer refetches when the data is still fresh.
-4. **Virtualise the Coach chat,** so a long conversation draws only the messages on screen.
+![Before and after on a Galaxy S8+: work per switch, time until the chat appears, idle redraws, and memory](/blog/measure-before-you-animate/results.svg)
 
-Every logic change was written test-first, and a separate AI reviewer checked each one for UX, security, bugs and code quality.
-
-![Results on a Galaxy S8+: JavaScript per switch, time until Coach shows, idle frames, and memory, before and after](/blog/measure-before-you-animate/results.svg)
+The chat now appears in under half a second, showing the latest message, with no flicker.
 
 ## The Animation I Couldn't Have
 
-**Then I asked for motion.**
+With the app fast, I got ambitious. I asked for a little motion: when you tap a tab, a soft grey highlight glides over to it.
 
-You asked for a pressed state on the tabs and an ease-in-out glide: a grey tile sliding from the old tab to the new one. On the phone, it stuttered.
+On my phone, it stuttered. Every time.
 
-**Why?**
+The agent went back to its measurements, and the answer was blunt. During a switch, while the new screen is being prepared, the phone draws **no frames at all**, for up to a third of a second. My glide started right as that gap opened. You can't animate through frames that never get drawn.
 
-The measurements answered it. While a switch's JavaScript runs, Android's UI thread draws no frames at all, for 150 to 350 ms. A 220 ms glide that starts at the tap falls straight into that gap. No easing curve survives frames that never get drawn.
+So it tried a trick: hold the switch back until the glide finishes. The glide became perfectly smooth. I tried it on my phone and said no. I could feel the delay between my tap and the screen. A smooth animation isn't worth an app that feels slower.
 
-**Did you try to work around it?**
+![During a switch, the phone draws nothing. A glide falls into that gap; a quick fade on touch finishes before it.](/blog/measure-before-you-animate/frame-gap.svg)
 
-Yes. Delaying the switch by 230 ms, until the glide had finished, made the glide perfectly smooth. You tried it and turned it down, because you could feel the delay between your tap and the screen. You were right: a pretty animation isn't worth a slower app.
+What shipped instead was designed around the gap. A highlight fades in the moment your finger touches the tab, so fast that it's finished before the gap begins. Then the tab and the new screen change together, in the same frame. Nothing is asked to move while the phone can't draw.
 
-**So what shipped?**
+That was the lesson I liked most: design the motion around what the device can actually draw.
 
-A design that fits the frames the phone can draw. On finger-down, a press tile fades in over 70 ms, so it's finished before the gap starts. The active tab then snaps over in the same frame as the new screen. No motion is asked to happen in the gap.
+## The Bug in Someone Else's Code
 
-![The UI thread draws nothing while a switch's JavaScript runs. A 220 ms glide falls into the gap; a 70 ms press fade finishes before it.](/blog/measure-before-you-animate/frame-gap.svg)
+Next I wanted screens to fade softly into each other. It mostly worked, except the first time you visited a tab, the old screen vanished mid-fade instead of fading out.
 
-For screens, you picked a 240 ms crossfade with a small shift toward the tapped tab. That needed one more change: the old tab now stays visible until its fade ends, because `<Activity>` hid it instantly, leaving nothing to fade. Android's own stack fade is fixed at 150 ms and linear, and I told you so rather than pretending it matched.
+The agent's first fix was a guess, and it was wrong. It caught that itself and undid it before it shipped.
 
-## The Bug in the Library
+Then it did the slower, better thing: it opened the source of the navigation library the app uses and read it. The library was the one snapping the old screen away. A first visit triggered an extra refresh halfway through the fade, and by then the library had forgotten the old screen was still fading.
 
-**What broke next?**
+The real fix was ten lines, patched into the library, plus a check that fails the build if a future update ever drops the patch.
 
-On a tab's first visit, the screen you were leaving vanished mid-fade. My first fix was to ignore an early "transition ended" event. It was wrong, and I stopped and reverted it before it shipped.
+## The Bug in My Photos
 
-**How did you find the real cause?**
+Then I found one myself. I sent the agent two photos from my phone: a button from the top of a screen drawn over a pop-up sheet that should have covered it, and a floating workout bar sitting on top of another sheet.
 
-By reading the navigator's source, which ships with the app. The navigator restarts its animation on every re-render. A first visit causes a re-render mid-fade, and by then the navigator no longer counts the old tab as part of the transition, so it gives it a 0 ms animation. The library itself was snapping the old screen away.
+On Android, the app quietly removes layers it thinks are unnecessary, to save work. In doing so, it had let those buttons climb above the sheets. One style on the app's outer frame fixed it, by keeping everything inside the frame below the sheets.
 
-The real fix is a 10-line patch to the navigator, applied on every install, plus a check that fails the build if a future upgrade drops the patch.
+![Before: a button climbs above the pop-up sheet. After: the app's frame is one layer, and sheets stay on top.](/blog/measure-before-you-animate/layers.svg)
 
-## The Layering Bug You Found
+I asked the question I always ask now: what stops this coming back? The order of layers is now written down in one place and checked on every build. And there's a test that taps exactly where that button sits while a sheet is open. The agent ran it on my phone both ways. Without the fix, it failed exactly like my photo. With the fix, it passed.
 
-**I sent you photos.**
+## Not Quite Done
 
-Two of them. Fuel's DAY/WEEK switch drew over the Log Food sheet, and the floating workout bar drew over Coach's "Add to plan" sheet.
-
-**Why did that happen?**
-
-On Android, React Native's renderer removes wrapper views that only arrange their children, and moves those children up into the nearest view that sets its own layering. So the header's `zIndex` and the workout bar's shadow ended up competing directly with the bottom sheets, and winning. It's the same flattening that caused a crash in [an earlier post](/blogs/debugging-with-ai-agents-real-platform).
-
-The fix was one style on the app's frame, which makes it its own layer:
-
-```tsx
-// Simplified. The app's frame is its own layer,
-// so nothing inside it can draw above the bottom sheets.
-const styles = StyleSheet.create({
-  screen: { flex: 1, isolation: 'isolate' },
-});
-```
-
-![On Android, flattening lifts the header above the sheet. An isolated app frame keeps the order: sheets, then header and workout bar, then screens.](/blog/measure-before-you-animate/layers.svg)
-
-**And then I asked about regressions.**
-
-You asked whether anything stops this coming back, and what the layer order actually is. Now the order (sheets, then the header and workout bar, then screens) is declared in one place and checked on every build. An end-to-end test also taps where WEEK sits while a sheet is open. I ran it on your phone both ways: with the fix removed, it failed exactly like your photo; with the fix, it passed.
-
-## What's Still Slow
-
-**Is it done?**
-
-Not all of it. Returning to Fuel still costs 630 to 720 ms of JavaScript. Plan's pulsing dot redraws about 470 frames every 8 seconds while idle. And Fuel's DAY/WEEK fade drops frames, because each view is rebuilt when you switch.
+One tab is still slower than I'd like to return to, one has a small pulsing dot that keeps the phone redrawing, and one fade still drops frames. They're next.
 
 ## What I Learned
 
-1. **Measure on the real device first.** The cause was three problems, and none of them was the one I'd have guessed.
-2. **A cache isn't keep-alive.** The data was cached; the screens weren't. The flicker was a screen rebuilding.
-3. **Check that your compiler compiled.** It skipped four screens without a word. Now a skipped screen fails the build.
-4. **Design motion around the frames the device can draw.** An animation that lands in a gap of no frames will stutter, whatever its curve.
-5. **Read the library's source before patching around it.** My first fix guessed and was wrong; reading the code found a 10-line answer.
-6. **Prove a fix both ways.** A test that fails without the fix and passes with it is the one worth keeping.
+1. **Measure on the real device first.** The causes were three things I'd never have guessed.
+2. **Design motion around the frames the device can draw.** An animation that lands in a gap with no frames will stutter, whatever its curve.
+3. **Fast beats pretty.** A smooth animation wasn't worth a tap that felt late.
+4. **Read the source before patching around it.** The guess was wrong; reading the code found a ten-line answer.
+5. **Prove a fix both ways.** A test that fails without the fix and passes with it is the one worth keeping.

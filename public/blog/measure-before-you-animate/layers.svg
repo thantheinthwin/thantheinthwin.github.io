@@ -15,42 +15,42 @@
   <rect width="960" height="430" rx="14" fill="#0e0e10"/>
   <rect width="960" height="430" rx="14" fill="url(#dots)"/>
   <rect x="0.5" y="0.5" width="959" height="429" rx="14" fill="none" stroke="#202024"/>
-  <text x="40" y="50" font-size="18" font-weight="700" fill="#f4f4f5">Before: the header wins</text>
+  <text x="40" y="50" font-size="18" font-weight="700" fill="#f4f4f5">Before: a button climbs over the sheet</text>
   <text x="500" y="50" font-size="18" font-weight="700" fill="#f4f4f5">After: the app frame is one layer</text>
   <line x1="480" y1="30" x2="480" y2="400" stroke="#2e2e34" stroke-width="1"/>
   <rect x="40" y="80" width="400" height="60" rx="9" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7"/>
   <use href="#i-arrows-down-up" x="54" y="97" width="20" height="20" color="#fda4af"/>
-  <text x="82" y="113" font-size="15" font-weight="600" fill="#f4f4f5">DAY/WEEK switch</text>
-  <text x="426" y="114" font-size="13" fill="#fda4af" text-anchor="end">zIndex 10, lifted out</text>
+  <text x="82" y="113" font-size="15" font-weight="600" fill="#f4f4f5">A button at the top</text>
+  <text x="426" y="114" font-size="13" fill="#fda4af" text-anchor="end">climbed above</text>
   <rect x="40" y="154" width="400" height="60" rx="9" fill="#fb7185" stroke="#fb7185" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7"/>
   <use href="#i-barbell" x="54" y="171" width="20" height="20" color="#fda4af"/>
-  <text x="82" y="187" font-size="15" font-weight="600" fill="#f4f4f5">Workout bar</text>
-  <text x="426" y="188" font-size="13" fill="#fda4af" text-anchor="end">its shadow, lifted out</text>
+  <text x="82" y="187" font-size="15" font-weight="600" fill="#f4f4f5">Floating workout bar</text>
+  <text x="426" y="188" font-size="13" fill="#fda4af" text-anchor="end">climbed above</text>
   <rect x="40" y="228" width="400" height="60" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
   <use href="#i-rows" x="54" y="245" width="20" height="20" color="#a5b4fc"/>
-  <text x="82" y="261" font-size="15" font-weight="600" fill="#f4f4f5">Log Food sheet</text>
+  <text x="82" y="261" font-size="15" font-weight="600" fill="#f4f4f5">Pop-up sheet</text>
   <text x="426" y="262" font-size="13" fill="#a1a1aa" text-anchor="end">now underneath</text>
   <rect x="40" y="302" width="400" height="60" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
   <use href="#i-device-mobile" x="54" y="319" width="20" height="20" color="#a5b4fc"/>
   <text x="82" y="335" font-size="15" font-weight="600" fill="#f4f4f5">Screens</text>
   <text x="426" y="336" font-size="13" fill="#a1a1aa" text-anchor="end"></text>
-  <text x="40" y="395" font-size="13" fill="#a1a1aa">Android drops the wrappers in between, so the</text>
-  <text x="40" y="414" font-size="13" fill="#a1a1aa">header competes with the sheets directly.</text>
+  <text x="40" y="395" font-size="13" fill="#a1a1aa">Android removed layers it thought it didn't need,</text>
+  <text x="40" y="414" font-size="13" fill="#a1a1aa">and the buttons climbed above the sheet.</text>
   <rect x="500" y="80" width="400" height="60" rx="9" fill="#4ade80" stroke="#4ade80" stroke-width="1.5" fill-opacity="0.08" stroke-opacity="0.7"/>
   <use href="#i-rows" x="514" y="97" width="20" height="20" color="#86efac"/>
-  <text x="542" y="113" font-size="15" font-weight="600" fill="#f4f4f5">Bottom sheets</text>
+  <text x="542" y="113" font-size="15" font-weight="600" fill="#f4f4f5">Pop-up sheets</text>
   <text x="886" y="114" font-size="13" fill="#86efac" text-anchor="end">always on top</text>
   <rect x="500" y="154" width="400" height="60" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
   <use href="#i-arrows-down-up" x="514" y="171" width="20" height="20" color="#a5b4fc"/>
-  <text x="542" y="187" font-size="15" font-weight="600" fill="#f4f4f5">Header and workout bar</text>
+  <text x="542" y="187" font-size="15" font-weight="600" fill="#f4f4f5">Buttons and workout bar</text>
   <text x="886" y="188" font-size="13" fill="#a1a1aa" text-anchor="end">inside the frame</text>
   <rect x="500" y="228" width="400" height="60" rx="9" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
   <use href="#i-device-mobile" x="514" y="245" width="20" height="20" color="#a5b4fc"/>
   <text x="542" y="261" font-size="15" font-weight="600" fill="#f4f4f5">Screens</text>
   <text x="886" y="262" font-size="13" fill="#a1a1aa" text-anchor="end">inside the frame</text>
   <rect x="492" y="146" width="416" height="148" rx="12" fill="none" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="6 5" fill-opacity="0"/>
-  <rect x="700" y="304" width="160" height="22" rx="11" fill="#818cf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.5"/>
-  <text x="780" y="319" font-size="12" font-weight="500" fill="#a5b4fc" text-anchor="middle">isolation: 'isolate'</text>
+  <rect x="700" y="304" width="170" height="22" rx="11" fill="#818cf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="785" y="319" font-size="12" font-weight="500" fill="#a5b4fc" text-anchor="middle">one style on the frame</text>
   <text x="500" y="395" font-size="13" fill="#a1a1aa">Declared once, checked on every build, and</text>
   <text x="500" y="414" font-size="13" fill="#a1a1aa">tested on the phone, with and without the fix.</text>
 </svg>
