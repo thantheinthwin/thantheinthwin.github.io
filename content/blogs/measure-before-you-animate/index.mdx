@@ -101,10 +101,6 @@ I tried the delayed version anyway and said no. I could feel the lag between my 
 
 What shipped is designed around the gap: a highlight fades in the instant your finger lands, finished before the gap begins, and the tab and screen change together in one frame.
 
-## What's Still Open
-
-The chat improved the most, including at idle, where its UI-thread work fell from 5.7 to 1.3 seconds per 8. Two tabs didn't improve on the UI thread, and I don't know why yet. One tab still takes 0.6 to 0.7 seconds of JavaScript to return to. The pulsing dot still keeps the phone drawing.
-
 ## What I Learned
 
 1. **Measure every part, and admit what you didn't.** We measured frames, CPU per thread and memory, but never the GPU, so the post doesn't claim anything about it.
