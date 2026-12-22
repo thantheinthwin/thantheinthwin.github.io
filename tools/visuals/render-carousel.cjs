@@ -9,7 +9,7 @@ const { chromium } = require("playwright");
   for (let i = 0; i < slides.length; i++) {
     await slides[i].screenshot({ path: `${dir}/slide-${String(i + 1).padStart(2, "0")}.png` });
   }
-  await p.pdf({ path: dir + "/web-search-carousel.pdf", width: "1080px", height: "1350px", printBackground: true });
+  await p.pdf({ path: `${dir}/${process.argv[3] || "carousel"}.pdf`, width: "1080px", height: "1350px", printBackground: true });
   console.log("fonts:", await p.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family).filter((v, i, a) => a.indexOf(v) === i).join(", ")));
   await b.close();
 })();

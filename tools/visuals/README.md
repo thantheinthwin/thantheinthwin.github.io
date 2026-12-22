@@ -8,7 +8,7 @@ Scripts that draw the blog diagrams, post covers and LinkedIn carousels. They ar
 cd tools/visuals && npm i
 node post-measure-before-you-animate.mjs ../../public/blog/measure-before-you-animate
 node render-png.cjs <folder>            # every .svg in the folder -> .png (covers need a cover.png too)
-node carousel-web-search.mjs <out> && node render-carousel.cjs <out>   # 1080x1350 PNGs + PDF
+node carousel-web-search.mjs <out> && node render-carousel.cjs <out> <pdf-name>   # 1080x1350 PNGs + PDF; <out> must be an absolute path
 ```
 
 Rendering needs Playwright. `post-web-search.mjs` writes both parts' images into one folder, with the covers as `cover-1` and `cover-2`; copy each to its post.
@@ -19,7 +19,9 @@ Rendering needs Playwright. `post-web-search.mjs` writes both parts' images into
 | `lib-iso.mjs` | the isometric kit in the ISO-GLOW look: `iso()` (box, plate, TOP/FRONT/SIDE planes), title, before/after table, licence comments |
 | `post-measure-before-you-animate.mjs` | phones (blur, animation gap), timers (results), key board (suspects), towers (CPU), server racks (memory), layer stack, cover |
 | `post-web-search.mjs` | journey, page check, guard, endpoints, fetch loop, page text, two covers |
-| `carousel-web-search.mjs` | the scrapbook LinkedIn carousel |
+| `lib-carousel.mjs` | the scrapbook kit: phone, tape, stickers, handwritten notes, and the 1080x1350 page |
+| `carousel-web-search.mjs` | LinkedIn carousel for the web search series |
+| `carousel-measure.mjs` | LinkedIn carousel for "Measure Before You Animate": stopwatches, gauges, crossed-out suspects |
 
 ## Style
 
