@@ -1,0 +1,6 @@
+{
+  "name": "visuals",
+  "private": true,
+  "description": "Scripts that draw the blog diagrams, covers and LinkedIn carousels. Not part of the site build.",
+  "dependencies": { "@phosphor-icons/core": "^2.1.1" }
+}
