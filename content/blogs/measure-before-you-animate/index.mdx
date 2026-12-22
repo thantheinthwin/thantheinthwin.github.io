@@ -36,13 +36,17 @@ A phone has a few places where time goes, so the agent measured each one:
 - **CPU per thread:** the app does its work on separate threads. The **JavaScript thread** runs the app's logic. The **UI thread** is Android laying out and drawing the screen's views. The **render thread** prepares the drawing for the graphics chip.
 - **Memory:** how much RAM the app held.
 
-One honest gap: we never measured the graphics chip (GPU) itself. Everything below about drawing comes from frame times and from the CPU time spent preparing frames.
+One honest gap: we never measured how hard the graphics chip (GPU) was working. Android has a "GPU rendering" graph, and I did look at it, but despite its name it shows how long each frame takes, not how busy the GPU is.
 
 ## Problem One: The Glass
 
 The redesign gave the header and tab bar a frosted-glass look: four live blur layers, three in the header and one always on in the tab bar.
 
-On older Android versions, I'd expected that effect to fall back to a cheap, plain tint. It didn't. The blur library fell back to an old method that blurred on the **CPU, before every single frame**, for all four layers.
+The GPU was the first suspect. Blur is graphics work, so the agent guessed the GPU was choking on it. I turned on Android's GPU rendering graph and watched the coloured bars jump, but moving bars aren't an answer. We needed numbers.
+
+Android also gives similar frame timings as text, and those pointed somewhere else. Out of about 1,070 frames, about 980 were slow on the **UI thread**. That's CPU work, not GPU work.
+
+The blur library's code explained it. On older Android versions, I'd expected the glass to fall back to a cheap, plain tint. Instead it fell back to an old method that blurred on the **CPU, before every single frame**, for all four layers.
 
 The agent tested it fairly: the same scripted scroll and tab routine, on the redesign with the blur and without it.
 
@@ -103,7 +107,7 @@ What shipped is designed around the gap: a highlight fades in the instant your f
 
 ## What I Learned
 
-1. **Measure every part, and admit what you didn't.** We measured frames, CPU per thread and memory, but never the GPU, so the post doesn't claim anything about it.
+1. **Measure every part, and admit what you didn't.** We measured frames, CPU per thread and memory, but never the GPU's load. The timings pointed at the CPU; they didn't clear the GPU.
 2. **A symptom can have two causes.** The blur made every frame slow. The tabs were slow for a different reason.
 3. **Cross suspects off with evidence.** Old data, loops and a missing library all sounded plausible. The numbers ruled each one out.
 4. **The obvious fix isn't always the big one.** Keeping tabs alive cured the flash but barely touched the delay. Only a profile showed where the time went.
