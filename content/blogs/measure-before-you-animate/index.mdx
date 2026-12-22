@@ -74,7 +74,7 @@ The fixes didn't help every screen equally. Two of the five still take about as 
 
 This is the part I enjoyed most: a list of suspects, crossed off one at a time.
 
-![Each suspect, what was measured, and whether it was ruled in or out](/blog/measure-before-you-animate/suspects.svg)
+![The eight suspects and the verdict on each one](/blog/measure-before-you-animate/suspects.svg)
 
 1. **Old data?** The chat's messages were already in memory and correct. Rapid screenshots showed the chat starting at the top of the conversation and jumping to the end a quarter of a second later. So it wasn't old data. It was the chat being **rebuilt from scratch**, scrolled to the top.
 2. **Rebuilding?** Yes. Every tap destroyed the screen you left and built the new one. The chat built about 1,300 views each time, against about 350 for a simpler tab. Its first frame came 1.3 seconds after the tap.
