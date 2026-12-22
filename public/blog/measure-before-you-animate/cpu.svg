@@ -18,7 +18,7 @@
   @keyframes pass{0%,24%,100%{opacity:0}9%,14%{opacity:1}}
   @media (prefers-reduced-motion:reduce){.p,.g{animation:none}}
 </style>
-  <text x="36" y="52" font-size="24" font-weight="700" fill="#f4f4f5">CPU time after switching to each tab</text>
+  <text x="36" y="52" font-size="24" font-weight="700" fill="#f4f4f5">CPU time after switching to each screen</text>
   <text x="36" y="82" font-size="17" fill="#a1a1aa">First 3 seconds. Left tower: original app. Right: final build.</text>
   <g opacity=".62">
   <path d="M32,338.04379562043795 L61,352.54379562043795 V494.5 L32,480 Z" fill="#0e0e10"/><path d="M32,338.04379562043795 L61,352.54379562043795 V494.5 L32,480 Z" fill="#e0a85a" fill-opacity=".4"/><path d="M90,338.04379562043795 L61,352.54379562043795 V494.5 L90,480 Z" fill="#0e0e10"/><path d="M90,338.04379562043795 L61,352.54379562043795 V494.5 L90,480 Z" fill="#e0a85a" fill-opacity=".22"/>
@@ -36,7 +36,7 @@
   <path class="g" style="animation-delay:0.25s" d="M123,269.44160583941607 L152,283.94160583941607 L123,298.44160583941607 L94,283.94160583941607 Z" fill="#818cf8" fill-opacity=".45"/>
   </g>
   <text x="123" y="259.44160583941607" font-size="17" font-weight="700" fill="#f4f4f5" text-anchor="middle">2.0 s</text>
-  <text x="92" y="528" font-size="19" font-weight="600" fill="#f4f4f5" text-anchor="middle">Tab 1</text>
+  <text x="92" y="528" font-size="19" font-weight="600" fill="#f4f4f5" text-anchor="middle">Screen 1</text>
   <g opacity=".62">
   <path d="M176,330.10218978102193 L205,344.60218978102193 V494.5 L176,480 Z" fill="#0e0e10"/><path d="M176,330.10218978102193 L205,344.60218978102193 V494.5 L176,480 Z" fill="#e0a85a" fill-opacity=".4"/><path d="M234,330.10218978102193 L205,344.60218978102193 V494.5 L234,480 Z" fill="#0e0e10"/><path d="M234,330.10218978102193 L205,344.60218978102193 V494.5 L234,480 Z" fill="#e0a85a" fill-opacity=".22"/>
   <path d="M205,315.60218978102193 L234,330.10218978102193 L205,344.60218978102193 L176,330.10218978102193 Z" fill="#131317"/><path d="M205,315.60218978102193 L234,330.10218978102193 L205,344.60218978102193 L176,330.10218978102193 Z" fill="#e0a85a" fill-opacity=".16" stroke="#e0a85a" stroke-opacity=".9" stroke-width="1.5" stroke-linejoin="round"/>
@@ -53,7 +53,7 @@
   <path class="g" style="animation-delay:0.75s" d="M267,266.463503649635 L296,280.963503649635 L267,295.463503649635 L238,280.963503649635 Z" fill="#818cf8" fill-opacity=".45"/>
   </g>
   <text x="267" y="256.463503649635" font-size="17" font-weight="700" fill="#f4f4f5" text-anchor="middle">2.0 s</text>
-  <text x="236" y="528" font-size="19" font-weight="600" fill="#f4f4f5" text-anchor="middle">Tab 2</text>
+  <text x="236" y="528" font-size="19" font-weight="600" fill="#f4f4f5" text-anchor="middle">Screen 2</text>
   <g opacity=".62">
   <path d="M320,261.1094890510949 L349,275.6094890510949 V494.5 L320,480 Z" fill="#0e0e10"/><path d="M320,261.1094890510949 L349,275.6094890510949 V494.5 L320,480 Z" fill="#e0a85a" fill-opacity=".4"/><path d="M378,261.1094890510949 L349,275.6094890510949 V494.5 L378,480 Z" fill="#0e0e10"/><path d="M378,261.1094890510949 L349,275.6094890510949 V494.5 L378,480 Z" fill="#e0a85a" fill-opacity=".22"/>
   <path d="M349,246.6094890510949 L378,261.1094890510949 L349,275.6094890510949 L320,261.1094890510949 Z" fill="#131317"/><path d="M349,246.6094890510949 L378,261.1094890510949 L349,275.6094890510949 L320,261.1094890510949 Z" fill="#e0a85a" fill-opacity=".16" stroke="#e0a85a" stroke-opacity=".9" stroke-width="1.5" stroke-linejoin="round"/>
@@ -70,7 +70,7 @@
   <path class="g" style="animation-delay:1.25s" d="M411,291.28102189781026 L440,305.78102189781026 L411,320.28102189781026 L382,305.78102189781026 Z" fill="#818cf8" fill-opacity=".45"/>
   </g>
   <text x="411" y="281.28102189781026" font-size="17" font-weight="700" fill="#f4f4f5" text-anchor="middle">1.8 s</text>
-  <text x="380" y="528" font-size="19" font-weight="600" fill="#f4f4f5" text-anchor="middle">Tab 3</text>
+  <text x="380" y="528" font-size="19" font-weight="600" fill="#f4f4f5" text-anchor="middle">Screen 3</text>
   <text x="380" y="550" font-size="16" fill="#a1a1aa" text-anchor="middle">the chat</text>
   <g opacity=".62">
   <path d="M464,383.2116788321168 L493,397.7116788321168 V494.5 L464,480 Z" fill="#0e0e10"/><path d="M464,383.2116788321168 L493,397.7116788321168 V494.5 L464,480 Z" fill="#e0a85a" fill-opacity=".4"/><path d="M522,383.2116788321168 L493,397.7116788321168 V494.5 L522,480 Z" fill="#0e0e10"/><path d="M522,383.2116788321168 L493,397.7116788321168 V494.5 L522,480 Z" fill="#e0a85a" fill-opacity=".22"/>
@@ -88,7 +88,7 @@
   <path class="g" style="animation-delay:1.75s" d="M555,337.9379562043796 L584,352.4379562043796 L555,366.9379562043796 L526,352.4379562043796 Z" fill="#818cf8" fill-opacity=".45"/>
   </g>
   <text x="555" y="327.9379562043796" font-size="17" font-weight="700" fill="#f4f4f5" text-anchor="middle">1.3 s</text>
-  <text x="524" y="528" font-size="19" font-weight="600" fill="#f4f4f5" text-anchor="middle">Tab 4</text>
+  <text x="524" y="528" font-size="19" font-weight="600" fill="#f4f4f5" text-anchor="middle">Screen 4</text>
   <g opacity=".62">
   <path d="M608,350.94890510948903 L637,365.44890510948903 V494.5 L608,480 Z" fill="#0e0e10"/><path d="M608,350.94890510948903 L637,365.44890510948903 V494.5 L608,480 Z" fill="#e0a85a" fill-opacity=".4"/><path d="M666,350.94890510948903 L637,365.44890510948903 V494.5 L666,480 Z" fill="#0e0e10"/><path d="M666,350.94890510948903 L637,365.44890510948903 V494.5 L666,480 Z" fill="#e0a85a" fill-opacity=".22"/>
   <path d="M637,336.44890510948903 L666,350.94890510948903 L637,365.44890510948903 L608,350.94890510948903 Z" fill="#131317"/><path d="M637,336.44890510948903 L666,350.94890510948903 L637,365.44890510948903 L608,350.94890510948903 Z" fill="#e0a85a" fill-opacity=".16" stroke="#e0a85a" stroke-opacity=".9" stroke-width="1.5" stroke-linejoin="round"/>
@@ -105,7 +105,7 @@
   <path class="g" style="animation-delay:2.25s" d="M699,386.0839416058394 L728,400.5839416058394 L699,415.0839416058394 L670,400.5839416058394 Z" fill="#818cf8" fill-opacity=".45"/>
   </g>
   <text x="699" y="376.0839416058394" font-size="17" font-weight="700" fill="#f4f4f5" text-anchor="middle">0.8 s</text>
-  <text x="668" y="528" font-size="19" font-weight="600" fill="#f4f4f5" text-anchor="middle">Tab 5</text>
+  <text x="668" y="528" font-size="19" font-weight="600" fill="#f4f4f5" text-anchor="middle">Screen 5</text>
   <rect x="36" y="573" width="16" height="16" rx="4" fill="#818cf8" stroke="#818cf8" stroke-width="1.5" fill-opacity=".4"/>
   <text x="62" y="587" font-size="17" fill="#a1a1aa">JavaScript</text>
   <rect x="172" y="573" width="16" height="16" rx="4" fill="#e0a85a" stroke="#e0a85a" stroke-width="1.5" fill-opacity=".4"/>
