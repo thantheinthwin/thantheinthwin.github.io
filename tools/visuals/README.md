@@ -16,7 +16,8 @@ Rendering needs Playwright. `post-web-search.mjs` writes both parts' images into
 | File | Draws |
 |---|---|
 | `lib-d.mjs` | `D`, the SVG helper (card, pill, arrow, rect, text, icon), and `C`, the palette |
-| `post-measure-before-you-animate.mjs` | bars, CPU chart, suspects, memory, frame gap, animated layer stack, cover |
+| `lib-iso.mjs` | the isometric kit in the ISO-GLOW look: `iso()` (box, plate, TOP/FRONT/SIDE planes), title, before/after table, licence comments |
+| `post-measure-before-you-animate.mjs` | phones (blur, animation gap), timers (results), key board (suspects), towers (CPU), server racks (memory), layer stack, cover |
 | `post-web-search.mjs` | journey, page check, guard, endpoints, fetch loop, page text, two covers |
 | `carousel-web-search.mjs` | the scrapbook LinkedIn carousel |
 
@@ -27,6 +28,9 @@ Rendering needs Playwright. `post-web-search.mjs` writes both parts' images into
 - Phosphor regular icons, with the licence comment kept in each SVG.
 - Covers: a two-line title, then one panel of small boxes with concrete, technical content.
 - Room to breathe. Check every image at phone width.
+- Isometric pictures: dark hairline objects where only the live parts are coloured. Show the thing itself (a phone stuttering), not a code the reader has to learn first (windows that stand for frames).
+- Generic labels ("Screen 1"), never the app's own tab names.
+- No blur filters; fake a glow with stacked outlines. Keep the ISO-GLOW licence comment when its projection is used.
 - Animation is CSS inside the SVG, so it plays in an `<img>`. Always add a `prefers-reduced-motion` rule.
 - The site shows an image's alt text as its caption, so keep it to one short line.
 

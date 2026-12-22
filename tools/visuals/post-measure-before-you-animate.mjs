@@ -1,178 +1,168 @@
-// Diagrams for "Measure Before You Animate".
+// Pictures for "Measure Before You Animate". Numbers are the measurements quoted in the post.
 import fs from "node:fs";
 import { D, C } from "./lib-d.mjs";
+import { iso, head, mid, table, licence, LINE, DET, BODY, DECK } from "./lib-iso.mjs";
 const OUT = process.argv[2];
 fs.mkdirSync(OUT, { recursive: true });
 const save = (n, d, frame = true) => fs.writeFileSync(`${OUT}/${n}.svg`, d.svg(frame));
+const saveIso = (n, d, isoGlow = true) => fs.writeFileSync(`${OUT}/${n}.svg`, licence(d, d.svg(), isoGlow));
 
-// phone outline with a label
-const phone = (d, x, y, w, h, { label, tone, dashed, emph, sub } = {}) => {
-  d.rect(x, y, w, h, { fill: tone ? C[tone] : emph ? C.hi : C.card, stroke: tone ? C[tone] : emph ? C.hiLine : C.cardLine, rx: 14,
-    extra: (tone ? ' fill-opacity="0.08" stroke-opacity="0.7"' : "") + (dashed ? ' stroke-dasharray="5 4"' : "") });
-  d.text(x + w / 2, y + 26, label, { size: 14, weight: 600, fill: tone ? C[tone + "T"] : C.text, anchor: "middle" });
-  if (sub) sub.forEach((s, i) => d.text(x + w / 2, y + 48 + i * 17, s, { size: 12, fill: tone ? C[tone + "T"] : C.sub, anchor: "middle" }));
+const css=(d,s)=>d.add(`<style>${s} @media (prefers-reduced-motion:reduce){.m{animation:none!important}}</style>`);
+// standing phone; draw(sw,sh) returns the screen's contents
+const phone=(d,cx,top,w,h,c,id,draw)=>{const dp=14,K=iso(d,cx-(w-dp)/2*.866,top+h);K.plate(w,dp,c,16);K.box(0,0,0,w,dp,h,{line:"#8a8a94"});
+  const sw=w-14,sh=h-14;K.G(K.FRONT(0,dp,h),`<clipPath id="${id}"><rect width="${sw}" height="${sh}" rx="9"/></clipPath><g transform="translate(7 7)"><rect width="${sw}" height="${sh}" rx="9" fill="#09090b" stroke="${c}" stroke-width="1.4"/><g clip-path="url(#${id})">${draw(sw,sh)}</g></g>`);};
+
+{ // blur: the same scroll at the measured frame rates
+  const d=new D(760,800); head(d,"The same scroll, with and without the blur","Both phones scroll at the same speed. Watch how they move.");
+  css(d,`.s{animation:s 2s infinite}.r{animation-timing-function:steps(20,end)}.g{animation-timing-function:linear}@keyframes s{to{transform:translateY(-240px)}}`);
+  [["Choppy","With the blur","about 10 frames a second","red","r"],["Smooth","Without the blur","about 55 frames a second","green","g"]].forEach(([big,t,l,tone,k],q)=>{
+    const cx=200+q*360,c=C[tone],hi=C[tone+"T"];
+    phone(d,cx,112,176,316,c,"b"+q,(sw)=>{let s="";for(let i=0;i<10;i++){const y=8+i*60,v=i%4;s+=`<g transform="translate(9 ${y})"><rect width="${sw-18}" height="50" rx="8" fill="${c}" fill-opacity="${v===1?.34:.13}" stroke="${c}" stroke-opacity=".6"/><circle cx="24" cy="25" r="12" fill="${c}" fill-opacity=".7"/><rect x="46" y="14" width="${[78,56,86,64][v]}" height="8" rx="4" fill="${hi}" fill-opacity=".85"/><rect x="46" y="29" width="${[50,72,42,60][v]}" height="7" rx="3.5" fill="${hi}" fill-opacity=".4"/></g>`;}return `<g class="m s ${k}">${s}</g>`;});
+    mid(d,cx,582,big,{size:26,weight:700,fill:hi});mid(d,cx,609,t,{size:19,weight:600,fill:C.text});mid(d,cx,633,l,{size:17});});
+  [["Typical frame","93–101 ms","17–19 ms"],["Worst frames","200–250 ms","48–81 ms"],["Janky frames","100%","51–61%"]].forEach(([l,a,b],i)=>table(d,680+i*34,l,a,b));
+  d.text(36,782,"Typical: median. Worst: 99th percentile. The blur ran on the CPU; GPU not measured.",{size:16,fill:C.faint});
+  saveIso("blur",d);
+}
+
+{ // gap: one tap, three versions. 7 s loop = about 8x slower than life; pct(ms after tap)
+  const d=new D(760,628),p=ms=>+(4+ms*.11).toFixed(1); head(d,"One tap, three versions","Tapping the right-hand tab, slowed down about 8 times.");
+  const kf=(n,show,at)=>`@keyframes ${n}{0%,${at}%{opacity:${1-show}}${at+.1}%,96%{opacity:${show}}100%{opacity:${1-show}}}`;
+  css(d,`.m{animation-duration:7s;animation-iteration-count:infinite;animation-timing-function:linear}
+   .tap{animation-name:tap}@keyframes tap{0%,3%{opacity:0;transform:scale(1.5)}4%,9%{opacity:1;transform:scale(1)}16%,100%{opacity:0;transform:scale(1)}}
+   ${[340,570,340].map((t,i)=>`.o${i}{animation-name:o${i}}.n${i}{animation-name:n${i}}${kf("o"+i,0,p(t))}${kf("n"+i,1,p(t))}`).join("")}
+   .h0{animation-name:h0}.h1{animation-name:h1}.h2{animation-name:h2}.f{animation-name:f}
+   @keyframes h0{0%,4%{transform:translateX(0)}${p(40)}%,${p(340)}%{transform:translateX(34px)}${p(340)+.1}%,96%{transform:translateX(84px)}100%{transform:translateX(0)}}
+   @keyframes h1{0%,4%{transform:translateX(0)}${p(220)}%,96%{transform:translateX(84px)}100%{transform:translateX(0)}}
+   @keyframes h2{0%,${p(340)}%{transform:translateX(0)}${p(340)+.1}%,96%{transform:translateX(84px)}100%{transform:translateX(0)}}
+   @keyframes f{0%,4%{opacity:0}${p(70)}%,96%{opacity:1}100%{opacity:0}}`);
+  // still = the telling moment of each version
+  [["Stuck halfway","The highlight glides,","then freezes and jumps","glide: 220 ms","red",34,0],["Screen comes late","The glide is smooth, but","the screen waits for it","screen: 230 ms later","amber",84,0],["Feels instant","The tab lights up, then","both change together","light-up: 70 ms","green",84,1]].forEach(([big,a,b,tm,tone,hx,nw],q)=>{
+    const cx=134+q*246,c=C[tone],hi=C[tone+"T"];
+    phone(d,cx,116,146,262,c,"p"+q,(sw,sh)=>{const by=sh-42;
+      const old=[0,1,2,3].map(i=>`<rect x="9" y="${10+i*48}" width="${sw-18}" height="39" rx="7" fill="#1d1d22" stroke="#4a4a53"/><rect x="20" y="${25+i*48}" width="${[70,52,78,60][i]}" height="8" rx="4" fill="#5b5b64"/>`).join("");
+      const nu=[[9,78],[43,80],[9,62],[53,70],[9,84]].map(([x,w],i)=>`<rect x="${x}" y="${10+i*39}" width="${w}" height="30" rx="10" fill="${c}" fill-opacity="${x>9?.6:.25}" stroke="${c}"/>`).join("");
+      return `<g class="m o${q}" opacity="${1-nw}">${old}</g><g class="m n${q}" opacity="${nw}">${nu}</g><rect y="${by}" width="${sw}" height="42" fill="#141417"/><path d="M0,${by} H${sw}" stroke="#4a4a53"/>`+
+      (q===2?`<rect class="m f" x="90" y="${by+5}" width="36" height="32" rx="9" fill="${c}" fill-opacity=".35"/>`:"")+
+      `<g class="m h${q}" style="transform:translateX(${hx}px)"><rect x="6" y="${by+5}" width="36" height="32" rx="9" fill="${c}" fill-opacity=".75" stroke="${hi}"/></g>`+
+      [24,66,108].map(x=>`<circle cx="${x}" cy="${by+21}" r="6" fill="none" stroke="#f4f4f5" stroke-width="2"/>`).join("")+
+      `<g transform="translate(108 ${by+21})"><circle class="m tap" r="19" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2" opacity="0"/></g>`;});
+    mid(d,cx,504,big,{size:21,weight:700,fill:hi});mid(d,cx,530,a,{size:16.5,fill:C.text});mid(d,cx,551,b,{size:16.5,fill:C.text});mid(d,cx,575,tm,{size:16});});
+  mid(d,380,610,"While screens switch, the phone draws nothing for 220–280 ms.",{size:16,fill:C.faint});
+  saveIso("frame-gap",d);
+}
+
+{ // results: timers
+  const d=new D(760,590); head(d,"From tap to chat","How long the chat took to appear, on a 2017 phone.");
+  [["Original app","1.3s","about 1.3 s, oldest message first","red"],["Final build","0.4s","0.35–0.49 s, latest message","green"]].forEach(([t,v,sub,tone],q)=>{
+    const cx=196+q*368,c=C[tone],hi=C[tone+"T"],w=190,dp=92,h=96,K=iso(d,cx-(w-dp)/2*.866,216); K.plate(w,dp,c,12); K.box(0,0,0,w,dp,h);
+    K.G(K.TOP(0,0,h),`<rect x="6" y="6" width="${w-12}" height="${dp-12}" rx="4" fill="none" stroke="${DET}"/>`+Array.from({length:16},(_,i)=>`<path d="M${18+i*5},16 V38" stroke="${DET}"/>`).join(""));
+    [0,1,2].forEach(i=>K.box(22+i*52,50,h,40,26,i===2?5:9,i===2?{lit:c,o:.55,cls:"o"}:{}));
+    K.G(K.FRONT(0,dp,h),`<rect x="12" y="12" width="${w-24}" height="${h-24}" rx="6" fill="#09090b" stroke="${c}" stroke-width="1.6"/><rect class="o" x="12" y="12" width="${w-24}" height="${h-24}" rx="6" fill="${c}" fill-opacity=".14"/><text x="${w/2}" y="66" text-anchor="middle" font-size="52" font-weight="700" fill="${hi}" font-family="ui-monospace, Menlo, monospace">${v}</text>`);
+    K.G(K.SIDE(w,dp,h),Array.from({length:12},(_,i)=>`<path d="M${18+i*5},22 V74" stroke="${DET}"/>`).join(""));
+    mid(d,cx,404,t,{size:19,weight:600,fill:C.text}); mid(d,cx,429,sub,{size:16});
+  });
+  [["JavaScript work","1.13–1.31 s","0.31–0.49 s"],["Worst frames","0.40–0.85 s","0.04–0.15 s"],["UI thread at idle, per 8 s","5.7 s","1.3 s"]].forEach(([l,a,b],i)=>{const y=482+i*34;d.line(36,y-23,724,y-23,"#26262b");d.text(36,y,l,{size:18,weight:600,fill:C.text});d.text(470,y,a,{size:18,weight:600,fill:C.redT,anchor:"end"});d.text(505,y,"→",{size:18,fill:C.faint,anchor:"middle"});d.text(724,y,b,{size:18,weight:600,fill:C.greenT,anchor:"end"});});
+  saveIso("results",d);
+}
+
+{ // suspects: control board, one key per suspect
+  const d=new D(760,624); head(d,"Eight suspects, tested one by one","Each key is a suspect. Its colour is the verdict.");
+  const rows=[["Old data?","ruled out","red"],["Rebuilding?","yes","green"],["Always drawing?","likely","amber"],["Loops in the code?","ruled out","red"],["Keep screens alive","not enough","amber"],["Profile the code","a clue","accent"],["Swap the component","dead end","red"],["Log every draw","found it","green"]];
+  const ev=["correct, but the chat opened at the top", "about 1,300 views built for the chat", "310 frames in 5 s, only with a pulsing dot", "JavaScript nearly silent at idle", "no flash, but the chat still took 1.1 s", "updating the views took 300–400 ms", "1,095 → 1,059 ms: barely moved", "each switch drew the screen 3 times"];
+  const icons=["database","arrows-clockwise","pulse","infinity","stack","gauge","swap","repeat"];
+  const w=132,dp=236; // long side runs down-left
+  const kx=Math.cos(Math.PI/6); const B=iso(d,36+(dp+10)*kx,250); B.plate(w,dp,null,10); B.box(0,0,0,w,dp,20);
+  B.G(B.TOP(0,0,20),`<rect x="5" y="5" width="${w-10}" height="${dp-10}" rx="5" fill="none" stroke="${DET}"/>`);
+  rows.forEach(([,,tone],i)=>{const c=C[tone],col=i%2,r=(i-col)/2,x=14+col*56,y=16+r*54,win=i===7;B.box(x,y,20,48,46,win?16:10,{lit:c,o:win?.6:.32,cls:win?"o":undefined});
+    const z=20+(win?16:10); d.icons.add(icons[i]); B.G(B.TOP(x,y,z),`<use href="#i-${icons[i]}" x="10" y="9" width="28" height="28" color="#ffffff"/>`);});
+  rows.forEach(([t,v,tone],i)=>{const y=136+i*62;d.use(icons[i],389,y-17,22,C[tone+"T"]);d.text(420,y,t,{size:18,weight:600,fill:C.text});d.text(728,y,v,{size:17,weight:600,fill:C[tone+"T"],anchor:"end"});d.text(420,y+23,ev[i],{size:16});if(i<7)d.line(388,y+37,728,y+37,"#26262b");});
+  saveIso("suspects",d);
+}
+
+const TOWER_STYLE=`<style>
+  .p{animation:float 6s ease-in-out infinite}
+  .g{opacity:0;animation:pass 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes pass{0%,24%,100%{opacity:0}9%,14%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.p,.g{animation:none}}
+</style>`;
+// isometric box: top-face centre (cx,y), half-width A, half-depth B, height H
+const tower=(d,cx,y,A,B,H,c,{ghost=false,delay=null,glow=true}={})=>{
+  const top=`M${cx},${y-B} L${cx+A},${y} L${cx},${y+B} L${cx-A},${y} Z`;
+  if(ghost) return d.add(`<path d="${top}" fill="none" stroke="#4a4a52" stroke-width="1.4" stroke-dasharray="5 5"/>`);
+  const l=`M${cx-A},${y} L${cx},${y+B} V${y+B+H} L${cx-A},${y+H} Z`, r=`M${cx+A},${y} L${cx},${y+B} V${y+B+H} L${cx+A},${y+H} Z`;
+  d.add(`<path d="${l}" fill="${C.bg}"/><path d="${l}" fill="${c}" fill-opacity=".4"/><path d="${r}" fill="${C.bg}"/><path d="${r}" fill="${c}" fill-opacity=".22"/>`);
+  d.add(`<path d="${top}" fill="#131317"/><path d="${top}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-opacity=".9" stroke-width="1.5" stroke-linejoin="round"/>`);
+  if(delay!==null&&glow) d.add(`<path class="g" style="animation-delay:${delay}s" d="${top}" fill="${c}" fill-opacity=".45"/>`);
 };
-
-
-// 2. frame gap timeline
-{
-  const d = new D(960, 470);
-  const x0 = 220, ms = 1.42; // px per ms, 0..480ms
-  const X = (t) => x0 + t * ms;
-  d.text(40, 46, "What the screen draws during a tab switch", { size: 18, weight: 700, fill: C.text });
-  // axis
-  [0, 100, 200, 300, 400].forEach((t) => { d.line(X(t), 70, X(t), 400, "#232328"); if (t) d.text(X(t), 418, `${t} ms`, { size: 12, fill: C.faint, anchor: "middle", mono: true }); });
-  // rows
-  const row = (y, label, sub) => { d.text(40, y + 20, label, { size: 14, weight: 600, fill: C.text }); if (sub) d.text(40, y + 38, sub, { size: 12, fill: C.faint }); };
-  // row 1: frames
-  row(80, "Screen", "frames drawn");
-  for (let t = 0; t < 480; t += 16.7) {
-    const gap = t >= 40 && t < 340;
-    if (!gap) d.rect(X(t), 86, 18, 30, { fill: C.accent, stroke: C.accent, rx: 3, extra: ' fill-opacity="0.35" stroke-opacity="0.7"' });
-  }
-  d.rect(X(40), 86, (340 - 40) * ms, 30, { fill: C.red, stroke: C.red, rx: 6, extra: ' fill-opacity="0.08" stroke-opacity="0.6" stroke-dasharray="5 4"' });
-  d.text(X(190), 106, "no frames: about 1/4 s once the switch begins", { size: 13, weight: 600, fill: C.redT, anchor: "middle" });
-  // row 2: tap
-  d.add(`<line x1="${X(0)}" y1="70" x2="${X(0)}" y2="400" stroke="${C.accentT}" stroke-width="1.5" stroke-dasharray="3 4"/>`);
-  d.pill(X(0) - 22, 402, "tap", { tone: "accent", w: 44 });
-  // row 3: glide
-  row(160, "Glide, 220 ms", "starts at the tap");
-  d.rect(X(0), 166, 220 * ms, 30, { fill: C.red, stroke: C.red, rx: 6, extra: ' fill-opacity="0.1" stroke-opacity="0.7"' });
-  d.text(X(110), 186, "lands in the gap: stutters", { size: 13, weight: 600, fill: C.redT, anchor: "middle" });
-  // row 4: delayed
-  row(230, "Glide, switch delayed", "smooth, but tap feels late");
-  d.rect(X(0), 236, 220 * ms, 30, { fill: C.amber, stroke: C.amber, rx: 6, extra: ' fill-opacity="0.1" stroke-opacity="0.7"' });
-  d.text(X(110), 256, "smooth, ~17 ms a frame", { size: 13, weight: 600, fill: C.amberT, anchor: "middle" });
-  d.rect(X(230), 236, 240 * ms - 4, 30, { fill: C.card, stroke: C.cardLine, rx: 6, extra: ' stroke-dasharray="5 4"' });
-  d.text(X(350), 256, "screen arrives +230 ms late", { size: 13, fill: C.amberT, anchor: "middle" });
-  // row 5: shipped
-  row(310, "Shipped", "fits the frames");
-  d.rect(X(0) - 6, 316, 70 * ms + 6, 30, { fill: C.green, stroke: C.green, rx: 6, extra: ' fill-opacity="0.12" stroke-opacity="0.8"' });
-  d.text(X(0) + 50, 336, "press 70 ms", { size: 13, weight: 600, fill: C.greenT, anchor: "middle" });
-  d.rect(X(340), 316, 18, 30, { fill: C.green, stroke: C.green, rx: 4, extra: ' fill-opacity="0.35" stroke-opacity="0.8"' });
-  d.text(X(340) - 12, 336, "tab snaps with the screen, same frame", { size: 13, weight: 600, fill: C.greenT, anchor: "end" });
-  d.text(40, 455, "Illustrative timeline. In the experiment the gap was 220–280 ms, on a Galaxy S8+.", { size: 12, fill: C.faint });
-  save("frame-gap", d);
-}
-
-
-// bar chart helper: rows of [label, sub, before, after, beforeLabel, afterLabel]
-const bars = (d, rows, { y0 = 90, gap = 84, bx = 320, W = 440 } = {}) => rows.forEach(([a, b, before, after, bl, al], i) => {
-  const y = y0 + i * gap, max = Math.max(before, after);
-  d.text(40, y + 16, a, { size: 15, weight: 600, fill: C.text });
-  d.text(40, y + 36, b, { size: 13, fill: C.faint });
-  const w1 = Math.max(W * before / max, 4), w2 = Math.max(W * after / max, 4);
-  d.rect(bx, y, w1, 22, { fill: C.red, stroke: C.red, rx: 5, extra: ' fill-opacity="0.12" stroke-opacity="0.6"' });
-  d.text(bx + w1 + 10, y + 16, bl, { size: 13, weight: 600, fill: C.redT });
-  d.rect(bx, y + 30, w2, 22, { fill: C.green, stroke: C.green, rx: 5, extra: ' fill-opacity="0.15" stroke-opacity="0.7"' });
-  d.text(bx + w2 + 10, y + 46, al, { size: 13, weight: 600, fill: C.greenT });
-});
-const legend = (d, y, a, b) => { d.pill(320, y, a, { tone: "red", w: a.length * 7 + 24 }); d.pill(320 + a.length * 7 + 34, y, b, { tone: "green", w: b.length * 7 + 24 }); };
-
-// 4. results: original app vs final build
-{
-  const d = new D(960, 440);
-  d.text(40, 50, "Switching to the chat on a 2017 Galaxy S8+", { size: 18, weight: 700, fill: C.text });
-  bars(d, [
-    ["JavaScript work", "per switch, 3 s window", 1220, 400, "1.13–1.31 s", "0.31–0.49 s"],
-    ["Chat on screen", "after the tap", 1300, 420, "~1.3 s, oldest first", "0.35–0.49 s, latest"],
-    ["Worst frames", "99th percentile", 625, 95, "0.40–0.85 s", "0.04–0.15 s"],
-    ["UI thread at idle", "chat open, per 8 s", 5700, 1320, "5.7 s", "1.3 s"],
-  ], { gap: 80 });
-  legend(d, 408, "original app", "final build");
-  save("results", d);
-}
-
-// 5. blur: with vs without
-{
-  const d = new D(960, 380);
-  d.text(40, 50, "The redesign, same scripted routine, with and without the blur", { size: 18, weight: 700, fill: C.text });
-  bars(d, [
-    ["Typical frame", "median", 97, 18, "93–101 ms (~10 fps)", "17–19 ms (~55 fps)"],
-    ["Worst frames", "99th percentile", 225, 65, "200–250 ms", "48–81 ms"],
-    ["Janky frames", "share of all frames", 100, 56, "100%", "51–61%"],
-  ]);
-  legend(d, 346, "with blur", "without blur");
-  d.text(560, 362, "GPU load not measured. The blur ran on the CPU.", { size: 12, fill: C.faint });
-  save("blur", d);
-}
-
-// 6. cpu per thread, switching to each tab
-{
-  const d = new D(960, 470);
-  d.text(40, 50, "CPU time in the 3 s after switching to each tab", { size: 18, weight: 700, fill: C.text });
-  d.text(40, 74, "Midpoint of each measured range. Original app → final build.", { size: 13, fill: C.faint });
-  const tabs = [["Chat", 1220, 400, 2205, 1355], ["Home", 590, 435, 1430, 1540], ["Plan", 610, 350, 1510, 1655], ["Food", 850, 675, 975, 610], ["History", 940, 310, 1300, 490]];
-  const max = 2420, H = 250, base = 380, colW = 168;
-  [0, 500, 1000, 1500, 2000].forEach((v) => { const y = base - H * v / max; d.line(100, y, 920, y, "#232328"); d.text(90, y + 4, `${v / 1000} s`, { size: 11, fill: C.faint, anchor: "end", mono: true }); });
-  tabs.forEach(([t, jo, jf, uo, uf], i) => {
-    const x = 120 + i * colW;
-    const bar = (bx, v, tone, faded) => d.rect(bx, base - H * v / max, 30, H * v / max, { fill: C[tone], stroke: C[tone], rx: 4, extra: faded ? ' fill-opacity="0.12" stroke-opacity="0.6"' : ' fill-opacity="0.35" stroke-opacity="0.8"' });
-    bar(x, jo, "accent", true); bar(x + 34, jf, "accent", false);
-    bar(x + 76, uo, "amber", true); bar(x + 110, uf, "amber", false);
-    d.text(x + 70, base + 24, t, { size: 14, weight: 600, fill: C.text, anchor: "middle" });
-  });
-  d.pill(120, 430, "JavaScript: original, final", { tone: "accent", w: 200 });
-  d.pill(330, 430, "UI thread: original, final", { tone: "amber", w: 196 });
-  d.text(540, 446, "Lighter bar = original. Brighter bar = final.", { size: 12, fill: C.faint });
-  save("cpu", d);
-}
-
-// 7. suspects
-{
-  const d = new D(960, 600);
-  d.text(40, 50, "Narrowing it down, one suspect at a time", { size: 18, weight: 700, fill: C.text });
-  const rows = [
-    ["database", "Old data?", "messages correct; chat started at the top, then jumped", "out", "red"],
-    ["arrows-clockwise", "Rebuilding?", "every tap rebuilt the screen: ~1,300 views for the chat", "in", "green"],
-    ["pulse", "Always drawing?", "~310 frames per 5 s, only on tabs with a pulsing dot", "likely", "amber"],
-    ["infinity", "Code loops, or a missing library?", "JavaScript nearly silent at idle", "out", "red"],
-    ["stack", "Keep tabs alive", "flash gone, but the chat still took ~1.1 s", "not enough", "amber"],
-    ["gauge", "Profile the JavaScript", "views 300–400 ms, tab component 125–206 ms, tab checks 50–124 ms", "clue", "accent"],
-    ["swap", "Replace the tab component", "1,095 → 1,059 ms: barely moved", "dead end", "red"],
-    ["repeat", "Logging build", "each switch drew the new screen 3 times; compiler skipped 4 of 5 tabs", "found it", "green"],
-  ];
-  rows.forEach(([ic, t, sub, verdict, tone], i) => {
-    const y = 76 + i * 62;
-    d.rect(40, y, 880, 50, { fill: C.card, stroke: C.cardLine, rx: 10 });
-    d.text(62, y + 31, String(i + 1), { size: 14, weight: 700, fill: C.faint, mono: true });
-    d.use(ic, 88, y + 14, 22, C.accentT);
-    d.text(122, y + 31, t, { size: 15, weight: 600, fill: C.text });
-    d.text(122 + t.length * 8.4 + 16, y + 31, sub, { size: 13, fill: C.sub });
-    d.pill(920 - 12 - (verdict.length * 7 + 22), y + 14, verdict, { tone, w: verdict.length * 7 + 22 });
-  });
-  save("suspects", d);
-}
-
-
-// 8. memory: how many tabs each build keeps alive, and what it costs
-{
-  const d = new D(960, 470);
-  d.text(40, 54, "Five tabs alive, in less memory than one used to take", { size: 20, weight: 700, fill: C.text });
-  d.text(40, 80, "Whole app, on a 2017 Galaxy S8+ with 4 GB of RAM", { size: 13, fill: C.faint });
-  const icons = ["house", "calendar-blank", "chat-circle", "fork-knife", "clock-counter-clockwise"];
-  const rows = [
-    ["Original app", "1 tab alive, the rest thrown away", [2], 675, "668–681 MB", "1,296 views, for the chat alone", "red"],
-    ["Tabs kept alive, first try", "5 tabs alive, but heavier", [0, 1, 2, 3, 4], 714, "714 MB", "2,584 views, for all five", "amber"],
-    ["Final build", "5 tabs alive, and lighter", [0, 1, 2, 3, 4], 612, "612 MB", "1,693 views, for all five", "green"],
-  ];
-  rows.forEach(([t, sub, alive, mb, label, views, tone], i) => {
-    const y = 108 + i * 108;
-    d.rect(40, y, 880, 94, { fill: i === 2 ? C.hi : C.card, stroke: i === 2 ? C.green : C.cardLine, rx: 12 });
-    d.text(62, y + 40, t, { size: 16, weight: 600, fill: C.text });
-    d.text(62, y + 62, sub, { size: 13, fill: C.sub });
-    icons.forEach((ic, k) => {
-      const x = 306 + k * 46, on = alive.includes(k);
-      d.rect(x, y + 28, 38, 38, { fill: on ? C[tone] : "none", stroke: on ? C[tone] : C.cardLine, rx: 9, extra: on ? ' fill-opacity="0.16" stroke-opacity="0.8"' : ' stroke-dasharray="4 4"' });
-      d.use(ic, x + 9, y + 37, 20, on ? C[tone + "T"] : "#3f3f46");
+{ // cpu
+  const d=new D(760,618); d.add(TOWER_STYLE);
+  d.text(36,52,"CPU time after switching to each screen",{size:24,weight:700,fill:C.text});
+  d.text(36,82,"First 3 seconds. Left tower: original app. Right: final build.",{size:17,fill:C.sub});
+  const tabs=[["Screen 1",590,435,1430,1540],["Screen 2",610,350,1510,1655],["Screen 3",1220,400,2205,1355],["Screen 4",850,675,975,610],["Screen 5",940,310,1300,490]];
+  const S=340/3425,base=480,A=29,B=14.5;
+  tabs.forEach(([t,jo,jf,uo,uf],i)=>{ const x=92+i*144;
+    [[x-31,jo,uo],[x+31,jf,uf]].forEach(([cx,j,u],k)=>{ const hu=u*S,hj=j*S,dl=(i*.5+k*.25).toFixed(2);
+      if(k===0)d.add('<g opacity=".62">');else d.add("<g>");
+      tower(d,cx,base-hu,A,B,hu,C.amber);
+      tower(d,cx,base-hu-hj,A,B,hj,C.accent,{delay:dl});
+      d.add("</g>");
+      d.text(cx,base-hu-hj-B-10,((j+u)/1000).toFixed(1)+" s",{size:17,weight:700,fill:k?C.text:C.faint,anchor:"middle"});
     });
-    const w = 230 * mb / 714;
-    d.rect(560, y + 24, w, 22, { fill: C[tone], stroke: C[tone], rx: 5, extra: ' fill-opacity="0.18" stroke-opacity="0.7"' });
-    d.text(560 + w + 12, y + 40, label, { size: 15, weight: 700, fill: C[tone + "T"] });
-    d.text(560, y + 68, views, { size: 13, fill: C.sub });
+    d.text(x,base+48,t,{size:19,weight:600,fill:C.text,anchor:"middle"}); if(i===2)d.text(x,base+70,"the chat",{size:16,fill:C.sub,anchor:"middle"});
   });
-  d.text(40, 450, "Memory shifts a little between runs. Views are the on-screen pieces Android has to keep track of.", { size: 12, fill: C.faint });
-  save("memory", d);
+  d.rect(36,573,16,16,{fill:C.accent,stroke:C.accent,rx:4,extra:' fill-opacity=".4"'});d.text(62,587,"JavaScript",{size:17});
+  d.rect(172,573,16,16,{fill:C.amber,stroke:C.amber,rx:4,extra:' fill-opacity=".4"'});d.text(198,587,"UI thread",{size:17});
+  d.text(724,587,"Midpoint of each measured range",{size:16,fill:C.faint,anchor:"end"});
+  saveIso("cpu",d,false);
+}
+
+{ // memory: server racks, one unit per screen kept alive
+  const d=new D(760,600);
+  d.add(`<style>
+  .l{animation:k 2.6s steps(1,end) infinite}
+  .o{animation:o 4s ease-in-out infinite}
+  .f{animation:r 5s linear infinite}
+  @keyframes k{0%,100%{opacity:1}40%{opacity:.2}55%{opacity:1}72%{opacity:.2}84%{opacity:1}}
+  @keyframes o{0%,100%{opacity:1}50%{opacity:.7}}
+  @keyframes r{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.l,.o,.f{animation:none}}
+</style>`);
+  d.text(36,52,"Five screens alive, in less memory than one",{size:24,weight:700,fill:C.text});
+  d.text(36,82,"Lit units are screens kept alive. Each side light is about 25 MB.",{size:17,fill:C.sub});
+  const w=132,dp=78,h=232,U=37;
+  [["Original app","668–681 MB",27,[2],"red"],["First try","714 MB",29,[0,1,2,3,4],"amber"],["Final build","612 MB",24,[0,1,2,3,4],"green"]].forEach(([t,mb,n,alive,tone],q)=>{
+    const cx=134+q*246,K=iso(d,cx-(w-dp)/2*Math.cos(Math.PI/6),362),c=C[tone],hi=C[tone+"T"];
+    const R=(rw,rh,fill)=>`<rect width="${rw}" height="${rh}" fill="${fill}" stroke="${LINE}"/>`;
+    const G=(m,s)=>d.add(`<g transform="${m}">${s}</g>`);
+    const box=(x,y,z,W,Dp,H)=>{G(K.SIDE(x+W,y+Dp,z+H),R(Dp,H,BODY));G(K.FRONT(x,y+Dp,z+H),R(W,H,BODY));G(K.TOP(x,y,z+H),R(W,Dp,DECK));};
+    const m=9; box(-m,-m,-6,w+2*m,dp+2*m,6);
+    G(K.TOP(-m,-m,0),[4,2.5,1].map(e=>`<rect x="${m-e}" y="${m-e}" width="${w+2*e}" height="${dp+2*e}" fill="${c}" fill-opacity=".1"/>`).join(""));
+    box(0,0,0,w,dp,h);
+    let s=`<rect x="4" y="4" width="${w-8}" height="${dp-8}" rx="4" fill="none" stroke="${DET}"/>`;
+    for(const fx of [38,w-38]) s+=`<circle cx="${fx}" cy="${dp/2}" r="23" fill="#0b0b0d" stroke="${LINE}"/><circle cx="${fx}" cy="${dp/2}" r="16" fill="none" stroke="${DET}"/><g transform="translate(${fx},${dp/2})"><g class="f"><path d="M0,-21 V21 M-18.2,-10.5 L18.2,10.5 M-18.2,10.5 L18.2,-10.5" stroke="${LINE}" stroke-width=".9"/></g></g><circle cx="${fx}" cy="${dp/2}" r="4.5" fill="${DECK}" stroke="${LINE}"/>`;
+    G(K.TOP(0,0,h),s);
+    s=`<rect x="10" y="7" width="${w-20}" height="24" rx="2.5" fill="#09090b" stroke="${LINE}"/><text x="17" y="24.5" font-size="15" font-weight="700" fill="${hi}" font-family="ui-monospace, Menlo, monospace">UP ${alive.length}/5</text>`;
+    for(let i=0;i<9;i++) s+=`<path d="M${(w-44+i*3.4).toFixed(1)},12 V26" stroke="${DET}"/>`;
+    for(let y=42;y<h-4;y+=9) s+=`<circle cx="4" cy="${y}" r="1" fill="${LINE}"/><circle cx="${w-4}" cy="${y}" r="1" fill="${LINE}"/>`;
+    for(let k=0;k<5;k++){ const y=37+k*(U+1.5),on=alive.includes(k),uw=w-16;
+      if(on) s+=[3,1.5].map(e=>`<rect x="${8-e}" y="${y-e}" width="${uw+2*e}" height="${U-2+2*e}" rx="${3+e}" fill="${c}" fill-opacity=".1"/>`).join("");
+      s+=`<rect x="8" y="${y}" width="${uw}" height="${U-2}" rx="3" fill="#0d0d10" stroke="${on?c:DET}" stroke-width="${on?1.5:1}"/>`;
+      if(on) s+=`<rect class="o" style="animation-delay:-${(k*.8).toFixed(1)}s" x="8" y="${y}" width="${uw}" height="${U-2}" rx="3" fill="${c}" fill-opacity=".3"/>`;
+      s+=`<text x="14" y="${y+22.5}" font-size="15" font-weight="700" fill="${on?"#fff":"#63636b"}">Screen ${k+1}</text>`;
+      for(let v=0;v<2;v++)for(let u=0;u<2;u++) s+=`<rect x="${86+u*9.5}" y="${y+6+v*12}" width="7.5" height="10" rx="1" fill="${on?c:"none"}" fill-opacity=".35" stroke="${on?hi:DET}" stroke-width=".9"/>`;
+      for(let v=0;v<2;v++) s+=`<circle${on?` class="l" style="animation-delay:-${((k*.6+v*1.2+q*.5)%2.6).toFixed(1)}s"`:""} cx="${w-18}" cy="${y+11.5+v*12}" r="2.9" fill="${on?hi:"#26262b"}"/>`;
+    }
+    G(K.FRONT(0,dp,h),s);
+    s=`<rect x="5" y="6" width="${dp-10}" height="${h-12}" rx="3" fill="none" stroke="${DET}"/>`;
+    for(let i=0;i<30;i++) s+=`<rect x="20" y="${h-17-i*7}" width="${dp-40}" height="4.6" rx="1" fill="${i<n?c:"#26262b"}"/>`;
+    for(let y=16;y<h-12;y+=5) s+=`<path d="M10,${y} H15 M${dp-15},${y} H${dp-10}" stroke="${DET}"/>`;
+    G(K.SIDE(w,dp,h),s);
+    d.text(cx,514,mb,{size:25,weight:700,fill:hi,anchor:"middle"});
+    d.text(cx,543,t,{size:19,weight:600,fill:C.text,anchor:"middle"});
+    d.text(cx,569,alive.length===1?"1 screen alive":"5 screens alive",{size:17,fill:C.sub,anchor:"middle"});
+  });
+  saveIso("memory",d);
 }
 
 // 9. stack: isometric, animated layers (plays inside an <img>)
@@ -191,15 +181,15 @@ d.add(`<style>
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
   @keyframes pass{0%,22%,100%{opacity:0}8%,14%{opacity:1}}
   @media (prefers-reduced-motion:reduce){.p,.g{animation:none}}
-</style>
-<defs><filter id="blur" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="16"/></filter></defs>`);
+</style>`);
 d.text(40, 50, "Where the time goes, layer by layer", { size: 18, weight: 700, fill: C.text });
 d.text(40, 73, "CPU time in the 3 s after opening the chat, original app", { size: 13, fill: C.faint });
 const top = (y) => `M${cx},${y - B} L${cx + A},${y} L${cx},${y + B} L${cx - A},${y} Z`;
 [...L.keys()].reverse().forEach((i) => {
   const { ic, tone } = L[i], y = y0 + i * gap + 22, c = tone ? C[tone] : C.faint, dl = `animation-delay:${(i * 0.7).toFixed(1)}s`;
   d.add(`<g class="p" style="${dl}">`);
-  d.add(`<path class="g" style="${dl}" d="${top(y)}" fill="${c}" fill-opacity=".55" filter="url(#blur)"/>`);
+  // soft light around the plate: stacked outlines that thin out, no blur filter
+  d.add(`<g class="g" style="${dl}">` + [36, 30, 24, 18, 12, 6].map((w) => `<path d="${top(y)}" fill="none" stroke="${c}" stroke-opacity=".07" stroke-width="${w}" stroke-linejoin="round"/>`).join("") + `</g>`);
   d.add(`<path d="M${cx - A},${y} L${cx},${y + B} L${cx},${y + B + T} L${cx - A},${y + T} Z" fill="${C.bg}"/><path d="M${cx - A},${y} L${cx},${y + B} L${cx},${y + B + T} L${cx - A},${y + T} Z" fill="${c}" fill-opacity=".38"/>`);
   d.add(`<path d="M${cx + A},${y} L${cx},${y + B} L${cx},${y + B + T} L${cx + A},${y + T} Z" fill="${C.bg}"/><path d="M${cx + A},${y} L${cx},${y + B} L${cx},${y + B + T} L${cx + A},${y + T} Z" fill="${c}" fill-opacity=".2"/>`);
   d.add(`<path d="${top(y)}" fill="#131317" fill-opacity=".86"/><path d="${top(y)}" fill="${c}" fill-opacity=".13" stroke="${c}" stroke-opacity=".9" stroke-width="1.6" stroke-linejoin="round"${tone ? "" : ' stroke-dasharray="6 5"'}/>`);
