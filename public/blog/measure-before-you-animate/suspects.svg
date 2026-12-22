@@ -1,0 +1,79 @@
+<svg viewBox="0 0 960 600" width="960" height="600" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-database" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></g></symbol>
+    <symbol id="i-arrows-clockwise" viewBox="0 0 256 256"><g fill="currentColor"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></g></symbol>
+    <symbol id="i-pulse" viewBox="0 0 256 256"><g fill="currentColor"><path d="M240,128a8,8,0,0,1-8,8H204.94l-37.78,75.58A8,8,0,0,1,160,216h-.4a8,8,0,0,1-7.08-5.14L95.35,60.76,63.28,131.31A8,8,0,0,1,56,136H24a8,8,0,0,1,0-16H50.85L88.72,36.69a8,8,0,0,1,14.76.46l57.51,151,31.85-63.71A8,8,0,0,1,200,120h32A8,8,0,0,1,240,128Z"/></g></symbol>
+    <symbol id="i-infinity" viewBox="0 0 256 256"><g fill="currentColor"><path d="M248,128a56,56,0,0,1-95.6,39.6l-.33-.35L92.12,99.55a40,40,0,1,0,0,56.9l8.52-9.62a8,8,0,1,1,12,10.61l-8.69,9.81-.33.35a56,56,0,1,1,0-79.2l.33.35,59.95,67.7a40,40,0,1,0,0-56.9l-8.52,9.62a8,8,0,1,1-12-10.61l8.69-9.81.33-.35A56,56,0,0,1,248,128Z"/></g></symbol>
+    <symbol id="i-stack" viewBox="0 0 256 256"><g fill="currentColor"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></g></symbol>
+    <symbol id="i-gauge" viewBox="0 0 256 256"><g fill="currentColor"><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></g></symbol>
+    <symbol id="i-swap" viewBox="0 0 256 256"><g fill="currentColor"><path d="M224,48V152a16,16,0,0,1-16,16H99.31l10.35,10.34a8,8,0,0,1-11.32,11.32l-24-24a8,8,0,0,1,0-11.32l24-24a8,8,0,0,1,11.32,11.32L99.31,152H208V48H96v8a8,8,0,0,1-16,0V48A16,16,0,0,1,96,32H208A16,16,0,0,1,224,48ZM168,192a8,8,0,0,0-8,8v8H48V104H156.69l-10.35,10.34a8,8,0,0,0,11.32,11.32l24-24a8,8,0,0,0,0-11.32l-24-24a8,8,0,0,0-11.32,11.32L156.69,88H48a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16H160a16,16,0,0,0,16-16v-8A8,8,0,0,0,168,192Z"/></g></symbol>
+    <symbol id="i-repeat" viewBox="0 0 256 256"><g fill="currentColor"><path d="M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z"/></g></symbol>
+  </defs>
+  <rect width="960" height="600" rx="14" fill="#0e0e10"/>
+  <rect width="960" height="600" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="959" height="599" rx="14" fill="none" stroke="#202024"/>
+  <text x="40" y="50" font-size="18" font-weight="700" fill="#f4f4f5">Narrowing it down, one suspect at a time</text>
+  <rect x="40" y="76" width="880" height="50" rx="10" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="62" y="107" font-size="14" font-weight="700" fill="#8b8b94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1</text>
+  <use href="#i-database" x="88" y="90" width="22" height="22" color="#a5b4fc"/>
+  <text x="122" y="107" font-size="15" font-weight="600" fill="#f4f4f5">Old data?</text>
+  <text x="213.60000000000002" y="107" font-size="13" fill="#a1a1aa">messages correct; chat started at the top, then jumped</text>
+  <rect x="865" y="90" width="43" height="22" rx="11" fill="#fb7185" fill-opacity="0.1" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text x="886.5" y="105" font-size="12" font-weight="500" fill="#fda4af" text-anchor="middle">out</text>
+  <rect x="40" y="138" width="880" height="50" rx="10" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="62" y="169" font-size="14" font-weight="700" fill="#8b8b94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">2</text>
+  <use href="#i-arrows-clockwise" x="88" y="152" width="22" height="22" color="#a5b4fc"/>
+  <text x="122" y="169" font-size="15" font-weight="600" fill="#f4f4f5">Rebuilding?</text>
+  <text x="230.4" y="169" font-size="13" fill="#a1a1aa">every tap rebuilt the screen: ~1,300 views for the chat</text>
+  <rect x="872" y="152" width="36" height="22" rx="11" fill="#4ade80" fill-opacity="0.1" stroke="#4ade80" stroke-opacity="0.5"/>
+  <text x="890" y="167" font-size="12" font-weight="500" fill="#86efac" text-anchor="middle">in</text>
+  <rect x="40" y="200" width="880" height="50" rx="10" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="62" y="231" font-size="14" font-weight="700" fill="#8b8b94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">3</text>
+  <use href="#i-pulse" x="88" y="214" width="22" height="22" color="#a5b4fc"/>
+  <text x="122" y="231" font-size="15" font-weight="600" fill="#f4f4f5">Always drawing?</text>
+  <text x="264" y="231" font-size="13" fill="#a1a1aa">~310 frames per 5 s, only on tabs with a pulsing dot</text>
+  <rect x="844" y="214" width="64" height="22" rx="11" fill="#e0a85a" fill-opacity="0.1" stroke="#e0a85a" stroke-opacity="0.5"/>
+  <text x="876" y="229" font-size="12" font-weight="500" fill="#f2c27b" text-anchor="middle">likely</text>
+  <rect x="40" y="262" width="880" height="50" rx="10" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="62" y="293" font-size="14" font-weight="700" fill="#8b8b94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">4</text>
+  <use href="#i-infinity" x="88" y="276" width="22" height="22" color="#a5b4fc"/>
+  <text x="122" y="293" font-size="15" font-weight="600" fill="#f4f4f5">Code loops, or a missing library?</text>
+  <text x="415.2" y="293" font-size="13" fill="#a1a1aa">JavaScript nearly silent at idle</text>
+  <rect x="865" y="276" width="43" height="22" rx="11" fill="#fb7185" fill-opacity="0.1" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text x="886.5" y="291" font-size="12" font-weight="500" fill="#fda4af" text-anchor="middle">out</text>
+  <rect x="40" y="324" width="880" height="50" rx="10" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="62" y="355" font-size="14" font-weight="700" fill="#8b8b94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">5</text>
+  <use href="#i-stack" x="88" y="338" width="22" height="22" color="#a5b4fc"/>
+  <text x="122" y="355" font-size="15" font-weight="600" fill="#f4f4f5">Keep tabs alive</text>
+  <text x="264" y="355" font-size="13" fill="#a1a1aa">flash gone, but the chat still took ~1.1 s</text>
+  <rect x="816" y="338" width="92" height="22" rx="11" fill="#e0a85a" fill-opacity="0.1" stroke="#e0a85a" stroke-opacity="0.5"/>
+  <text x="862" y="353" font-size="12" font-weight="500" fill="#f2c27b" text-anchor="middle">not enough</text>
+  <rect x="40" y="386" width="880" height="50" rx="10" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="62" y="417" font-size="14" font-weight="700" fill="#8b8b94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">6</text>
+  <use href="#i-gauge" x="88" y="400" width="22" height="22" color="#a5b4fc"/>
+  <text x="122" y="417" font-size="15" font-weight="600" fill="#f4f4f5">Profile the JavaScript</text>
+  <text x="322.8" y="417" font-size="13" fill="#a1a1aa">views 300–400 ms, tab component 125–206 ms, tab checks 50–124 ms</text>
+  <rect x="858" y="400" width="50" height="22" rx="11" fill="#818cf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.5"/>
+  <text x="883" y="415" font-size="12" font-weight="500" fill="#a5b4fc" text-anchor="middle">clue</text>
+  <rect x="40" y="448" width="880" height="50" rx="10" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="62" y="479" font-size="14" font-weight="700" fill="#8b8b94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">7</text>
+  <use href="#i-swap" x="88" y="462" width="22" height="22" color="#a5b4fc"/>
+  <text x="122" y="479" font-size="15" font-weight="600" fill="#f4f4f5">Replace the tab component</text>
+  <text x="348" y="479" font-size="13" fill="#a1a1aa">1,095 → 1,059 ms: barely moved</text>
+  <rect x="830" y="462" width="78" height="22" rx="11" fill="#fb7185" fill-opacity="0.1" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text x="869" y="477" font-size="12" font-weight="500" fill="#fda4af" text-anchor="middle">dead end</text>
+  <rect x="40" y="510" width="880" height="50" rx="10" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <text x="62" y="541" font-size="14" font-weight="700" fill="#8b8b94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">8</text>
+  <use href="#i-repeat" x="88" y="524" width="22" height="22" color="#a5b4fc"/>
+  <text x="122" y="541" font-size="15" font-weight="600" fill="#f4f4f5">Logging build</text>
+  <text x="247.2" y="541" font-size="13" fill="#a1a1aa">each switch drew the new screen 3 times; compiler skipped 4 of 5 tabs</text>
+  <rect x="830" y="524" width="78" height="22" rx="11" fill="#4ade80" fill-opacity="0.1" stroke="#4ade80" stroke-opacity="0.5"/>
+  <text x="869" y="539" font-size="12" font-weight="500" fill="#86efac" text-anchor="middle">found it</text>
+</svg>

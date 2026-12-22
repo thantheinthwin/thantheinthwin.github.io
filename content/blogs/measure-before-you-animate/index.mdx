@@ -1,91 +1,105 @@
 ---
 title: "Measure Before You Animate"
-subtitle: "My app's tabs flickered. Fixing it took a real phone, an AI agent, an animation I couldn't have, and a bug hiding in someone else's code."
-description: "The story of fixing slow, flickering tab switches in my React Native app with an AI agent: measuring on a real phone, an animation the phone couldn't draw, a bug found by reading a library's source, and a layering bug I found in my own photos."
+subtitle: "My app got slow after a redesign. Finding out why took a real phone, an AI agent, a list of wrong suspects, and an animation I couldn't have."
+description: "How an AI agent and I tracked down slow, flickering tab switches in my React Native app on a 2017 phone: frame timing, CPU per thread and memory, the redesign's hidden CPU blur, the suspects we ruled out one by one, and an animation the phone couldn't draw."
 date: "2026-12-21"
 tags: ["React Native", "Performance", "AI", "Mobile"]
 coverImage: "/blog/measure-before-you-animate/cover.svg"
 draft: true
 ---
 
-I'm building a fitness app, and it has a row of tabs at the bottom, like most apps do. One of them is a chat with an AI coach.
+I'm building a fitness app with a row of tabs at the bottom, like most apps. One of them is a chat with an AI coach.
 
-Switching tabs felt wrong. Not broken, just heavy. And every time I opened the chat, it showed an old message for a split second before jumping to the latest one. Once you notice a flicker like that, you can't stop seeing it.
+After I gave the app a new look, it started to feel heavy. Scrolling stuttered, and switching tabs dragged. The chat was the worst: every time I opened it, it showed the oldest messages for a moment, then jumped down to the latest.
 
-An AI agent writes most of the code for this app, so I asked it to find out why. I added one rule: no guesses. I wanted the cause measured, on my own phone.
+An AI agent writes most of the code for this app, so I asked it to find out why, with one rule: no guesses. I wanted every cause measured, on my own phone, a Galaxy S8+ from 2017. If the app is smooth there, it'll be smooth almost anywhere.
 
-## An Old Phone and No Guessing
+It turned out to be two problems that looked like one.
 
-My test phone is a Galaxy S8+ from 2017. If the app feels smooth there, it'll feel smooth almost anywhere.
+## What We Could Measure
 
-The agent spent the first part of the job just watching. It recorded how long each tab switch kept the phone busy, how many frames the screen drew, and took rapid screenshots to see exactly what appeared, frame by frame.
+A phone has a few places where time goes, so the agent measured each one:
 
-Not everything worked. Its first plan was to record a trace of a single switch, but the way it tapped the screen from a computer added almost half a second of delay, and the trace kept missing the moment. So it switched to simpler experiments: change one thing, switch tabs, compare the numbers.
+- **Frames:** how many the screen drew, and how long each took. At 60 frames a second, a frame has about 17 ms. Anything slower is a stutter.
+- **CPU per thread:** the app does its work on separate threads. The **JavaScript thread** runs the app's logic. The **UI thread** is Android laying out and drawing the screen's views. The **render thread** prepares the drawing for the graphics chip.
+- **Memory:** how much RAM the app held.
 
-## What It Found
+One honest gap: we never measured the graphics chip (GPU) itself. Everything below about drawing comes from frame times and from the CPU time spent preparing frames.
 
-Three things, and I wouldn't have guessed any of them.
+## Problem One: The Glass
 
-**Every tap threw a whole screen away.** The app remembered the data, but not the screens. Each switch destroyed the screen you were leaving and built the new one from scratch. The chat rebuilt itself from an older moment first, then caught up. That was the flicker.
+The redesign gave the header and tab bar a frosted-glass look: four live blur layers, three in the header and one always on in the tab bar.
 
-**A tool meant to speed things up had quietly skipped most of the app.** It hit one pattern it didn't support, gave up on those screens, and said nothing.
+On older Android versions, I'd expected that effect to fall back to a cheap, plain tint. It didn't. The blur library fell back to an old method that blurred on the **CPU, before every single frame**, for all four layers.
 
-**The app was busy doing nothing.** On the home screen, with nothing moving, the phone was still redrawing hundreds of frames every few seconds.
+The agent tested it fairly: the same scripted scroll and tab routine, on the redesign with the blur and without it.
 
-![Before: each tap destroys a screen and rebuilds the next. After: every tab stays alive, and hidden ones pause.](/blog/measure-before-you-animate/keep-alive.svg)
+![The same routine with and without the blur: with it, every frame was slow and the app ran at about 10 frames a second](/blog/measure-before-you-animate/blur.svg)
 
-The fixes followed from that. Tabs now stay alive once you've opened them, and a hidden tab simply pauses. The skipped screens now get the speed-up, and the build fails if one is ever skipped again. Hidden work stops when you can't see it. The chat only draws the messages on screen.
+With the blur, the app ran at about **10 frames a second**, and every frame was janky. Without it, it was back near 60. The gradients were the other suspect, so we swapped them for a cheaper kind: no measurable difference. The shadows were never measured.
 
-The numbers on that old phone:
+The blur came out. But that test only shows what the blur cost, not the whole redesign, because the app before the redesign was never measured the same way. And tab switches were still slow.
 
-![Before and after on a Galaxy S8+: work per switch, time until the chat appears, idle redraws, and memory](/blog/measure-before-you-animate/results.svg)
+## Problem Two: The Tabs
 
-The chat now appears in under half a second, showing the latest message, with no flicker.
+With the blur gone, switching to the chat still stuttered. In the three seconds after a tap, 70 to 100% of the frames were janky, and the worst ones took 0.4 to 0.85 seconds to draw.
+
+So the agent measured each thread's CPU time for three seconds after switching to each tab:
+
+![CPU time per thread in the three seconds after switching to each tab, before and after the fixes](/blog/measure-before-you-animate/cpu.svg)
+
+Two things stood out. The UI thread, Android drawing views, used more CPU than JavaScript on almost every tab. And the chat was the heaviest by far: over a second of JavaScript and over two seconds of UI-thread work, for one tap.
+
+## Narrowing It Down
+
+This is the part I enjoyed most: a list of suspects, crossed off one at a time.
+
+![Each suspect, what was measured, and whether it was ruled in or out](/blog/measure-before-you-animate/suspects.svg)
+
+1. **Old data?** The chat's messages were already in memory and correct. Rapid screenshots showed the chat starting at the top of the conversation and jumping to the end a quarter of a second later. So it wasn't old data. It was the chat being **rebuilt from scratch**, scrolled to the top.
+2. **Rebuilding?** Yes. Every tap destroyed the screen you left and built the new one. The chat built about 1,300 views each time, against about 350 for a simpler tab. Its first frame came 1.3 seconds after the tap.
+3. **Something always drawing?** With nothing moving, three tabs drew about 310 frames every 5 seconds, and two drew none. The three that drew were exactly the ones with a small pulsing status dot. That's a match, not proof: we never turned off only the dot to test it.
+4. **My suspect: loops in the code, or a missing data library?** JavaScript was nearly silent at idle, so no loops. A data library wouldn't stop a rebuild. Both ruled out. But it did turn up two tabs reloading data on every visit.
+5. **The obvious fix:** keep every tab alive instead of rebuilding it. The flash disappeared.
+6. **The surprise:** the chat still took about 1.1 seconds to appear. Rebuilding wasn't most of the cost. Memory rose to 714 MB with five tabs alive.
+7. **A profile of the JavaScript:** 300 to 400 ms went to updating the chat's 1,300 views, 125 to 206 ms to the tab component the agent had picked for the fix, and 50 to 124 ms to checking all five tabs.
+8. **A partial dead end:** replacing that tab component removed its cost, but the total barely moved, from 1,095 to 1,059 ms.
+9. **The real culprit:** a temporary logging build showed every switch drawing the new screen **three times**. A compiler that's meant to prevent repeated work had silently skipped four of the five tabs, because of one code pattern it doesn't support. The agent had earlier told me this was already handled because the compiler was on. It wasn't.
+10. **The fix that moved the number:** stop the repeated drawing, and make the chat draw only the messages on screen. Switching to the chat dropped from about 1.1 seconds to about 0.3, and it appears in under half a second, with the latest message.
+
+![Before and after: JavaScript per switch, time until the chat appears, worst frames, idle UI work and memory](/blog/measure-before-you-animate/results.svg)
+
+Memory ended at 612 MB with all five tabs alive, about the same as the original app with only one. So keeping tabs alive didn't end up costing memory.
 
 ## The Animation I Couldn't Have
 
-With the app fast, I got ambitious. I asked for a little motion: when you tap a tab, a soft grey highlight glides over to it.
+With the app faster, I asked for a little motion: a soft highlight that glides to the tab you tap. On my phone, it stuttered.
 
-On my phone, it stuttered. Every time.
+The trace tool couldn't catch it, so the agent ran an experiment: hold the switch back until the glide finishes. The glide then ran at about 17 ms a frame, perfectly smooth. But the moment the switch began, the phone drew **nothing at all for about a quarter of a second**. The animation was never slow. It was landing in a gap with no frames.
 
-The agent went back to its measurements, and the answer was blunt. During a switch, while the new screen is being prepared, the phone draws **no frames at all**, for up to a third of a second. My glide started right as that gap opened. You can't animate through frames that never get drawn.
-
-So it tried a trick: hold the switch back until the glide finishes. The glide became perfectly smooth. I tried it on my phone and said no. I could feel the delay between my tap and the screen. A smooth animation isn't worth an app that feels slower.
+I tried the delayed version anyway and said no. I could feel the lag between my tap and the screen.
 
 ![During a switch, the phone draws nothing. A glide falls into that gap; a quick fade on touch finishes before it.](/blog/measure-before-you-animate/frame-gap.svg)
 
-What shipped instead was designed around the gap. A highlight fades in the moment your finger touches the tab, so fast that it's finished before the gap begins. Then the tab and the new screen change together, in the same frame. Nothing is asked to move while the phone can't draw.
+What shipped is designed around the gap: a highlight fades in the instant your finger lands, finished before the gap begins, and the tab and screen change together in one frame.
 
-That was the lesson I liked most: design the motion around what the device can actually draw.
+## Two More Bugs
 
-## The Bug in Someone Else's Code
+**One in someone else's code.** Screens now fade into each other, but on a tab's first visit, the old screen vanished mid-fade. The agent's first fix was a guess, and it undid it before it shipped. Then it read the navigation library's source and found the library itself snapping the old screen away. The fix was a ten-line patch, plus a check that fails the build if an update ever drops it.
 
-Next I wanted screens to fade softly into each other. It mostly worked, except the first time you visited a tab, the old screen vanished mid-fade instead of fading out.
-
-The agent's first fix was a guess, and it was wrong. It caught that itself and undid it before it shipped.
-
-Then it did the slower, better thing: it opened the source of the navigation library the app uses and read it. The library was the one snapping the old screen away. A first visit triggered an extra refresh halfway through the fade, and by then the library had forgotten the old screen was still fading.
-
-The real fix was ten lines, patched into the library, plus a check that fails the build if a future update ever drops the patch.
-
-## The Bug in My Photos
-
-Then I found one myself. I sent the agent two photos from my phone: a button from the top of a screen drawn over a pop-up sheet that should have covered it, and a floating workout bar sitting on top of another sheet.
-
-On Android, the app quietly removes layers it thinks are unnecessary, to save work. In doing so, it had let those buttons climb above the sheets. One style on the app's outer frame fixed it, by keeping everything inside the frame below the sheets.
+**One in my photos.** I sent the agent two photos: buttons drawn on top of a pop-up sheet that should have covered them. Android had removed layers it thought it didn't need, and the buttons climbed above the sheet. One style on the app's frame fixed it, and a test now taps where that button sits while a sheet is open. It failed without the fix, exactly like my photo, and passed with it.
 
 ![Before: a button climbs above the pop-up sheet. After: the app's frame is one layer, and sheets stay on top.](/blog/measure-before-you-animate/layers.svg)
 
-I asked the question I always ask now: what stops this coming back? The order of layers is now written down in one place and checked on every build. And there's a test that taps exactly where that button sits while a sheet is open. The agent ran it on my phone both ways. Without the fix, it failed exactly like my photo. With the fix, it passed.
+## What's Still Open
 
-## Not Quite Done
-
-One tab is still slower than I'd like to return to, one has a small pulsing dot that keeps the phone redrawing, and one fade still drops frames. They're next.
+The chat improved the most, including at idle, where its UI-thread work fell from 5.7 to 1.3 seconds per 8. Two tabs didn't improve on the UI thread, and I don't know why yet. One tab still takes 0.6 to 0.7 seconds of JavaScript to return to. The pulsing dot still keeps the phone drawing.
 
 ## What I Learned
 
-1. **Measure on the real device first.** The causes were three things I'd never have guessed.
-2. **Design motion around the frames the device can draw.** An animation that lands in a gap with no frames will stutter, whatever its curve.
-3. **Fast beats pretty.** A smooth animation wasn't worth a tap that felt late.
-4. **Read the source before patching around it.** The guess was wrong; reading the code found a ten-line answer.
-5. **Prove a fix both ways.** A test that fails without the fix and passes with it is the one worth keeping.
+1. **Measure every part, and admit what you didn't.** We measured frames, CPU per thread and memory, but never the GPU, so the post doesn't claim anything about it.
+2. **A symptom can have two causes.** The blur made every frame slow. The tabs were slow for a different reason.
+3. **Cross suspects off with evidence.** Old data, loops and a missing library all sounded plausible. The numbers ruled each one out.
+4. **The obvious fix isn't always the big one.** Keeping tabs alive cured the flash but barely touched the delay. Only a profile showed where the time went.
+5. **Check that your tools did their job.** "The compiler handles it" was wrong for four of five screens.
+6. **Design motion around the frames the device can draw.** Fast beats pretty.
