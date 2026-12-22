@@ -66,6 +66,8 @@ So the agent measured each thread's CPU time for three seconds after switching t
 
 Two things stood out. The UI thread, Android drawing views, used more CPU than JavaScript on almost every tab. And the chat was the heaviest by far: over a second of JavaScript and over two seconds of UI-thread work, for one tap.
 
+The fixes didn't help every screen equally. Two of the five still take about as much drawing work as before, and I don't know why yet.
+
 ## Narrowing It Down
 
 This is the part I enjoyed most: a list of suspects, crossed off one at a time.
