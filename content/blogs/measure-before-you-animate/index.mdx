@@ -1,0 +1,119 @@
+---
+title: "Measure Before You Animate"
+subtitle: "My app got slow after a redesign. Finding out why took a real phone, an AI agent, a list of wrong suspects, and an animation I couldn't have."
+description: "How an AI agent and I tracked down slow, flickering tab switches in my React Native app on a 2017 phone: frame timing, CPU per thread and memory, the redesign's hidden CPU blur, the suspects we ruled out one by one, and an animation the phone couldn't draw."
+date: "2026-12-22"
+tags: ["React Native", "Performance", "AI", "Mobile"]
+coverImage: "/blog/measure-before-you-animate/cover.svg"
+draft: false
+---
+
+I'm building a fitness app with a row of tabs at the bottom, like most apps. One of them is a chat with an AI coach.
+
+After I gave the app a new look, it started to feel heavy. Scrolling stuttered, and switching tabs dragged. The chat was the worst: every time I opened it, it showed the oldest messages for a moment, then jumped down to the latest.
+
+An AI agent writes most of the code for this app, so I asked it to find out why, with one rule: no guesses. I wanted every cause measured, on my own phone, a Galaxy S8+ from 2017. If the app is smooth there, it'll be smooth almost anywhere.
+
+| The test phone | |
+|---|---|
+| Model | Samsung Galaxy S8+ (SM-G955F), released 2017 |
+| Chip | Exynos 8895 |
+| CPU | 8 cores: 4 at 2.3 GHz, 4 at 1.7 GHz |
+| GPU | Mali-G71 MP20 |
+| RAM | 4 GB |
+| Screen | 6.2-inch AMOLED, 2960 × 1440, set to 2220 × 1080 during the tests |
+| Android | 9 |
+
+*Model, Android version and screen setting were read from the phone. Chip, CPU, GPU and RAM are [the published specs](https://m.gsmarena.com/samsung_galaxy_s8_plus-8523.php) for that model.*
+
+It turned out to be two problems that looked like one.
+
+## What We Could Measure
+
+A phone has a few places where time goes, so the agent measured each one:
+
+- **Frames:** how many the screen drew, and how long each took. At 60 frames a second, a frame has about 17 ms. Anything slower is a stutter.
+- **CPU per thread:** the app does its work on separate threads. The **JavaScript thread** runs the app's logic. The **UI thread** is Android laying out and drawing the screen's views. The **render thread** prepares the drawing for the graphics chip.
+- **Memory:** how much RAM the app held.
+
+One honest gap: we never measured how hard the graphics chip (GPU) was working. Android has a "GPU rendering" graph, and I did look at it, but despite its name it shows how long each frame takes, not how busy the GPU is.
+
+![The layers every frame passes through, and the CPU time each one used](/blog/measure-before-you-animate/stack.svg)
+
+## Problem One: The Glass
+
+The redesign gave the header and tab bar a frosted-glass look: four live blur layers, three in the header and one always on in the tab bar.
+
+The GPU was the first suspect. Blur is graphics work, so the agent guessed the GPU was choking on it. I turned on Android's GPU rendering graph and watched the coloured bars jump, but moving bars aren't an answer. We needed numbers.
+
+Android also gives similar frame timings as text, and those pointed somewhere else. Out of about 1,070 frames, about 980 were slow on the **UI thread**. That's CPU work, not GPU work.
+
+The blur library's code explained it. On older Android versions, I'd expected the glass to fall back to a cheap, plain tint. Instead it fell back to an old method that blurred on the **CPU, before every single frame**, for all four layers.
+
+The agent tested it fairly: the same scripted scroll and tab routine, on the redesign with the blur and without it.
+
+![The same routine with and without the blur: with it, every frame was slow and the app ran at about 10 frames a second](/blog/measure-before-you-animate/blur.svg)
+
+With the blur, the app ran at about **10 frames a second**, and every frame was janky. Without it, it was back near 60. The gradients were the other suspect, so we swapped them for a cheaper kind: no measurable difference. The shadows were never measured.
+
+The blur came out. But that test only shows what the blur cost, not the whole redesign, because the app before the redesign was never measured the same way. And tab switches were still slow.
+
+## Problem Two: The Tabs
+
+With the blur gone, switching to the chat still stuttered. In the three seconds after a tap, 70 to 100% of the frames were janky, and the worst ones took 0.4 to 0.85 seconds to draw.
+
+So the agent measured each thread's CPU time for three seconds after switching to each tab:
+
+![CPU time per thread in the three seconds after switching to each screen, before and after the fixes](/blog/measure-before-you-animate/cpu.svg)
+
+Two things stood out. The UI thread, Android drawing views, used more CPU than JavaScript on almost every tab. And the chat was the heaviest by far: over a second of JavaScript and over two seconds of UI-thread work, for one tap.
+
+The fixes didn't help every screen equally. Two of the five still take about as much drawing work as before, and I don't know why yet.
+
+## Narrowing It Down
+
+This is the part I enjoyed most: a list of suspects, crossed off one at a time.
+
+![The eight suspects and the verdict on each one](/blog/measure-before-you-animate/suspects.svg)
+
+1. **Old data?** The chat's messages were already in memory and correct. Rapid screenshots showed the chat starting at the top of the conversation and jumping to the end a quarter of a second later. So it wasn't old data. It was the chat being **rebuilt from scratch**, scrolled to the top.
+2. **Rebuilding?** Yes. Every tap destroyed the screen you left and built the new one. The chat built about 1,300 views each time, against about 350 for a simpler tab. Its first frame came 1.3 seconds after the tap.
+3. **Something always drawing?** With nothing moving, three tabs drew about 310 frames every 5 seconds, and two drew none. The three that drew were exactly the ones with a small pulsing status dot. That's a match, not proof: we never turned off only the dot to test it.
+4. **My suspect: loops in the code, or a missing data library?** JavaScript was nearly silent at idle, so no loops. A data library wouldn't stop a rebuild. Both ruled out. But it did turn up two tabs reloading data on every visit.
+5. **The obvious fix:** keep every tab alive instead of rebuilding it. The flash disappeared.
+6. **The surprise:** the chat still took about 1.1 seconds to appear. Rebuilding wasn't most of the cost. And with five tabs alive, memory went up.
+7. **A profile of the JavaScript:** 300 to 400 ms went to updating the chat's 1,300 views, 125 to 206 ms to the tab component the agent had picked for the fix, and 50 to 124 ms to checking all five tabs.
+8. **A partial dead end:** replacing that tab component removed its cost, but the total barely moved, from 1,095 to 1,059 ms.
+9. **The real culprit:** a temporary logging build showed every switch drawing the new screen **three times**. A compiler that's meant to prevent repeated work had silently skipped four of the five tabs, because of one code pattern it doesn't support. The agent had earlier told me this was already handled because the compiler was on. It wasn't.
+10. **The fix that moved the number:** stop the repeated drawing, and make the chat draw only the messages on screen. Switching to the chat dropped from about 1.1 seconds to about 0.3, and it appears in under half a second, with the latest message.
+
+![Before and after: JavaScript per switch, time until the chat appears, worst frames and idle UI work](/blog/measure-before-you-animate/results.svg)
+
+### Five Tabs for Less Than the Price of One
+
+Memory is the result I'm happiest with. The original app held about 675 MB with **one** tab alive. The final build holds 612 MB with **all five**.
+
+It didn't start that way. Keeping five tabs alive first pushed memory up to 714 MB, which is the price you'd expect. The later fixes brought it back down, to below where it started. One of them made the chat build only the messages on or near the screen: the chat alone used to need about 1,300 views, and now all five tabs together need about 1,700.
+
+![Memory at three stages: one screen alive at about 675 MB, five screens alive at 714 MB, and five screens alive at 612 MB](/blog/measure-before-you-animate/memory.svg)
+
+## The Animation I Couldn't Have
+
+With the app faster, I asked for a little motion: a soft highlight that glides to the tab you tap. On my phone, it stuttered.
+
+The trace tool couldn't catch it, so the agent ran an experiment: hold the switch back until the glide finishes. The glide then ran at about 17 ms a frame, perfectly smooth. But the moment the switch began, the phone drew **nothing at all for about a quarter of a second**. The animation was never slow. It was landing in a gap with no frames.
+
+I tried the delayed version anyway and said no. I could feel the lag between my tap and the screen.
+
+![One tap in three versions: a glide that freezes halfway, a smooth glide with a late screen, and the quick light-up that shipped](/blog/measure-before-you-animate/frame-gap.svg)
+
+What shipped is designed around the gap: a highlight fades in the instant your finger lands, finished before the gap begins, and the tab and screen change together in one frame.
+
+## What I Learned
+
+1. **Measure every part, and admit what you didn't.** We measured frames, CPU per thread and memory, but never the GPU's load. The timings pointed at the CPU; they didn't clear the GPU.
+2. **A symptom can have two causes.** The blur made every frame slow. The tabs were slow for a different reason.
+3. **Cross suspects off with evidence.** Old data, loops and a missing library all sounded plausible. The numbers ruled each one out.
+4. **The obvious fix isn't always the big one.** Keeping tabs alive cured the flash but barely touched the delay. Only a profile showed where the time went.
+5. **Check that your tools did their job.** "The compiler handles it" was wrong for four of five screens.
+6. **Design motion around the frames the device can draw.** Fast beats pretty.

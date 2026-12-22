@@ -1,0 +1,87 @@
+<svg viewBox="0 0 960 636" width="960" height="636" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-graphics-card" viewBox="0 0 256 256"><g fill="currentColor"><path d="M232,48H16a8,8,0,0,0-8,8V208a8,8,0,0,0,16,0V192H40v16a8,8,0,0,0,16,0V192H72v16a8,8,0,0,0,16,0V192h16v16a8,8,0,0,0,16,0V192H232a16,16,0,0,0,16-16V64A16,16,0,0,0,232,48Zm0,128H24V64H232Zm-56-16a40,40,0,1,0-40-40A40,40,0,0,0,176,160Zm-24-40a23.74,23.74,0,0,1,2.35-10.34l32,32A23.74,23.74,0,0,1,176,144,24,24,0,0,1,152,120Zm48,0a23.74,23.74,0,0,1-2.35,10.34l-32-32A23.74,23.74,0,0,1,176,96,24,24,0,0,1,200,120ZM80,160a40,40,0,1,0-40-40A40,40,0,0,0,80,160ZM56,120a23.74,23.74,0,0,1,2.35-10.34l32,32A23.74,23.74,0,0,1,80,144,24,24,0,0,1,56,120Zm48,0a23.74,23.74,0,0,1-2.35,10.34l-32-32A23.74,23.74,0,0,1,80,96,24,24,0,0,1,104,120Z"/></g></symbol>
+    <symbol id="i-paint-brush" viewBox="0 0 256 256"><g fill="currentColor"><path d="M232,32a8,8,0,0,0-8-8c-44.08,0-89.31,49.71-114.43,82.63A60,60,0,0,0,32,164c0,30.88-19.54,44.73-20.47,45.37A8,8,0,0,0,16,224H92a60,60,0,0,0,57.37-77.57C182.3,121.31,232,76.08,232,32ZM92,208H34.63C41.38,198.41,48,183.92,48,164a44,44,0,1,1,44,44Zm32.42-94.45q5.14-6.66,10.09-12.55A76.23,76.23,0,0,1,155,121.49q-5.9,4.94-12.55,10.09A60.54,60.54,0,0,0,124.42,113.55Zm42.7-2.68a92.57,92.57,0,0,0-22-22c31.78-34.53,55.75-45,69.9-47.91C212.17,55.12,201.65,79.09,167.12,110.87Z"/></g></symbol>
+    <symbol id="i-layout" viewBox="0 0 256 256"><g fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V96H40V56ZM40,112H96v88H40Zm176,88H112V112H216v88Z"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 256 256"><g fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></g></symbol>
+  </defs>
+  <rect width="960" height="636" rx="14" fill="#0e0e10"/>
+  <rect width="960" height="636" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="959" height="635" rx="14" fill="none" stroke="#202024"/>
+  <style>
+  .p{animation:float 6s ease-in-out infinite}
+  .g{opacity:0;animation:pass 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes pass{0%,22%,100%{opacity:0}8%,14%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.p,.g{animation:none}}
+</style>
+  <text x="40" y="50" font-size="18" font-weight="700" fill="#f4f4f5">Where the time goes, layer by layer</text>
+  <text x="40" y="73" font-size="13" fill="#8b8b94">CPU time in the 3 s after opening the chat, original app</text>
+  <g class="p" style="animation-delay:2.1s">
+  <g class="g" style="animation-delay:2.1s"><path d="M268,394 L456,488 L268,582 L80,488 Z" fill="none" stroke="#8b8b94" stroke-opacity=".07" stroke-width="36" stroke-linejoin="round"/><path d="M268,394 L456,488 L268,582 L80,488 Z" fill="none" stroke="#8b8b94" stroke-opacity=".07" stroke-width="30" stroke-linejoin="round"/><path d="M268,394 L456,488 L268,582 L80,488 Z" fill="none" stroke="#8b8b94" stroke-opacity=".07" stroke-width="24" stroke-linejoin="round"/><path d="M268,394 L456,488 L268,582 L80,488 Z" fill="none" stroke="#8b8b94" stroke-opacity=".07" stroke-width="18" stroke-linejoin="round"/><path d="M268,394 L456,488 L268,582 L80,488 Z" fill="none" stroke="#8b8b94" stroke-opacity=".07" stroke-width="12" stroke-linejoin="round"/><path d="M268,394 L456,488 L268,582 L80,488 Z" fill="none" stroke="#8b8b94" stroke-opacity=".07" stroke-width="6" stroke-linejoin="round"/></g>
+  <path d="M80,488 L268,582 L268,596 L80,502 Z" fill="#0e0e10"/><path d="M80,488 L268,582 L268,596 L80,502 Z" fill="#8b8b94" fill-opacity=".38"/>
+  <path d="M456,488 L268,582 L268,596 L456,502 Z" fill="#0e0e10"/><path d="M456,488 L268,582 L268,596 L456,502 Z" fill="#8b8b94" fill-opacity=".2"/>
+  <path d="M268,394 L456,488 L268,582 L80,488 Z" fill="#131317" fill-opacity=".86"/><path d="M268,394 L456,488 L268,582 L80,488 Z" fill="#8b8b94" fill-opacity=".13" stroke="#8b8b94" stroke-opacity=".9" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <path d="M80,488 L268,394 M80,488 L268,582" stroke="#8b8b94" stroke-opacity=".16" fill="none"/>
+  <path d="M174,535 L362,441 M174,441 L362,535" stroke="#8b8b94" stroke-opacity=".16" fill="none"/>
+  <path d="M268,582 L456,488 M268,394 L456,488" stroke="#8b8b94" stroke-opacity=".16" fill="none"/>
+  <g transform="matrix(.9,.45,-.9,.45,268,540.64)">
+  <use href="#i-graphics-card" x="-21" y="-21" width="42" height="42" color="#a1a1aa"/>
+  </g></g>
+  <g class="p" style="animation-delay:1.4s">
+  <g class="g" style="animation-delay:1.4s"><path d="M268,294 L456,388 L268,482 L80,388 Z" fill="none" stroke="#e0a85a" stroke-opacity=".07" stroke-width="36" stroke-linejoin="round"/><path d="M268,294 L456,388 L268,482 L80,388 Z" fill="none" stroke="#e0a85a" stroke-opacity=".07" stroke-width="30" stroke-linejoin="round"/><path d="M268,294 L456,388 L268,482 L80,388 Z" fill="none" stroke="#e0a85a" stroke-opacity=".07" stroke-width="24" stroke-linejoin="round"/><path d="M268,294 L456,388 L268,482 L80,388 Z" fill="none" stroke="#e0a85a" stroke-opacity=".07" stroke-width="18" stroke-linejoin="round"/><path d="M268,294 L456,388 L268,482 L80,388 Z" fill="none" stroke="#e0a85a" stroke-opacity=".07" stroke-width="12" stroke-linejoin="round"/><path d="M268,294 L456,388 L268,482 L80,388 Z" fill="none" stroke="#e0a85a" stroke-opacity=".07" stroke-width="6" stroke-linejoin="round"/></g>
+  <path d="M80,388 L268,482 L268,496 L80,402 Z" fill="#0e0e10"/><path d="M80,388 L268,482 L268,496 L80,402 Z" fill="#e0a85a" fill-opacity=".38"/>
+  <path d="M456,388 L268,482 L268,496 L456,402 Z" fill="#0e0e10"/><path d="M456,388 L268,482 L268,496 L456,402 Z" fill="#e0a85a" fill-opacity=".2"/>
+  <path d="M268,294 L456,388 L268,482 L80,388 Z" fill="#131317" fill-opacity=".86"/><path d="M268,294 L456,388 L268,482 L80,388 Z" fill="#e0a85a" fill-opacity=".13" stroke="#e0a85a" stroke-opacity=".9" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M80,388 L268,294 M80,388 L268,482" stroke="#e0a85a" stroke-opacity=".16" fill="none"/>
+  <path d="M174,435 L362,341 M174,341 L362,435" stroke="#e0a85a" stroke-opacity=".16" fill="none"/>
+  <path d="M268,482 L456,388 M268,294 L456,388" stroke="#e0a85a" stroke-opacity=".16" fill="none"/>
+  <g transform="matrix(.9,.45,-.9,.45,268,440.64)">
+  <use href="#i-paint-brush" x="-21" y="-21" width="42" height="42" color="#f2c27b"/>
+  </g></g>
+  <g class="p" style="animation-delay:0.7s">
+  <g class="g" style="animation-delay:0.7s"><path d="M268,194 L456,288 L268,382 L80,288 Z" fill="none" stroke="#fb7185" stroke-opacity=".07" stroke-width="36" stroke-linejoin="round"/><path d="M268,194 L456,288 L268,382 L80,288 Z" fill="none" stroke="#fb7185" stroke-opacity=".07" stroke-width="30" stroke-linejoin="round"/><path d="M268,194 L456,288 L268,382 L80,288 Z" fill="none" stroke="#fb7185" stroke-opacity=".07" stroke-width="24" stroke-linejoin="round"/><path d="M268,194 L456,288 L268,382 L80,288 Z" fill="none" stroke="#fb7185" stroke-opacity=".07" stroke-width="18" stroke-linejoin="round"/><path d="M268,194 L456,288 L268,382 L80,288 Z" fill="none" stroke="#fb7185" stroke-opacity=".07" stroke-width="12" stroke-linejoin="round"/><path d="M268,194 L456,288 L268,382 L80,288 Z" fill="none" stroke="#fb7185" stroke-opacity=".07" stroke-width="6" stroke-linejoin="round"/></g>
+  <path d="M80,288 L268,382 L268,396 L80,302 Z" fill="#0e0e10"/><path d="M80,288 L268,382 L268,396 L80,302 Z" fill="#fb7185" fill-opacity=".38"/>
+  <path d="M456,288 L268,382 L268,396 L456,302 Z" fill="#0e0e10"/><path d="M456,288 L268,382 L268,396 L456,302 Z" fill="#fb7185" fill-opacity=".2"/>
+  <path d="M268,194 L456,288 L268,382 L80,288 Z" fill="#131317" fill-opacity=".86"/><path d="M268,194 L456,288 L268,382 L80,288 Z" fill="#fb7185" fill-opacity=".13" stroke="#fb7185" stroke-opacity=".9" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M80,288 L268,194 M80,288 L268,382" stroke="#fb7185" stroke-opacity=".16" fill="none"/>
+  <path d="M174,335 L362,241 M174,241 L362,335" stroke="#fb7185" stroke-opacity=".16" fill="none"/>
+  <path d="M268,382 L456,288 M268,194 L456,288" stroke="#fb7185" stroke-opacity=".16" fill="none"/>
+  <g transform="matrix(.9,.45,-.9,.45,268,340.64)">
+  <use href="#i-layout" x="-21" y="-21" width="42" height="42" color="#fda4af"/>
+  </g></g>
+  <g class="p" style="animation-delay:0.0s">
+  <g class="g" style="animation-delay:0.0s"><path d="M268,94 L456,188 L268,282 L80,188 Z" fill="none" stroke="#818cf8" stroke-opacity=".07" stroke-width="36" stroke-linejoin="round"/><path d="M268,94 L456,188 L268,282 L80,188 Z" fill="none" stroke="#818cf8" stroke-opacity=".07" stroke-width="30" stroke-linejoin="round"/><path d="M268,94 L456,188 L268,282 L80,188 Z" fill="none" stroke="#818cf8" stroke-opacity=".07" stroke-width="24" stroke-linejoin="round"/><path d="M268,94 L456,188 L268,282 L80,188 Z" fill="none" stroke="#818cf8" stroke-opacity=".07" stroke-width="18" stroke-linejoin="round"/><path d="M268,94 L456,188 L268,282 L80,188 Z" fill="none" stroke="#818cf8" stroke-opacity=".07" stroke-width="12" stroke-linejoin="round"/><path d="M268,94 L456,188 L268,282 L80,188 Z" fill="none" stroke="#818cf8" stroke-opacity=".07" stroke-width="6" stroke-linejoin="round"/></g>
+  <path d="M80,188 L268,282 L268,296 L80,202 Z" fill="#0e0e10"/><path d="M80,188 L268,282 L268,296 L80,202 Z" fill="#818cf8" fill-opacity=".38"/>
+  <path d="M456,188 L268,282 L268,296 L456,202 Z" fill="#0e0e10"/><path d="M456,188 L268,282 L268,296 L456,202 Z" fill="#818cf8" fill-opacity=".2"/>
+  <path d="M268,94 L456,188 L268,282 L80,188 Z" fill="#131317" fill-opacity=".86"/><path d="M268,94 L456,188 L268,282 L80,188 Z" fill="#818cf8" fill-opacity=".13" stroke="#818cf8" stroke-opacity=".9" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M80,188 L268,94 M80,188 L268,282" stroke="#818cf8" stroke-opacity=".16" fill="none"/>
+  <path d="M174,235 L362,141 M174,141 L362,235" stroke="#818cf8" stroke-opacity=".16" fill="none"/>
+  <path d="M268,282 L456,188 M268,94 L456,188" stroke="#818cf8" stroke-opacity=".16" fill="none"/>
+  <g transform="matrix(.9,.45,-.9,.45,268,240.64000000000001)">
+  <use href="#i-code" x="-21" y="-21" width="42" height="42" color="#a5b4fc"/>
+  </g></g>
+  <path d="M464,188 H524" stroke="#818cf8" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><circle cx="528" cy="188" r="3.5" fill="#818cf8"/>
+  <text x="546" y="186" font-size="17" font-weight="600" fill="#f4f4f5">JavaScript thread</text>
+  <text x="546" y="208" font-size="13" fill="#a1a1aa">runs the app's logic</text>
+  <text x="920" y="194" font-size="20" font-weight="700" fill="#a5b4fc" text-anchor="end">1.1–1.3 s</text>
+  <path d="M464,288 H524" stroke="#fb7185" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><circle cx="528" cy="288" r="3.5" fill="#fb7185"/>
+  <text x="546" y="286" font-size="17" font-weight="600" fill="#f4f4f5">UI thread</text>
+  <text x="546" y="308" font-size="13" fill="#a1a1aa">lays out and draws the views</text>
+  <text x="920" y="294" font-size="20" font-weight="700" fill="#fda4af" text-anchor="end">2.0–2.4 s</text>
+  <path d="M464,388 H524" stroke="#e0a85a" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><circle cx="528" cy="388" r="3.5" fill="#e0a85a"/>
+  <text x="546" y="386" font-size="17" font-weight="600" fill="#f4f4f5">Render thread</text>
+  <text x="546" y="408" font-size="13" fill="#a1a1aa">prepares the drawing for the GPU</text>
+  <text x="920" y="394" font-size="20" font-weight="700" fill="#f2c27b" text-anchor="end">0.9–1.5 s</text>
+  <path d="M464,488 H524" stroke="#8b8b94" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/><circle cx="528" cy="488" r="3.5" fill="#8b8b94"/>
+  <text x="546" y="486" font-size="17" font-weight="600" fill="#f4f4f5">GPU</text>
+  <text x="546" y="508" font-size="13" fill="#a1a1aa">puts the pixels on the screen</text>
+  <text x="920" y="494" font-size="15" font-weight="700" fill="#8b8b94" text-anchor="end">not measured</text>
+</svg>
