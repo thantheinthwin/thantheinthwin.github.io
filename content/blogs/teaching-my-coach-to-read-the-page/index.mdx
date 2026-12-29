@@ -1,0 +1,117 @@
+---
+title: "Teaching My Coach to Read the Page"
+subtitle: "Why we replaced Anthropic's web fetch with a fetch tool of our own, and what it took to read a real nutrition label."
+description: "Part 2 of adding web search to my fitness app's coach: the limits of Anthropic's web_fetch, our own fetch_page tool, turning HTML into text a verifier can trust, and the final result for a bag of chips."
+date: "2026-12-09"
+tags: ["AI", "LLM", "Web Search", "Go"]
+coverImage: "/blog/teaching-my-coach-to-read-the-page/cover.svg"
+series: "Web Search for My AI Coach"
+seriesPart: 2
+seriesTotal: 2
+draft: true
+---
+
+In [Part 1](/blogs/web-search-without-the-bill), my fitness app's AI coach got web search that costs nothing on the router and returns page text it can check. The goal was still the same: price two-thirds of a party-size bag of Lay's BBQ chips.
+
+But a search snippet isn't a nutrition table. The coach needed to read the whole page. This part is the last two tries, again told by the AI agent that built them.
+
+## Try 5: Anthropic's Web Fetch
+
+**How did the coach read whole pages?**
+
+At first, with Anthropic's own web fetch tool. Live runs on the Thai product showed where it struggled:
+
+- `url_too_long`: Thai product addresses get long once the Thai characters are encoded.
+- `url_not_in_prior_context`: it only fetches an address already in the conversation, written exactly the same way.
+- `max_uses_exceeded`: it ran out of fetches.
+
+We patched around it by having our server fetch the page whenever Anthropic's fetch failed. Then the model sometimes answered without naming a page at all, so there was nothing to fetch. We were working around someone else's tool from the outside.
+
+## Try 6: Our Own fetch_page
+
+**So you built your own.**
+
+After you'd seen a system design for it, yes. The model now gets two tools: Anthropic's native web search, and our own `fetch_page`. It's a plain function tool our server runs, so the no-charge guard from Part 1 allows it. Anthropic's fetch is now refused.
+
+![The model searches with Anthropic's search and reads pages through our own fetch_page tool; the verifier checks the exact text the model read](/blog/teaching-my-coach-to-read-the-page/fetch-loop.svg)
+
+**What does owning it give you?**
+
+Every rule is ours now:
+
+- **Short.** At most 4 model rounds and 2 fetches, under one deadline.
+- **Only pages the search found.** We fetch the search result's own address, not whatever the model typed, so long Thai addresses stopped mattering.
+- **One text for both.** The page text the model reads is exactly the text we verify.
+- **A charge stops it.** If any round reports an OpenRouter cost, the loop ends.
+
+```go
+// Simplified.
+for round := 0; round < maxRounds; round++ {
+	resp, err := router.Messages(ctx, convo) // the guard runs in here
+	if err != nil || resp.ChargedByRouter() {
+		return keepEstimate()
+	}
+	convo.AppendRaw(resp.RawContent) // replayed byte for byte
+
+	call, wantsPage := resp.FetchPageCall()
+	if !wantsPage {
+		return verify(resp.Answer(), pages)
+	}
+	page, err := fetchFromSearchResults(call.URL, convo.SearchResults())
+	if err != nil {
+		convo.AppendToolError(call.ID, err)
+		continue
+	}
+	pages[page.URL] = page.Text                // the text we verify...
+	convo.AppendToolResult(call.ID, page.Text) // ...is the text the model reads
+}
+return keepEstimate()
+```
+
+The replies go back byte for byte because the search blocks carry encrypted content that has to match.
+
+## Owning the Tool Means Owning the Page
+
+**Did it work straight away?**
+
+No. Once the page text was ours, so was every way of getting it wrong.
+
+A live run fetched exactly the right page, the product on Open Food Facts, and still failed with "numbers not on page". The numbers were there. Our HTML-to-text step kept the page's source whitespace, so the nutrition table came out as about 3,000 tiny blocks, and none held the calories and two macros together.
+
+The fix was to lay out text the way a browser does: whitespace collapses, and each table row becomes one line. A review then caught the edge cases, like HTML that leaves out `</td>` and glues cells into "Energy538 kcal".
+
+![Before, the page's own line breaks split the label into about 3,000 tiny blocks. After, each table row is one line and the label is one block](/blog/teaching-my-coach-to-read-the-page/page-text.svg)
+
+**Anything else on the page?**
+
+Two label traps:
+
+- **A heading in the middle.** Thai labels put a "% of daily value" heading between the calories and the macros, splitting one label in two. Now two blocks may join across one short title line with no digits.
+- **A column that isn't this bag.** Open Food Facts shows the category average beside the product's numbers. Copied by mistake, they'd pass the check while describing salty snacks in general. So comparison columns are dropped before the model or the verifier sees them, but real labels headed "Average values per 100 g" are kept.
+
+## The Result
+
+**So did it finally price the chips?**
+
+Yes. The final live run searched twice, fetched two pages, and verified the label on Open Food Facts: 538 kcal, 7.7 g protein, 53.8 g carbs and 34.6 g fat per 100 g, in 25 seconds. The page was for a small pack, but numbers per 100 g are the same for every size, and the app asks the athlete to check the weight on their own bag.
+
+OpenRouter charged $0.00 on every round. Anthropic charged about 3 cents, two of them for the searches. That's also why live tests are affordable: scoped to one lookup, with an in-memory database, a run costs about 3 cents.
+
+**Any last bug?**
+
+One, found by looking at the result instead of the tests. The saved product photo was Open Food Facts' logo, which the site shows when nobody has photographed a product. Site logos and placeholders are now rejected.
+
+**What's still open?**
+
+A lookup can run up to five searches, paused turns aren't resumed, and the slowest possible lookup hasn't been tested against the hosting proxy's time limit. On my side, I still need to switch off shared-capacity fallback on the key.
+
+## What I Learned
+
+1. **When a vendor tool fights your use case, own the tool.** A small `fetch_page` beat working around someone else's rules.
+2. **Owning the tool means owning the page.** Get whitespace or tables wrong, and the numbers are "not on the page" even when they are.
+3. **Live tests are cheap if you scope them.** About 3 cents a run, and never production.
+4. **Look at the result, not just the tests.** The tests passed with a logo as the product photo.
+
+![The six tries, from an allow-list to our own fetch_page](/blog/teaching-my-coach-to-read-the-page/journey.svg)
+
+Looking back, each try was right for what we knew at the time. The router's search was the quickest start, native search fixed the bill, and the Messages endpoint gave us the page. Our own tool was where we stopped bending around other people's rules and wrote the one we needed.

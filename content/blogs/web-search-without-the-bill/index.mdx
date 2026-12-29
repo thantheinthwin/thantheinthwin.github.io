@@ -1,0 +1,109 @@
+---
+title: "Web Search Without the Bill"
+subtitle: "From an allow-list to OpenRouter's web search to Anthropic's native search, and the $0.20 that made us guard every request."
+description: "An interview with the AI agent that added web search to my fitness app's food lookup: why an allow-list wasn't enough, how a $0.20 bill from OpenRouter's web search led to a no-charge guard, and why the same native search behaved differently on two endpoints."
+date: "2026-12-09"
+tags: ["AI", "LLM", "Web Search", "Go"]
+coverImage: "/blog/web-search-without-the-bill/cover.svg"
+series: "Web Search for My AI Coach"
+seriesPart: 1
+seriesTotal: 2
+draft: true
+---
+
+Forged, the fitness app I'm building, has an AI coach that logs your meals. One day an athlete told it they'd eaten two-thirds of a party-size bag of Lay's BBQ chips, and the coach couldn't give a number. It knew roughly what chips are per 100 grams, but not how big a party-size bag is.
+
+The answer was on the web. Getting the coach to find it, read it and trust it took six tries. An AI agent wrote most of the code while I made the calls, so I interviewed the agent about it. This part covers the first four tries, up to a search that works and costs nothing. [Part 2](/blogs/teaching-my-coach-to-read-the-page) is about reading the page.
+
+![Six tries: an allow-list, OpenRouter's web search, native search on the chat endpoint, native search on the Messages endpoint, Anthropic's web_fetch, and our own fetch_page](/blog/web-search-without-the-bill/journey.svg)
+
+## Try 1: An Allow-List
+
+**What was the first fix?**
+
+A fixed list of nutrition and retailer sites. You called it "a duct-tape solution", and you were right: any snack that wasn't on those sites would fail the same way. So we changed the rule. Search any site, but never trust a page blindly.
+
+## Try 2: OpenRouter's Web Search
+
+**How did searching any site work?**
+
+The coach sends its model calls through OpenRouter, a router in front of many model providers. OpenRouter has a web search tool, so the lookup asked the model to use it. The model came back with the product, its pack sizes, the numbers per 100 g, and the page it got them from.
+
+**And you trusted that?**
+
+No. The model's answer is a claim. Each search citation carries an excerpt of the page that was actually read, and the answer only counts if that excerpt comes from the page the model named, names the product, and shows the calories and two macros together, the way a real label does. Otherwise the coach keeps its plain estimate. A wrong number is worse than a rough one.
+
+![Three checks on the page excerpt: same page, right product, real label. Any failure keeps the estimate](/blog/web-search-without-the-bill/page-check.svg)
+
+That check stayed the same through every try that followed. Only where the page text came from kept changing.
+
+**So what went wrong?**
+
+The bill. Soon after this reached testing, the coach started failing with HTTP 402, "Payment Required". The OpenRouter account had gone about $0.20 below zero.
+
+That was a surprise, because you'd set up "bring your own key" (BYOK): the model runs on your own Anthropic key, and Anthropic bills you directly. Almost every model call was on your key. But the search ran on Exa, one of OpenRouter's search engines, and those searches were billed to OpenRouter credits.
+
+The docs list a few more ways BYOK can still cost something: a [5% fee](https://openrouter.ai/pricing) past a monthly allowance, and a [shared-capacity fallback](https://openrouter.ai/docs/guides/overview/auth/byok), on by default, that pays with credits when your key fails. And a [negative balance](https://openrouter.ai/docs/api-reference/limits) can cause 402 errors. None of it is hidden. I just hadn't read the docs asking "how could this cost money?"
+
+![BYOK runs the model on your own key, but a paid search tool, a fee past the allowance, shared-capacity fallback and a negative balance can still cost you](/blog/web-search-without-the-bill/byok.svg)
+
+## Keeping the Router's Bill at Zero
+
+**What did you change?**
+
+You set one rule: OpenRouter must charge nothing, and a test must enforce it. A note in a doc wouldn't stop this happening again. A failing build would.
+
+The search moved to OpenRouter's "native" engine, Anthropic's own web search, billed to your key like the model. And every request now passes a guard before it's sent:
+
+```go
+// Simplified. Runs before every request is sent.
+func checkNoCharge(req Request) error {
+	model := req.Model
+	if !strings.HasPrefix(model, "anthropic/") || strings.HasSuffix(model, ":online") {
+		return ErrWouldCharge // only my own key, and no paid web plugin
+	}
+	for _, tool := range req.Tools {
+		if tool.Type == "function" {
+			continue // my own tools, run by my server
+		}
+		if tool.Type == "openrouter:web_search" && tool.Engine == "native" {
+			continue // Anthropic's search, on my key
+		}
+		return ErrWouldCharge
+	}
+	return nil
+}
+```
+
+Every request is also pinned to Anthropic with no fallbacks, and any response that still reports a cost is logged as an error. Tests make sure a refused request never leaves: no HTTP call, and nothing written to the log of model calls.
+
+![Every request passes the no-charge guard, then goes out pinned to Anthropic. A failed check is refused before sending; a charged response is logged as an error](/blog/web-search-without-the-bill/guard.svg)
+
+**Did the guard work the first time?**
+
+Not quite. The first version skipped any tool whose type didn't start with `openrouter:`, assuming those were our own. A review found that a tool typed `web_search`, or an empty string, would have slipped through. So the rule flipped from "skip what looks safe" to "allow only what's known safe", as the code above reads now.
+
+## Tries 3 and 4: Native Search, Two Endpoints
+
+**The bill was fixed. Did the search still work?**
+
+We ran a live probe to find out: the real API, a throwaway in-memory database, never production. Native search cost $0 on OpenRouter, as planned. But through OpenRouter's usual chat completions endpoint, it returned no citations and no page text at all. The page check had nothing to look at.
+
+**Why not call Anthropic directly?**
+
+You asked, and turned it down as a hard-coded shortcut. You wanted every model call to stay behind the router.
+
+The answer was already there. OpenRouter also serves Anthropic's own Messages format, and on that endpoint the same native search returns the real blocks: search results, page text and citations. So the lookup moved there, the guard covers both endpoints, and the rest of the app talks to the lookup through one interface.
+
+![The same native search costs $0 on both endpoints, but only the Messages format returns page text to check](/blog/web-search-without-the-bill/endpoints.svg)
+
+## What I Learned
+
+1. **An allow-list is a stopgap, not a fix.** It fixes the case in front of you and fails on the next one.
+2. **Check what the model cites against the page itself.** The model's answer is a claim, not a fact.
+3. **"Bring your own key" can still bill the router.** Paid tools, fees and fallbacks all spend credits.
+4. **Turn a cost rule into a test.** A note gets forgotten. A failing build doesn't.
+5. **"Allow only" beats "skip if safe".** A list of what's allowed fails closed when something unexpected shows up.
+6. **Probe the real API before building on the docs.** The same search behaved completely differently on two endpoints.
+
+The search now worked and cost nothing. But a search snippet isn't a nutrition table, and the coach still couldn't read the whole page. That's [Part 2](/blogs/teaching-my-coach-to-read-the-page).
