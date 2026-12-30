@@ -1,0 +1,111 @@
+<svg viewBox="0 0 760 752" width="760" height="752" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Isometric projection based on ISO-GLOW (https://isoglow.dev) and iso-figure, MIT License, Copyright (c) 2026 April Zhu, Tolga Cohce -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="752" rx="14" fill="#0e0e10"/>
+  <rect width="760" height="752" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="759" height="751" rx="14" fill="none" stroke="#202024"/>
+  <style>
+  .o{animation:o 4s ease-in-out infinite}
+  .w{animation:w 3s ease-in-out infinite}
+  @keyframes o{0%,100%{opacity:1}50%{opacity:.6}}
+  @keyframes w{0%,30%,100%{opacity:1}12%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.o,.w{animation:none}}
+</style>
+  <text x="36" y="52" font-size="24" font-weight="700" fill="#f4f4f5">From two places to one</text>
+  <text x="36" y="82" font-size="17" fill="#a1a1aa">Where problems got reported, before and after.</text>
+  <style>.b{animation:b 2.8s steps(1,end) infinite}.l{animation:l 5s ease-in-out infinite}@keyframes b{0%,100%{opacity:1}50%{opacity:.25}70%{opacity:1}}@keyframes l{0%,100%{opacity:1}50%{opacity:.35}}.f{animation:f 1.2s linear infinite}.r{animation:r 1.2s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}@keyframes r{to{stroke-dashoffset:16}} @media (prefers-reduced-motion:reduce){.m{animation:none!important}}</style>
+  <text x="36" y="130" font-size="21" font-weight="700" fill="#f2c27b">Before</text>
+  <path d="M140,258 H192" fill="none" stroke="#e0a85a" stroke-width="3" class="m f" stroke-dasharray="7 9"/>
+  <path d="M530,258 H590" fill="none" stroke="#71717a" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>
+  <g transform="matrix(0.87 -0.5 0 1 116.85 338)"><rect width="42" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 26.78 286)"><rect width="104" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 63.15 265)"><rect width="104" height="42" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 63.15 265)"><rect x="10" y="10" width="84" height="22" fill="#e0a85a" fill-opacity=".1"/><rect x="11.5" y="11.5" width="81" height="19" fill="#e0a85a" fill-opacity=".1"/><rect x="13" y="13" width="78" height="16" fill="#e0a85a" fill-opacity=".1"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 116.85 192)"><rect width="14" height="132" fill="#141417" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 0 1 51.03 154)"><rect width="76" height="132" fill="#141417" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 63.15 147)"><rect width="76" height="14" fill="#1b1b1f" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 0 1 51.03 154)"><g transform="translate(6 6)"><rect width="64" height="120" rx="9" fill="#09090b" stroke="#e0a85a" stroke-width="1.4"/><rect x="7" y="12" width="50" height="20" rx="5" fill="#e0a85a" fill-opacity="0.4"/><rect x="7" y="39" width="50" height="20" rx="5" fill="#e0a85a" fill-opacity="0.2"/><rect x="7" y="66" width="50" height="20" rx="5" fill="#e0a85a" fill-opacity="0.2"/><rect x="7" y="93" width="50" height="20" rx="5" fill="#e0a85a" fill-opacity="0.2"/></g></g>
+  <g transform="matrix(0.87 -0.5 0 1 307.9 336)"><rect width="40" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 181.46 263)"><rect width="146" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 216.1 243)"><rect width="146" height="40" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 216.1 243)"><rect x="8" y="8" width="130" height="24" fill="#e0a85a" fill-opacity=".1"/><rect x="9.5" y="9.5" width="127" height="21" fill="#e0a85a" fill-opacity=".1"/><rect x="11" y="11" width="124" height="18" fill="#e0a85a" fill-opacity=".1"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 307.9 220)"><rect width="16" height="104" fill="#141417" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 0 1 202.24 159)"><rect width="122" height="104" fill="#141417" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 216.1 151)"><rect width="122" height="16" fill="#1b1b1f" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 0 1 202.24 159)"><rect x="7" y="7" width="108" height="90" rx="6" fill="#09090b" stroke="#e0a85a" stroke-width="1.5"/><rect x="7" y="7" width="108" height="90" rx="6" fill="#e0a85a" fill-opacity=".12"/><text x="61" y="32" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">PostHog</text><rect class="m l" style="animation-delay:0.0s" x="17" y="46" width="61.599999999999994" height="6" rx="3" fill="#f2c27b" fill-opacity=".85"/><rect class="m l" style="animation-delay:0.5s" x="17" y="59" width="44" height="6" rx="3" fill="#f2c27b" fill-opacity=".85"/><rect class="m l" style="animation-delay:1.0s" x="17" y="72" width="54.56" height="6" rx="3" fill="#f2c27b" fill-opacity=".85"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 415.46 334)"><rect width="60" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 356.57 300)"><rect width="68" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 408.54 270)"><rect width="68" height="60" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 415.46 228)"><rect width="40" height="96" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 373.89 204)"><rect width="48" height="96" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 408.54 184)"><rect width="48" height="40" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 373.89 204)"><rect x="7" y="7" width="34" height="15.5" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="31" cy="14.75" r="2.8" fill="#3f3f46"/><path d="M14,14.75 h15.36" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="27.5" width="34" height="15.5" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="31" cy="35.25" r="2.8" fill="#3f3f46"/><path d="M14,35.25 h15.36" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="48" width="34" height="15.5" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="31" cy="55.75" r="2.8" fill="#3f3f46"/><path d="M14,55.75 h15.36" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="68.5" width="34" height="15.5" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="31" cy="76.25" r="2.8" fill="#3f3f46"/><path d="M14,76.25 h15.36" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 491.46 334)"><rect width="60" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 432.57 300)"><rect width="68" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 484.54 270)"><rect width="68" height="60" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 491.46 228)"><rect width="40" height="96" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 449.89 204)"><rect width="48" height="96" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 484.54 184)"><rect width="48" height="40" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 449.89 204)"><rect x="7" y="7" width="34" height="15.5" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="31" cy="14.75" r="2.8" fill="#3f3f46"/><path d="M14,14.75 h15.36" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="27.5" width="34" height="15.5" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="31" cy="35.25" r="2.8" fill="#3f3f46"/><path d="M14,35.25 h15.36" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="48" width="34" height="15.5" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="31" cy="55.75" r="2.8" fill="#3f3f46"/><path d="M14,55.75 h15.36" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="68.5" width="34" height="15.5" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="31" cy="76.25" r="2.8" fill="#3f3f46"/><path d="M14,76.25 h15.36" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 705.9 336)"><rect width="40" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 579.46 263)"><rect width="146" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 614.1 243)"><rect width="146" height="40" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 705.9 220)"><rect width="16" height="104" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 600.24 159)"><rect width="122" height="104" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 614.1 151)"><rect width="122" height="16" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 600.24 159)"><rect x="7" y="7" width="108" height="90" rx="6" fill="#09090b" stroke="#3a3a41" stroke-width="1.5"/><text x="61" y="32" text-anchor="middle" font-size="19" font-weight="700" fill="#71717a">Grafana</text></g>
+  <text x="90" y="366" font-size="18" font-weight="700" fill="#f4f4f5" text-anchor="middle">App</text>
+  <text x="262" y="366" font-size="18" font-weight="700" fill="#f4f4f5" text-anchor="middle">PostHog</text>
+  <text x="262" y="390" font-size="16" font-weight="600" fill="#f2c27b" text-anchor="middle">app events</text>
+  <text x="450" y="366" font-size="18" font-weight="700" fill="#f4f4f5" text-anchor="middle">Both servers</text>
+  <text x="660" y="366" font-size="18" font-weight="700" fill="#f4f4f5" text-anchor="middle">Grafana</text>
+  <text x="660" y="390" font-size="16" font-weight="600" fill="#a1a1aa" text-anchor="middle">never got a log</text>
+  <line x1="36" y1="420" x2="724" y2="420" stroke="#2a2a30" stroke-width="1"/>
+  <text x="36" y="462" font-size="21" font-weight="700" fill="#86efac">After</text>
+  <path d="M162,590 H280" fill="none" stroke="#4ade80" stroke-width="3" class="m f" stroke-dasharray="7 9"/>
+  <path d="M480,590 H578" fill="none" stroke="#4ade80" stroke-width="3" class="m r" stroke-dasharray="7 9"/>
+  <g transform="matrix(0.87 -0.5 0 1 136.85 670)"><rect width="42" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 46.78 618)"><rect width="104" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 83.15 597)"><rect width="104" height="42" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 83.15 597)"><rect x="10" y="10" width="84" height="22" fill="#4ade80" fill-opacity=".1"/><rect x="11.5" y="11.5" width="81" height="19" fill="#4ade80" fill-opacity=".1"/><rect x="13" y="13" width="78" height="16" fill="#4ade80" fill-opacity=".1"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 136.85 524)"><rect width="14" height="132" fill="#141417" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 0 1 71.03 486)"><rect width="76" height="132" fill="#141417" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 83.15 479)"><rect width="76" height="14" fill="#1b1b1f" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 0 1 71.03 486)"><g transform="translate(6 6)"><rect width="64" height="120" rx="9" fill="#09090b" stroke="#4ade80" stroke-width="1.4"/><rect x="7" y="12" width="50" height="20" rx="5" fill="#4ade80" fill-opacity="0.4"/><rect x="7" y="39" width="50" height="20" rx="5" fill="#4ade80" fill-opacity="0.2"/><rect x="7" y="66" width="50" height="20" rx="5" fill="#4ade80" fill-opacity="0.2"/><rect x="7" y="93" width="50" height="20" rx="5" fill="#4ade80" fill-opacity="0.2"/></g></g>
+  <g transform="matrix(0.87 -0.5 0 1 450.15 668)"><rect width="40" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 275.21 567)"><rect width="202" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 309.85 547)"><rect width="202" height="40" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 309.85 547)"><rect x="8" y="8" width="186" height="24" fill="#4ade80" fill-opacity=".1"/><rect x="9.5" y="9.5" width="183" height="21" fill="#4ade80" fill-opacity=".1"/><rect x="11" y="11" width="180" height="18" fill="#4ade80" fill-opacity=".1"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 450.15 522)"><rect width="16" height="134" fill="#141417" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 0 1 296 433)"><rect width="178" height="134" fill="#141417" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 309.85 425)"><rect width="178" height="16" fill="#1b1b1f" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 0 1 296 433)"><rect x="7" y="7" width="164" height="120" rx="6" fill="#09090b" stroke="#4ade80" stroke-width="1.5"/><rect x="7" y="7" width="164" height="120" rx="6" fill="#4ade80" fill-opacity=".12"/><text x="89" y="32" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">PostHog</text><rect class="m l" style="animation-delay:0.0s" x="17" y="48" width="100.8" height="6" rx="3" fill="#86efac" fill-opacity=".85"/><rect class="m l" style="animation-delay:0.5s" x="17" y="61" width="72" height="6" rx="3" fill="#86efac" fill-opacity=".85"/><rect class="m l" style="animation-delay:1.0s" x="17" y="74" width="89.28" height="6" rx="3" fill="#86efac" fill-opacity=".85"/><rect class="m l" style="animation-delay:1.5s" x="17" y="87" width="57.6" height="6" rx="3" fill="#86efac" fill-opacity=".85"/><rect class="m l" style="animation-delay:2.0s" x="17" y="100" width="95.04" height="6" rx="3" fill="#86efac" fill-opacity=".85"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 615.46 666)"><rect width="60" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 556.57 632)"><rect width="68" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 608.54 602)"><rect width="68" height="60" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 608.54 602)"><rect x="6" y="6" width="56" height="48" fill="#4ade80" fill-opacity=".1"/><rect x="7.5" y="7.5" width="53" height="45" fill="#4ade80" fill-opacity=".1"/><rect x="9" y="9" width="50" height="42" fill="#4ade80" fill-opacity=".1"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 615.46 560)"><rect width="40" height="96" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 573.89 536)"><rect width="48" height="96" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 608.54 516)"><rect width="48" height="40" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 573.89 536)"><rect x="7" y="7" width="34" height="15.5" rx="3" fill="#4ade80" fill-opacity="0.28" stroke="#4ade80"/><circle cx="31" cy="14.75" r="2.8" fill="#fff" class="m b" style="animation-delay:-0.0s"/><path d="M14,14.75 h15.36" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="27.5" width="34" height="15.5" rx="3" fill="#4ade80" fill-opacity="0.28" stroke="#4ade80"/><circle cx="31" cy="35.25" r="2.8" fill="#fff" class="m b" style="animation-delay:-0.7s"/><path d="M14,35.25 h15.36" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="48" width="34" height="15.5" rx="3" fill="#4ade80" fill-opacity="0.28" stroke="#4ade80"/><circle cx="31" cy="55.75" r="2.8" fill="#fff" class="m b" style="animation-delay:-1.4s"/><path d="M14,55.75 h15.36" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="68.5" width="34" height="15.5" rx="3" fill="#4ade80" fill-opacity="0.28" stroke="#4ade80"/><circle cx="31" cy="76.25" r="2.8" fill="#fff" class="m b" style="animation-delay:-2.1s"/><path d="M14,76.25 h15.36" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 691.46 666)"><rect width="60" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 632.57 632)"><rect width="68" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 684.54 602)"><rect width="68" height="60" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 684.54 602)"><rect x="6" y="6" width="56" height="48" fill="#4ade80" fill-opacity=".1"/><rect x="7.5" y="7.5" width="53" height="45" fill="#4ade80" fill-opacity=".1"/><rect x="9" y="9" width="50" height="42" fill="#4ade80" fill-opacity=".1"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 691.46 560)"><rect width="40" height="96" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 649.89 536)"><rect width="48" height="96" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 684.54 516)"><rect width="48" height="40" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 649.89 536)"><rect x="7" y="7" width="34" height="15.5" rx="3" fill="#4ade80" fill-opacity="0.28" stroke="#4ade80"/><circle cx="31" cy="14.75" r="2.8" fill="#fff" class="m b" style="animation-delay:-0.0s"/><path d="M14,14.75 h15.36" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="27.5" width="34" height="15.5" rx="3" fill="#4ade80" fill-opacity="0.28" stroke="#4ade80"/><circle cx="31" cy="35.25" r="2.8" fill="#fff" class="m b" style="animation-delay:-0.7s"/><path d="M14,35.25 h15.36" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="48" width="34" height="15.5" rx="3" fill="#4ade80" fill-opacity="0.28" stroke="#4ade80"/><circle cx="31" cy="55.75" r="2.8" fill="#fff" class="m b" style="animation-delay:-1.4s"/><path d="M14,55.75 h15.36" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="68.5" width="34" height="15.5" rx="3" fill="#4ade80" fill-opacity="0.28" stroke="#4ade80"/><circle cx="31" cy="76.25" r="2.8" fill="#fff" class="m b" style="animation-delay:-2.1s"/><path d="M14,76.25 h15.36" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/></g>
+  <text x="110" y="698" font-size="18" font-weight="700" fill="#f4f4f5" text-anchor="middle">App</text>
+  <text x="380" y="698" font-size="18" font-weight="700" fill="#f4f4f5" text-anchor="middle">PostHog</text>
+  <text x="380" y="722" font-size="16" font-weight="600" fill="#86efac" text-anchor="middle">everything</text>
+  <text x="650" y="698" font-size="18" font-weight="700" fill="#f4f4f5" text-anchor="middle">Both servers</text>
+</svg>

@@ -1,0 +1,126 @@
+---
+title: "My App Failed and Told Nobody"
+subtitle: "A failed test purchase left no trace. By that evening, my app and both its servers were reporting to one place, and I could see what comes next."
+description: "How one silent failure led me to drop Grafana and move my fitness app's logs and errors to PostHog in one day: what we gave up, the rule that stops silent errors, what it caught the same night, and why it matters for building an app with AI agents."
+date: "2026-12-31"
+tags: ["Observability", "AI", "Agents", "Mobile"]
+coverImage: "/blog/my-app-failed-and-told-nobody/cover.svg"
+draft: true
+---
+
+I made a purchase fail on purpose.
+
+I'm building Forged, an AI fitness coaching app. It hasn't launched, so this was a test: tap buy, make the payment fail, then go and find the error in the logs.
+
+There was no error in the logs. There was nothing at all.
+
+![The app showed the error on screen, and nothing else knew: no app record, and the server was never called](/blog/my-app-failed-and-told-nobody/silent.svg)
+
+The app had caught the error, shown a message on screen, and moved on. My server didn't know either, because the app only calls it after a purchase *succeeds*. If a real customer had hit this, the only record would have been their memory of it.
+
+So I asked the agent that writes most of my code for two things: log this, and make sure it can't happen again.
+
+## It Wasn't Just the Purchase
+
+The agent counted. The app had **402 places** that catch an error. About 75 of them looked like real gaps: something went wrong and nobody was told. The two servers had about 35 more.
+
+None of these were crashes. That's what makes them easy to miss. Each one was a reasonable line of code that says "if this fails, carry on".
+
+## Why Two Places?
+
+I already had two tools. PostHog recorded what people do in the app. Grafana was meant to hold the server logs, and the code to send them was built weeks earlier. We had never switched it on, so not one log line had reached it.
+
+The agent's first advice was to keep both: PostHog for the phone, Grafana for the servers. I asked:
+
+> why in different places? Can't grafana do what posthog does?
+
+It was a better question than I knew. One tool could do most of both jobs, but it was the other one.
+
+![Before, server logs never reached Grafana. Now everything reports to PostHog](/blog/my-app-failed-and-told-nobody/one-place.svg)
+
+- PostHog [accepts OpenTelemetry logs](https://posthog.com/docs/logs/installation/other), a shared format, and my servers were already built to send them.
+- Grafana's React Native kit was [still in private preview](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-applications/frontend-observability/mobile/), and moving to it meant redoing finished work.
+- What a person did, and why the server said no, would sit side by side, joined by a request ID.
+
+About fifteen minutes after the failed purchase, I decided: "ok let's ditch Grafana."
+
+## What We Gave Up
+
+This isn't a "Grafana is bad" post. We gave up real things:
+
+| We lost | What we have instead |
+| --- | --- |
+| Alerts on a percentage, like ["over 5% of requests fail"](https://grafana.com/docs/loki/latest/alert/) | Log alerts on a fixed number of lines |
+| Stronger server charts | Simpler ones |
+| A second view if PostHog is down | The hosting provider still keeps every server log line |
+| Database monitoring | The database provider's own report on connections and storage |
+
+For a big team with a busy server, that could be the wrong trade. For one person with an app that hasn't launched, one place to look wins.
+
+## The Afternoon
+
+**Sending the logs was the easy part.** They were already in the right format, so it was mostly a new address and a new way to sign in. Both servers were reporting less than two hours after the decision.
+
+**Then we made the logs worth sending.** Each request now writes one line that holds the whole story: what was asked for, how it ended, why it failed, and how long the AI took.
+
+**Then we sent less.** PostHog gets every failure, everything slower than 3 seconds, and only 10% of the requests that were fast and fine. The agent advised against cutting anything yet. The 10% was my call.
+
+![What PostHog keeps: one in ten fast, successful requests, every failure, and everything over three seconds](/blog/my-app-failed-and-told-nobody/sampling.svg)
+
+**The app reports a place and a code, never the error message.** An error message can repeat what someone typed, and people tell a fitness coach personal things. The same goes for food and health data, chat text and emails: none of it goes to PostHog.
+
+### The Rule That Keeps It Fixed
+
+Fixing 75 gaps by hand only helps until the next one gets written. So there's now a check on every pull request. If code catches an error, it has to do one of three things:
+
+1. Report it.
+2. Pass it on.
+3. Say in writing why it's fine to ignore.
+
+Anything else, and the pull request fails. This matters more when agents write the code. I can ask an agent to remember a rule. A failing check doesn't need anyone to remember.
+
+After that, the agent went back through the 248 older catches that were left, and each one was either reported or given a reason.
+
+## Did It Work?
+
+That night I made two more test purchases fail. Both showed up, grouped as one issue: **"purchase failed, code 42"**.
+
+Then, at 10:47 PM, it caught something I hadn't planned: a real crash on my phone. The report named the screen I was on, but the cause was somewhere else. The chat had removed a row from its list while its tab was hidden. A fix was merged about two hours later. I still have to confirm it on a phone.
+
+## What I Got Wrong
+
+- **"Nothing uses it" needs checking.** The agent first told me Grafana wasn't used for anything. Then I asked why the database had 17 open connections. Three were Grafana's, through a monitoring login. Before you remove a tool, check what it's plugged into.
+- **A log can arrive and still be useless.** At first, every server line had the same title: "request". Now the title says what was asked for and how it ended. We also found 124 warnings in six hours that weren't problems at all, just the normal answer to "is there a new plan waiting?" when there isn't one.
+- **Late isn't broken.** Some events took a few minutes to show up, which looked like a bug. Now I wait about five minutes before deciding something is broken.
+- **Privacy has a price.** With no error message to read, the crash had to be worked out from positions in the bundled code. I'd make the same choice again.
+
+## Why This Is Bigger Than Logs
+
+I've written about [my accidental software factory](/blogs/i-accidentally-built-a-software-factory): I hand over an issue, agents fix it, and I approve the merge. It works, but it has a weak spot at the very start. **The factory only knows about the bugs I notice.**
+
+I noticed this one because I went looking. Real customers won't send me a neat bug report. They'll just leave.
+
+Now the app can speak for itself, and that closes a gap in the loop.
+
+![The loop: four steps work today, and the two outlined ones come next](/blog/my-app-failed-and-told-nobody/loop.svg)
+
+Here's where I want to take it:
+
+- **Problems that file themselves.** A new error appears, and an agent gathers the evidence and drafts the issue before I've opened my laptop.
+- **Support that already knows.** A customer writes "I couldn't pay". Instead of asking for a screenshot, an agent looks up what failed for them, and why, and drafts a reply.
+- **Fixes that get checked.** After a fix ships, the same data shows whether the error really stopped.
+
+This isn't science fiction. PostHog already has a version of the loop it calls [self-driving](https://posthog.com/docs/self-driving): scheduled agents watch errors, logs and support tickets, and open pull requests for a person to review. I haven't turned it on, so I can't tell you how well it works on my app.
+
+I also know what's missing on my side. There are no alerts yet for a burst of server errors. Crash reports still point at bundled code instead of the real file. And I have no customers to support until I launch.
+
+But the order is clear to me now. Before agents can run more of the app, the app has to tell them the truth about itself, including the parts that fail quietly.
+
+And I'm keeping my place in the loop. Agents can find the problem, explain it and fix it. I still decide what ships.
+
+## What I'd Tell You
+
+1. **Break something on purpose, then go and look for it.** One failed purchase led me to about 110 places that could fail silently.
+2. **Ask why you have two tools.** There may be a good reason. Make sure you know what it is.
+3. **Turn the lesson into a check.** A rule that can fail a pull request outlives a rule in someone's head.
+4. **Look before you automate.** An agent can only fix what it can see.

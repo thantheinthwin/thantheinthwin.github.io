@@ -1,0 +1,123 @@
+<svg viewBox="0 0 760 520" width="760" height="520" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Isometric projection based on ISO-GLOW (https://isoglow.dev) and iso-figure, MIT License, Copyright (c) 2026 April Zhu, Tolga Cohce -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="520" rx="14" fill="#0e0e10"/>
+  <rect width="760" height="520" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="759" height="519" rx="14" fill="none" stroke="#202024"/>
+  <style>
+  .o{animation:o 4s ease-in-out infinite}
+  .w{animation:w 3s ease-in-out infinite}
+  @keyframes o{0%,100%{opacity:1}50%{opacity:.6}}
+  @keyframes w{0%,30%,100%{opacity:1}12%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.o,.w{animation:none}}
+</style>
+  <text x="36" y="52" font-size="24" font-weight="700" fill="#f4f4f5">What gets kept</text>
+  <text x="36" y="82" font-size="17" fill="#a1a1aa">Ten requests of each kind. The coloured ones go to PostHog.</text>
+  <text x="36" y="134" font-size="20" font-weight="700" fill="#f4f4f5">Fast and fine</text>
+  <text x="724" y="134" font-size="18" font-weight="600" fill="#a5b4fc" text-anchor="end">1 in 10 kept</text>
+  <g transform="matrix(0.87 -0.5 0 1 71 182)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 0 1 41.56 165)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 71 148)"><rect width="34" height="34" fill="#1b1b1f" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 139.6 182)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 0 1 110.16 165)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 139.6 148)"><rect width="34" height="34" fill="#1b1b1f" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 208.2 182)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 0 1 178.76 165)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 208.2 148)"><rect width="34" height="34" fill="#1b1b1f" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 276.8 182)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 0 1 247.36 165)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 276.8 148)"><rect width="34" height="34" fill="#1b1b1f" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 345.4 182)"><rect width="34" height="22" fill="#141417" stroke="#818cf8"/><rect width="34" height="22" fill="#818cf8" fill-opacity="0.33" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 315.96 165)"><rect width="34" height="22" fill="#141417" stroke="#818cf8"/><rect width="34" height="22" fill="#818cf8" fill-opacity="0.55" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 345.4 148)"><rect width="34" height="34" fill="#1b1b1f" stroke="#818cf8"/><rect width="34" height="34" fill="#818cf8" fill-opacity="0.88" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 414 182)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 0 1 384.56 165)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 414 148)"><rect width="34" height="34" fill="#1b1b1f" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 482.6 182)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 0 1 453.16 165)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 482.6 148)"><rect width="34" height="34" fill="#1b1b1f" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 551.2 182)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 0 1 521.76 165)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 551.2 148)"><rect width="34" height="34" fill="#1b1b1f" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 619.8 182)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 0 1 590.36 165)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 619.8 148)"><rect width="34" height="34" fill="#1b1b1f" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 688.4 182)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 0 1 658.96 165)"><rect width="34" height="22" fill="#141417" stroke="#3a3a41"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 688.4 148)"><rect width="34" height="34" fill="#1b1b1f" stroke="#3a3a41"/></g>
+  <line x1="36" y1="222" x2="724" y2="222" stroke="#232328" stroke-width="1"/>
+  <text x="36" y="256" font-size="20" font-weight="700" fill="#f4f4f5">Failed</text>
+  <text x="724" y="256" font-size="18" font-weight="600" fill="#fda4af" text-anchor="end">every one kept</text>
+  <g transform="matrix(0.87 -0.5 0 1 71 304)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:0.0s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 41.56 287)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:0.0s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 71 270)"><rect width="34" height="34" fill="#1b1b1f" stroke="#fb7185"/><rect width="34" height="34" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:0.0s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 139.6 304)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:0.2s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 110.16 287)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:0.2s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 139.6 270)"><rect width="34" height="34" fill="#1b1b1f" stroke="#fb7185"/><rect width="34" height="34" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:0.2s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 208.2 304)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:0.4s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 178.76 287)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:0.4s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 208.2 270)"><rect width="34" height="34" fill="#1b1b1f" stroke="#fb7185"/><rect width="34" height="34" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:0.4s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 276.8 304)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:0.6s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 247.36 287)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:0.6s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 276.8 270)"><rect width="34" height="34" fill="#1b1b1f" stroke="#fb7185"/><rect width="34" height="34" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:0.6s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 345.4 304)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 315.96 287)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 345.4 270)"><rect width="34" height="34" fill="#1b1b1f" stroke="#fb7185"/><rect width="34" height="34" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 414 304)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:1.0s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 384.56 287)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:1.0s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 414 270)"><rect width="34" height="34" fill="#1b1b1f" stroke="#fb7185"/><rect width="34" height="34" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:1.0s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 482.6 304)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:1.2s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 453.16 287)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:1.2s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 482.6 270)"><rect width="34" height="34" fill="#1b1b1f" stroke="#fb7185"/><rect width="34" height="34" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:1.2s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 551.2 304)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:1.4s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 521.76 287)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:1.4s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 551.2 270)"><rect width="34" height="34" fill="#1b1b1f" stroke="#fb7185"/><rect width="34" height="34" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:1.4s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 619.8 304)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:1.6s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 590.36 287)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:1.6s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 619.8 270)"><rect width="34" height="34" fill="#1b1b1f" stroke="#fb7185"/><rect width="34" height="34" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:1.6s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 688.4 304)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:1.8s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 658.96 287)"><rect width="34" height="22" fill="#141417" stroke="#fb7185"/><rect width="34" height="22" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:1.8s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 688.4 270)"><rect width="34" height="34" fill="#1b1b1f" stroke="#fb7185"/><rect width="34" height="34" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:1.8s"/></g>
+  <line x1="36" y1="344" x2="724" y2="344" stroke="#232328" stroke-width="1"/>
+  <text x="36" y="378" font-size="20" font-weight="700" fill="#f4f4f5">Slower than 3 seconds</text>
+  <text x="724" y="378" font-size="18" font-weight="600" fill="#f2c27b" text-anchor="end">every one kept</text>
+  <g transform="matrix(0.87 -0.5 0 1 71 426)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:0.0s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 41.56 409)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:0.0s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 71 392)"><rect width="34" height="34" fill="#1b1b1f" stroke="#e0a85a"/><rect width="34" height="34" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:0.0s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 139.6 426)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:0.2s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 110.16 409)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:0.2s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 139.6 392)"><rect width="34" height="34" fill="#1b1b1f" stroke="#e0a85a"/><rect width="34" height="34" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:0.2s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 208.2 426)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:0.4s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 178.76 409)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:0.4s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 208.2 392)"><rect width="34" height="34" fill="#1b1b1f" stroke="#e0a85a"/><rect width="34" height="34" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:0.4s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 276.8 426)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:0.6s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 247.36 409)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:0.6s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 276.8 392)"><rect width="34" height="34" fill="#1b1b1f" stroke="#e0a85a"/><rect width="34" height="34" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:0.6s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 345.4 426)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 315.96 409)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 345.4 392)"><rect width="34" height="34" fill="#1b1b1f" stroke="#e0a85a"/><rect width="34" height="34" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 414 426)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:1.0s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 384.56 409)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:1.0s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 414 392)"><rect width="34" height="34" fill="#1b1b1f" stroke="#e0a85a"/><rect width="34" height="34" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:1.0s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 482.6 426)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:1.2s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 453.16 409)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:1.2s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 482.6 392)"><rect width="34" height="34" fill="#1b1b1f" stroke="#e0a85a"/><rect width="34" height="34" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:1.2s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 551.2 426)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:1.4s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 521.76 409)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:1.4s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 551.2 392)"><rect width="34" height="34" fill="#1b1b1f" stroke="#e0a85a"/><rect width="34" height="34" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:1.4s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 619.8 426)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:1.6s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 590.36 409)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:1.6s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 619.8 392)"><rect width="34" height="34" fill="#1b1b1f" stroke="#e0a85a"/><rect width="34" height="34" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:1.6s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 688.4 426)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:1.8s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 658.96 409)"><rect width="34" height="22" fill="#141417" stroke="#e0a85a"/><rect width="34" height="22" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:1.8s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 688.4 392)"><rect width="34" height="34" fill="#1b1b1f" stroke="#e0a85a"/><rect width="34" height="34" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:1.8s"/></g>
+  <text x="36" y="494" font-size="17" fill="#8b8b94">The hosting provider still keeps every line.</text>
+</svg>

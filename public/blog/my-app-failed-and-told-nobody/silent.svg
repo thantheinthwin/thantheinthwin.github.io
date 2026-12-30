@@ -1,0 +1,53 @@
+<svg viewBox="0 0 760 520" width="760" height="520" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Isometric projection based on ISO-GLOW (https://isoglow.dev) and iso-figure, MIT License, Copyright (c) 2026 April Zhu, Tolga Cohce -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="520" rx="14" fill="#0e0e10"/>
+  <rect width="760" height="520" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="759" height="519" rx="14" fill="none" stroke="#202024"/>
+  <style>
+  .o{animation:o 4s ease-in-out infinite}
+  .w{animation:w 3s ease-in-out infinite}
+  @keyframes o{0%,100%{opacity:1}50%{opacity:.6}}
+  @keyframes w{0%,30%,100%{opacity:1}12%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.o,.w{animation:none}}
+</style>
+  <text x="36" y="52" font-size="24" font-weight="700" fill="#f4f4f5">One failed purchase, three places to look</text>
+  <text x="36" y="82" font-size="17" fill="#a1a1aa">Only the person holding the phone could have known.</text>
+  <style>.b{animation:b 2.8s steps(1,end) infinite}.l{animation:l 5s ease-in-out infinite}@keyframes b{0%,100%{opacity:1}50%{opacity:.25}70%{opacity:1}}@keyframes l{0%,100%{opacity:1}50%{opacity:.35}}.pop{animation:pop 4s ease-in-out infinite}@keyframes pop{0%,100%{opacity:1}50%{opacity:.7}} @media (prefers-reduced-motion:reduce){.m{animation:none!important}}</style>
+  <g transform="matrix(0.87 -0.5 0 1 183.36 418)"><rect width="42" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 48.26 340)"><rect width="156" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84.64 319)"><rect width="156" height="42" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84.64 319)"><rect x="10" y="10" width="136" height="22" fill="#fb7185" fill-opacity=".1"/><rect x="11.5" y="11.5" width="133" height="19" fill="#fb7185" fill-opacity=".1"/><rect x="13" y="13" width="130" height="16" fill="#fb7185" fill-opacity=".1"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 183.36 176)"><rect width="14" height="228" fill="#141417" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 0 1 72.51 112)"><rect width="128" height="228" fill="#141417" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84.64 105)"><rect width="128" height="14" fill="#1b1b1f" stroke="#8a8a94"/></g>
+  <g transform="matrix(0.87 0.5 0 1 72.51 112)"><g transform="translate(6 6)"><rect width="116" height="216" rx="9" fill="#09090b" stroke="#fb7185" stroke-width="1.4"/><rect x="12" y="16" width="92" height="46" rx="8" fill="#1d1d22"/><rect x="12" y="70" width="92" height="46" rx="8" fill="#1d1d22"/><rect x="12" y="176" width="92" height="26" rx="8" fill="#2a2a31"/><g class="m pop"><rect x="6" y="78" width="104" height="72" rx="10" fill="#3a1720" stroke="#fb7185" stroke-width="1.5"/><text x="58" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Purchase</text><text x="58" y="129" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">failed</text></g></g></g>
+  <g transform="matrix(0.87 -0.5 0 1 445.82 416)"><rect width="40" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 279.54 320)"><rect width="192" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 314.18 300)"><rect width="192" height="40" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 445.82 274)"><rect width="16" height="130" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 300.33 190)"><rect width="168" height="130" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 314.18 182)"><rect width="168" height="16" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 300.33 190)"><rect x="7" y="7" width="154" height="116" rx="6" fill="#09090b" stroke="#3a3a41" stroke-width="1.5"/><text x="84" y="32" text-anchor="middle" font-size="19" font-weight="700" fill="#71717a">App log</text><path d="M20,52 H148 M20,72 H148 M20,92 H148 M20,112 H148" stroke="#3a3a41" stroke-dasharray="4 5"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 644.19 414)"><rect width="94" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 526.41 346)"><rect width="136" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 607.81 299)"><rect width="136" height="94" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 644.19 228)"><rect width="74" height="176" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 543.73 170)"><rect width="116" height="176" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 607.81 133)"><rect width="116" height="74" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 543.73 170)"><rect x="7" y="7" width="102" height="27.4" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="99" cy="20.7" r="2.8" fill="#3f3f46"/><path d="M14,20.7 h37.12" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="39.4" width="102" height="27.4" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="99" cy="53.099999999999994" r="2.8" fill="#3f3f46"/><path d="M14,53.099999999999994 h37.12" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="71.8" width="102" height="27.4" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="99" cy="85.5" r="2.8" fill="#3f3f46"/><path d="M14,85.5 h37.12" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="104.19999999999999" width="102" height="27.4" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="99" cy="117.89999999999999" r="2.8" fill="#3f3f46"/><path d="M14,117.89999999999999 h37.12" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="136.6" width="102" height="27.4" rx="3" fill="#0d0d10" fill-opacity="1" stroke="#3a3a41"/><circle cx="99" cy="150.29999999999998" r="2.8" fill="#3f3f46"/><path d="M14,150.29999999999998 h37.12" stroke="#3f3f46" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/></g>
+  <text x="134" y="456" font-size="21" font-weight="700" fill="#f4f4f5" text-anchor="middle">The screen</text>
+  <text x="134" y="484" font-size="18" font-weight="600" fill="#fda4af" text-anchor="middle">showed an error</text>
+  <text x="380" y="456" font-size="21" font-weight="700" fill="#f4f4f5" text-anchor="middle">The app's log</text>
+  <text x="380" y="484" font-size="18" font-weight="600" fill="#8b8b94" text-anchor="middle">nothing written</text>
+  <text x="626" y="456" font-size="21" font-weight="700" fill="#f4f4f5" text-anchor="middle">The server</text>
+  <text x="626" y="484" font-size="18" font-weight="600" fill="#8b8b94" text-anchor="middle">never called</text>
+</svg>

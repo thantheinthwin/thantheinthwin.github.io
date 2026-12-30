@@ -1,0 +1,83 @@
+<svg viewBox="0 0 760 596" width="760" height="596" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <!-- Isometric projection based on ISO-GLOW (https://isoglow.dev) and iso-figure, MIT License, Copyright (c) 2026 April Zhu, Tolga Cohce -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-warning" viewBox="0 0 256 256"><g fill="currentColor"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></g></symbol>
+    <symbol id="i-broadcast" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152Zm73.71,7.14a80,80,0,0,1-14.08,22.2,8,8,0,0,1-11.92-10.67,63.95,63.95,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67,80.08,80.08,0,0,1,14.08,84.47ZM69,103.09a64,64,0,0,0,11.26,67.58,8,8,0,0,1-11.92,10.67,79.93,79.93,0,0,1,0-106.67A8,8,0,1,1,80.29,85.34,63.77,63.77,0,0,0,69,103.09ZM248,128a119.58,119.58,0,0,1-34.29,84,8,8,0,1,1-11.42-11.2,103.9,103.9,0,0,0,0-145.56A8,8,0,1,1,213.71,44,119.58,119.58,0,0,1,248,128ZM53.71,200.78A8,8,0,1,1,42.29,212a119.87,119.87,0,0,1,0-168,8,8,0,1,1,11.42,11.2,103.9,103.9,0,0,0,0,145.56Z"/></g></symbol>
+    <symbol id="i-magnifying-glass" viewBox="0 0 256 256"><g fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></g></symbol>
+    <symbol id="i-wrench" viewBox="0 0 256 256"><g fill="currentColor"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></g></symbol>
+    <symbol id="i-user-check" viewBox="0 0 256 256"><g fill="currentColor"><path d="M144,157.68a68,68,0,1,0-71.9,0c-20.65,6.76-39.23,19.39-54.17,37.17a8,8,0,0,0,12.25,10.3C50.25,181.19,77.91,168,108,168s57.75,13.19,77.87,37.15a8,8,0,0,0,12.25-10.3C183.18,177.07,164.6,164.44,144,157.68ZM56,100a52,52,0,1,1,52,52A52.06,52.06,0,0,1,56,100Zm197.66,33.66-32,32a8,8,0,0,1-11.32,0l-16-16a8,8,0,0,1,11.32-11.32L216,148.69l26.34-26.35a8,8,0,0,1,11.32,11.32Z"/></g></symbol>
+    <symbol id="i-chat-circle-dots" viewBox="0 0 256 256"><g fill="currentColor"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></g></symbol>
+  </defs>
+  <rect width="760" height="596" rx="14" fill="#0e0e10"/>
+  <rect width="760" height="596" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="759" height="595" rx="14" fill="none" stroke="#202024"/>
+  <style>
+  .o{animation:o 4s ease-in-out infinite}
+  .w{animation:w 3s ease-in-out infinite}
+  @keyframes o{0%,100%{opacity:1}50%{opacity:.6}}
+  @keyframes w{0%,30%,100%{opacity:1}12%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.o,.w{animation:none}}
+</style>
+  <text x="36" y="52" font-size="24" font-weight="700" fill="#f4f4f5">The loop I want</text>
+  <text x="36" y="82" font-size="17" fill="#a1a1aa">Solid blocks work today. Outlined ones come next.</text>
+  <style>.f{animation:f 1.2s linear infinite}@keyframes f{to{stroke-dashoffset:-16}} @media (prefers-reduced-motion:reduce){.m{animation:none!important}}</style>
+  <path d="M208,196 H306" fill="none" stroke="#8b8b94" stroke-width="2.5" stroke-dasharray="7 9" class="m f"/>
+  <path d="M454,196 H552" fill="none" stroke="#e0a85a" stroke-width="2.5" stroke-dasharray="7 9" class="m f"/>
+  <path d="M626,314 V402" fill="none" stroke="#e0a85a" stroke-width="2.5" stroke-dasharray="7 9" class="m f"/>
+  <path d="M552,460 H454" fill="none" stroke="#8b8b94" stroke-width="2.5" stroke-dasharray="7 9" class="m f"/>
+  <path d="M306,460 H208" fill="none" stroke="#e0a85a" stroke-width="2.5" stroke-dasharray="7 9" class="m f"/>
+  <path d="M134,402 V314" fill="none" stroke="#8b8b94" stroke-width="2.5" stroke-dasharray="7 9" class="m f"/>
+  <g transform="matrix(0.87 -0.5 0 1 134 246)"><rect width="88" height="8" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 57.79 202)"><rect width="88" height="8" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 134 158)"><rect width="88" height="88" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 134 226)"><rect width="76" height="14" fill="#141417" stroke="#fb7185"/><rect width="76" height="14" fill="#fb7185" fill-opacity="0.25" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 68.18 188)"><rect width="76" height="14" fill="#141417" stroke="#fb7185"/><rect width="76" height="14" fill="#fb7185" fill-opacity="0.42" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 134 150)"><rect width="76" height="76" fill="#1b1b1f" stroke="#fb7185"/><rect width="76" height="76" fill="#fb7185" fill-opacity="0.67" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 134 150)"><use href="#i-warning" x="18" y="18" width="40" height="40" color="#ffffff"/></g>
+  <text x="134" y="276" font-size="19" font-weight="700" fill="#f4f4f5" text-anchor="middle">Something fails</text>
+  <text x="134" y="300" font-size="16" fill="#a1a1aa" text-anchor="middle">for a real person</text>
+  <g transform="matrix(0.87 -0.5 0 1 380 246)"><rect width="88" height="8" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 303.79 202)"><rect width="88" height="8" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 380 158)"><rect width="88" height="88" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 380 226)"><rect width="76" height="14" fill="#141417" stroke="#4ade80"/><rect width="76" height="14" fill="#4ade80" fill-opacity="0.25" class="o" style="animation-delay:0.5s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 314.18 188)"><rect width="76" height="14" fill="#141417" stroke="#4ade80"/><rect width="76" height="14" fill="#4ade80" fill-opacity="0.42" class="o" style="animation-delay:0.5s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 380 150)"><rect width="76" height="76" fill="#1b1b1f" stroke="#4ade80"/><rect width="76" height="76" fill="#4ade80" fill-opacity="0.67" class="o" style="animation-delay:0.5s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 380 150)"><use href="#i-broadcast" x="18" y="18" width="40" height="40" color="#ffffff"/></g>
+  <text x="380" y="276" font-size="19" font-weight="700" fill="#f4f4f5" text-anchor="middle">The app reports it</text>
+  <text x="380" y="300" font-size="16" fill="#a1a1aa" text-anchor="middle">with the reason</text>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 626 150)"><rect width="76" height="76" rx="4" fill="#e0a85a" fill-opacity=".07" stroke="#e0a85a" stroke-width="1.6" stroke-dasharray="6 5"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 626 166)"><rect width="88" height="88" rx="4" fill="none" stroke="#5b5b64" stroke-dasharray="4 5"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 626 150)"><use href="#i-magnifying-glass" x="18" y="18" width="40" height="40" color="#f2c27b"/></g>
+  <text x="626" y="276" font-size="19" font-weight="700" fill="#f2c27b" text-anchor="middle">An agent picks it up</text>
+  <text x="626" y="300" font-size="16" fill="#a1a1aa" text-anchor="middle">and drafts the issue</text>
+  <g transform="matrix(0.87 -0.5 0 1 626 510)"><rect width="88" height="8" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 549.79 466)"><rect width="88" height="8" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 626 422)"><rect width="88" height="88" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 626 490)"><rect width="76" height="14" fill="#141417" stroke="#4ade80"/><rect width="76" height="14" fill="#4ade80" fill-opacity="0.25" class="o" style="animation-delay:1.5s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 560.18 452)"><rect width="76" height="14" fill="#141417" stroke="#4ade80"/><rect width="76" height="14" fill="#4ade80" fill-opacity="0.42" class="o" style="animation-delay:1.5s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 626 414)"><rect width="76" height="76" fill="#1b1b1f" stroke="#4ade80"/><rect width="76" height="76" fill="#4ade80" fill-opacity="0.67" class="o" style="animation-delay:1.5s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 626 414)"><use href="#i-wrench" x="18" y="18" width="40" height="40" color="#ffffff"/></g>
+  <text x="626" y="540" font-size="19" font-weight="700" fill="#f4f4f5" text-anchor="middle">Agents fix it</text>
+  <text x="626" y="564" font-size="16" fill="#a1a1aa" text-anchor="middle">and review the fix</text>
+  <g transform="matrix(0.87 -0.5 0 1 380 510)"><rect width="88" height="8" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 303.79 466)"><rect width="88" height="8" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 380 422)"><rect width="88" height="88" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 380 490)"><rect width="76" height="14" fill="#141417" stroke="#818cf8"/><rect width="76" height="14" fill="#818cf8" fill-opacity="0.25" class="o" style="animation-delay:2s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 314.18 452)"><rect width="76" height="14" fill="#141417" stroke="#818cf8"/><rect width="76" height="14" fill="#818cf8" fill-opacity="0.42" class="o" style="animation-delay:2s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 380 414)"><rect width="76" height="76" fill="#1b1b1f" stroke="#818cf8"/><rect width="76" height="76" fill="#818cf8" fill-opacity="0.67" class="o" style="animation-delay:2s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 380 414)"><use href="#i-user-check" x="18" y="18" width="40" height="40" color="#ffffff"/></g>
+  <text x="380" y="540" font-size="19" font-weight="700" fill="#f4f4f5" text-anchor="middle">I approve</text>
+  <text x="380" y="564" font-size="16" fill="#a1a1aa" text-anchor="middle">nothing ships without me</text>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 134 414)"><rect width="76" height="76" rx="4" fill="#e0a85a" fill-opacity=".07" stroke="#e0a85a" stroke-width="1.6" stroke-dasharray="6 5"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 134 430)"><rect width="88" height="88" rx="4" fill="none" stroke="#5b5b64" stroke-dasharray="4 5"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 134 414)"><use href="#i-chat-circle-dots" x="18" y="18" width="40" height="40" color="#f2c27b"/></g>
+  <text x="134" y="540" font-size="19" font-weight="700" fill="#f2c27b" text-anchor="middle">The customer hears</text>
+  <text x="134" y="564" font-size="16" fill="#a1a1aa" text-anchor="middle">what happened</text>
+</svg>
