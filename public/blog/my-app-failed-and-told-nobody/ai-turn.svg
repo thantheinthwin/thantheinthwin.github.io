@@ -1,0 +1,77 @@
+<svg viewBox="0 0 760 520" width="760" height="520" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Isometric projection based on ISO-GLOW (https://isoglow.dev) and iso-figure, MIT License, Copyright (c) 2026 April Zhu, Tolga Cohce -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="520" rx="14" fill="#0e0e10"/>
+  <rect width="760" height="520" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="759" height="519" rx="14" fill="none" stroke="#202024"/>
+  <style>
+  .o{animation:o 4s ease-in-out infinite}
+  .w{animation:w 3s ease-in-out infinite}
+  @keyframes o{0%,100%{opacity:1}50%{opacity:.6}}
+  @keyframes w{0%,30%,100%{opacity:1}12%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.o,.w{animation:none}}
+</style>
+  <text x="36" y="52" font-size="24" font-weight="700" fill="#f4f4f5">Behind one AI answer</text>
+  <text x="36" y="82" font-size="17" fill="#a1a1aa">An example. One block is one second.</text>
+  <text x="36" y="152" font-size="20" font-weight="700" fill="#f4f4f5">Thinks</text>
+  <g transform="matrix(0.87 -0.5 0 1 246 134)"><rect width="28" height="20" fill="#141417" stroke="#818cf8"/><rect width="28" height="20" fill="#818cf8" fill-opacity="0.33" class="o" style="animation-delay:0.00s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 221.75 120)"><rect width="28" height="20" fill="#141417" stroke="#818cf8"/><rect width="28" height="20" fill="#818cf8" fill-opacity="0.55" class="o" style="animation-delay:0.00s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 246 106)"><rect width="28" height="28" fill="#1b1b1f" stroke="#818cf8"/><rect width="28" height="28" fill="#818cf8" fill-opacity="0.88" class="o" style="animation-delay:0.00s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 306 134)"><rect width="28" height="20" fill="#141417" stroke="#818cf8"/><rect width="28" height="20" fill="#818cf8" fill-opacity="0.33" class="o" style="animation-delay:0.15s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 281.75 120)"><rect width="28" height="20" fill="#141417" stroke="#818cf8"/><rect width="28" height="20" fill="#818cf8" fill-opacity="0.55" class="o" style="animation-delay:0.15s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 306 106)"><rect width="28" height="28" fill="#1b1b1f" stroke="#818cf8"/><rect width="28" height="28" fill="#818cf8" fill-opacity="0.88" class="o" style="animation-delay:0.15s"/></g>
+  <text x="724" y="152" font-size="20" font-weight="700" fill="#a5b4fc" text-anchor="end">2 s</text>
+  <text x="36" y="232" font-size="20" font-weight="700" fill="#f4f4f5">Looks it up</text>
+  <g transform="matrix(0.87 -0.5 0 1 246 214)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:0.50s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 221.75 200)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:0.50s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 246 186)"><rect width="28" height="28" fill="#1b1b1f" stroke="#e0a85a"/><rect width="28" height="28" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:0.50s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 306 214)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:0.65s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 281.75 200)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:0.65s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 306 186)"><rect width="28" height="28" fill="#1b1b1f" stroke="#e0a85a"/><rect width="28" height="28" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:0.65s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 366 214)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:0.80s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 341.75 200)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:0.80s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 366 186)"><rect width="28" height="28" fill="#1b1b1f" stroke="#e0a85a"/><rect width="28" height="28" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:0.80s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 426 214)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:0.95s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 401.75 200)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:0.95s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 426 186)"><rect width="28" height="28" fill="#1b1b1f" stroke="#e0a85a"/><rect width="28" height="28" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:0.95s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 486 214)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:1.10s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 461.75 200)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:1.10s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 486 186)"><rect width="28" height="28" fill="#1b1b1f" stroke="#e0a85a"/><rect width="28" height="28" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:1.10s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 546 214)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:1.25s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 521.75 200)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:1.25s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 546 186)"><rect width="28" height="28" fill="#1b1b1f" stroke="#e0a85a"/><rect width="28" height="28" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:1.25s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 606 214)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:1.40s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 581.75 200)"><rect width="28" height="20" fill="#141417" stroke="#e0a85a"/><rect width="28" height="20" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:1.40s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 606 186)"><rect width="28" height="28" fill="#1b1b1f" stroke="#e0a85a"/><rect width="28" height="28" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:1.40s"/></g>
+  <text x="724" y="232" font-size="20" font-weight="700" fill="#f2c27b" text-anchor="end">7 s</text>
+  <text x="36" y="312" font-size="20" font-weight="700" fill="#f4f4f5">Estimates</text>
+  <g transform="matrix(0.87 -0.5 0 1 246 294)"><rect width="28" height="20" fill="#141417" stroke="#818cf8"/><rect width="28" height="20" fill="#818cf8" fill-opacity="0.33" class="o" style="animation-delay:1.00s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 221.75 280)"><rect width="28" height="20" fill="#141417" stroke="#818cf8"/><rect width="28" height="20" fill="#818cf8" fill-opacity="0.55" class="o" style="animation-delay:1.00s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 246 266)"><rect width="28" height="28" fill="#1b1b1f" stroke="#818cf8"/><rect width="28" height="28" fill="#818cf8" fill-opacity="0.88" class="o" style="animation-delay:1.00s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 306 294)"><rect width="28" height="20" fill="#141417" stroke="#818cf8"/><rect width="28" height="20" fill="#818cf8" fill-opacity="0.33" class="o" style="animation-delay:1.15s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 281.75 280)"><rect width="28" height="20" fill="#141417" stroke="#818cf8"/><rect width="28" height="20" fill="#818cf8" fill-opacity="0.55" class="o" style="animation-delay:1.15s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 306 266)"><rect width="28" height="28" fill="#1b1b1f" stroke="#818cf8"/><rect width="28" height="28" fill="#818cf8" fill-opacity="0.88" class="o" style="animation-delay:1.15s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 366 294)"><rect width="28" height="20" fill="#141417" stroke="#818cf8"/><rect width="28" height="20" fill="#818cf8" fill-opacity="0.33" class="o" style="animation-delay:1.30s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 341.75 280)"><rect width="28" height="20" fill="#141417" stroke="#818cf8"/><rect width="28" height="20" fill="#818cf8" fill-opacity="0.55" class="o" style="animation-delay:1.30s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 366 266)"><rect width="28" height="28" fill="#1b1b1f" stroke="#818cf8"/><rect width="28" height="28" fill="#818cf8" fill-opacity="0.88" class="o" style="animation-delay:1.30s"/></g>
+  <text x="724" y="312" font-size="20" font-weight="700" fill="#a5b4fc" text-anchor="end">3 s</text>
+  <text x="36" y="392" font-size="20" font-weight="700" fill="#f4f4f5">Writes the reply</text>
+  <g transform="matrix(0.87 -0.5 0 1 246 374)"><rect width="28" height="20" fill="#141417" stroke="#4ade80"/><rect width="28" height="20" fill="#4ade80" fill-opacity="0.33" class="o" style="animation-delay:1.50s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 221.75 360)"><rect width="28" height="20" fill="#141417" stroke="#4ade80"/><rect width="28" height="20" fill="#4ade80" fill-opacity="0.55" class="o" style="animation-delay:1.50s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 246 346)"><rect width="28" height="28" fill="#1b1b1f" stroke="#4ade80"/><rect width="28" height="28" fill="#4ade80" fill-opacity="0.88" class="o" style="animation-delay:1.50s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 306 374)"><rect width="28" height="20" fill="#141417" stroke="#4ade80"/><rect width="28" height="20" fill="#4ade80" fill-opacity="0.33" class="o" style="animation-delay:1.65s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 281.75 360)"><rect width="28" height="20" fill="#141417" stroke="#4ade80"/><rect width="28" height="20" fill="#4ade80" fill-opacity="0.55" class="o" style="animation-delay:1.65s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 306 346)"><rect width="28" height="28" fill="#1b1b1f" stroke="#4ade80"/><rect width="28" height="28" fill="#4ade80" fill-opacity="0.88" class="o" style="animation-delay:1.65s"/></g>
+  <text x="724" y="392" font-size="20" font-weight="700" fill="#86efac" text-anchor="end">2 s</text>
+  <line x1="36" y1="462" x2="724" y2="462" stroke="#2a2a30" stroke-width="1"/>
+  <text x="36" y="494" font-size="19" font-weight="600" fill="#a1a1aa">What the person feels</text>
+  <text x="724" y="494" font-size="20" font-weight="700" fill="#f4f4f5" text-anchor="end">14 s of waiting</text>
+</svg>

@@ -7,31 +7,31 @@
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
     </marker>
+    <symbol id="i-cursor-click" viewBox="0 0 256 256"><g fill="currentColor"><path d="M88,24V16a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0ZM16,104h8a8,8,0,0,0,0-16H16a8,8,0,0,0,0,16ZM124.42,39.16a8,8,0,0,0,10.74-3.58l8-16a8,8,0,0,0-14.31-7.16l-8,16A8,8,0,0,0,124.42,39.16Zm-96,81.69-16,8a8,8,0,0,0,7.16,14.31l16-8a8,8,0,1,0-7.16-14.31ZM219.31,184a16,16,0,0,1,0,22.63l-12.68,12.68a16,16,0,0,1-22.63,0L132.7,168,115,214.09c0,.1-.08.21-.13.32a15.83,15.83,0,0,1-14.6,9.59l-.79,0a15.83,15.83,0,0,1-14.41-11L32.8,52.92A16,16,0,0,1,52.92,32.8L213,85.07a16,16,0,0,1,1.41,29.8l-.32.13L168,132.69ZM208,195.31,156.69,144h0a16,16,0,0,1,4.93-26l.32-.14,45.95-17.64L48,48l52.2,159.86,17.65-46c0-.11.08-.22.13-.33a16,16,0,0,1,11.69-9.34,16.72,16.72,0,0,1,3-.28,16,16,0,0,1,11.3,4.69L195.31,208Z"/></g></symbol>
     <symbol id="i-warning" viewBox="0 0 256 256"><g fill="currentColor"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></g></symbol>
-    <symbol id="i-code" viewBox="0 0 256 256"><g fill="currentColor"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></g></symbol>
-    <symbol id="i-database" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></g></symbol>
-    <symbol id="i-bug" viewBox="0 0 256 256"><g fill="currentColor"><path d="M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z"/></g></symbol>
+    <symbol id="i-path" viewBox="0 0 256 256"><g fill="currentColor"><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></g></symbol>
+    <symbol id="i-robot" viewBox="0 0 256 256"><g fill="currentColor"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></g></symbol>
   </defs>
   <rect width="1200" height="630" fill="#0e0e10"/>
   <rect width="1200" height="630" fill="url(#dots)"/>
   <text x="80" y="160" font-size="72" font-weight="700" fill="#f4f4f5">My App Failed</text>
   <text x="80" y="248" font-size="72" font-weight="700" fill="#a5b4fc">and Told Nobody</text>
   <rect x="80" y="330" width="1040" height="230" rx="18" fill="#818cf8" fill-opacity="0.06" stroke="#818cf8" stroke-opacity="0.35" stroke-width="1.5"/>
-  <text x="108" y="370" font-size="22" font-weight="600" fill="#a5b4fc">One day of moving logs and errors to one place</text>
+  <text x="108" y="370" font-size="22" font-weight="600" fill="#a5b4fc">Four questions my app can now answer</text>
   <rect x="108" y="400" width="234" height="128" rx="12" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
-  <use href="#i-warning" x="130" y="426" width="34" height="34" color="#f4f4f5"/>
-  <text x="176" y="454" font-size="30" font-weight="700" fill="#f4f4f5">Silent</text>
-  <text x="130" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">~110 places</text>
+  <use href="#i-cursor-click" x="130" y="426" width="34" height="34" color="#f4f4f5"/>
+  <text x="176" y="454" font-size="30" font-weight="700" fill="#f4f4f5">Usage</text>
+  <text x="130" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">what they did</text>
   <rect x="358" y="400" width="234" height="128" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
-  <use href="#i-code" x="380" y="426" width="34" height="34" color="#a5b4fc"/>
-  <text x="426" y="454" font-size="30" font-weight="700" fill="#f4f4f5">Caught</text>
-  <text x="380" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">402 catches</text>
+  <use href="#i-warning" x="380" y="426" width="34" height="34" color="#a5b4fc"/>
+  <text x="426" y="454" font-size="30" font-weight="700" fill="#f4f4f5">Errors</text>
+  <text x="380" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">what broke</text>
   <rect x="608" y="400" width="234" height="128" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
-  <use href="#i-database" x="630" y="426" width="34" height="34" color="#a5b4fc"/>
-  <text x="676" y="454" font-size="30" font-weight="700" fill="#f4f4f5">Logs</text>
-  <text x="630" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">2 places → 1</text>
+  <use href="#i-path" x="630" y="426" width="34" height="34" color="#a5b4fc"/>
+  <text x="676" y="454" font-size="30" font-weight="700" fill="#f4f4f5">Trace</text>
+  <text x="630" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">why it broke</text>
   <rect x="858" y="400" width="234" height="128" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
-  <use href="#i-bug" x="880" y="426" width="34" height="34" color="#a5b4fc"/>
-  <text x="926" y="454" font-size="30" font-weight="700" fill="#f4f4f5">Found</text>
-  <text x="880" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1 real crash</text>
+  <use href="#i-robot" x="880" y="426" width="34" height="34" color="#a5b4fc"/>
+  <text x="926" y="454" font-size="30" font-weight="700" fill="#f4f4f5">AI</text>
+  <text x="880" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">what it did</text>
 </svg>

@@ -1,7 +1,7 @@
 ---
 title: "My App Failed and Told Nobody"
-subtitle: "A failed test purchase left no trace. By that evening, my app and both its servers were reporting to one place, and I could see what comes next."
-description: "How one silent failure led me to drop Grafana and move my fitness app's logs and errors to PostHog in one day: what we gave up, the rule that stops silent errors, what it caught the same night, and why it matters for building an app with AI agents."
+subtitle: "A failed test purchase left no trace. So I taught my app to answer four questions: what people did, what broke, why, and what the AI was up to."
+description: "How I made an AI fitness app observable: usage events with real outcomes, errors that can't hide, one ID that follows a tap to the server and back, and a record of what the AI did, not just what it said. Plus what it caught the same night, and what's still missing."
 date: "2026-12-31"
 tags: ["Observability", "AI", "Agents", "Mobile"]
 coverImage: "/blog/my-app-failed-and-told-nobody/cover.svg"
@@ -14,64 +14,55 @@ I'm building Forged, an AI fitness coaching app. It hasn't launched, so this was
 
 There was no error in the logs. There was nothing at all.
 
-![The app showed the error on screen, and nothing else knew: no app record, and the server was never called](/blog/my-app-failed-and-told-nobody/silent.svg)
+![The screen showed the error, and nothing else knew](/blog/my-app-failed-and-told-nobody/silent.svg)
 
-The app had caught the error, shown a message on screen, and moved on. My server didn't know either, because the app only calls it after a purchase *succeeds*. If a real customer had hit this, the only record would have been their memory of it.
+The app had caught the error, shown a message, and moved on. My server didn't know either, because the app only calls it after a purchase *succeeds*. If a real customer had hit this, the only record would have been their memory of it.
 
-So I asked the agent that writes most of my code for two things: log this, and make sure it can't happen again.
+So the agent that writes most of my code went looking for more. The app had **402 places** that catch an error, and about 75 looked like real gaps: something went wrong and nobody was told. The two servers had about 35 more.
 
-## It Wasn't Just the Purchase
+I didn't have a payment bug. I had an app I couldn't see into.
 
-The agent counted. The app had **402 places** that catch an error. About 75 of them looked like real gaps: something went wrong and nobody was told. The two servers had about 35 more.
+## Four Questions
 
-None of these were crashes. That's what makes them easy to miss. Each one was a reasonable line of code that says "if this fails, carry on".
+When someone says "it didn't work", I want to answer four things without asking them for a screenshot:
 
-## Why Two Places?
+1. **What did they do?**
+2. **What broke?**
+3. **Why did it break?**
+4. **What was the AI doing?**
 
-I already had two tools. PostHog recorded what people do in the app. Grafana was meant to hold the server logs, and the code to send them was built weeks earlier. We had never switched it on, so not one log line had reached it.
+The first needs usage events, the second needs error reports, the third needs server logs, and the fourth needs something most logging guides skip.
 
-The agent's first advice was to keep both: PostHog for the phone, Grafana for the servers. I asked:
-
-> why in different places? Can't grafana do what posthog does?
-
-It was a better question than I knew. One tool could do most of both jobs, but it was the other one.
+They also need to be in one place. I had PostHog for the app, and a plan to send server logs to Grafana that we'd built but never switched on. The agent suggested keeping both. I asked "why in different places?", and that settled it: PostHog [accepts the same log format](https://posthog.com/docs/logs/installation/other) my servers already spoke, so everything went there.
 
 ![Before, server logs never reached Grafana. Now everything reports to PostHog](/blog/my-app-failed-and-told-nobody/one-place.svg)
 
-- PostHog [accepts OpenTelemetry logs](https://posthog.com/docs/logs/installation/other), a shared format, and my servers were already built to send them.
-- Grafana's React Native kit was [still in private preview](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-applications/frontend-observability/mobile/), and moving to it meant redoing finished work.
-- What a person did, and why the server said no, would sit side by side, joined by a request ID.
+It wasn't free. Grafana has stronger server charts and can [alert on a percentage](https://grafana.com/docs/loki/latest/alert/), like "over 5% of requests failed". PostHog's log alerts count lines instead. For one person with an app that hasn't launched, one place to look was worth more.
 
-About fifteen minutes after the failed purchase, I decided: "ok let's ditch Grafana."
+## 1. What Did They Do?
 
-## What We Gave Up
+Most analytics count taps. A tap tells you someone *wanted* something. It doesn't tell you if they got it.
 
-This isn't a "Grafana is bad" post. We gave up real things:
+So any action in the app that can fail now sends two events: one when it starts, and one when it ends. The second one says how it ended:
 
-| We lost | What we have instead |
+| How it ended | What it means |
 | --- | --- |
-| Alerts on a percentage, like ["over 5% of requests fail"](https://grafana.com/docs/loki/latest/alert/) | Log alerts on a fixed number of lines |
-| Stronger server charts | Simpler ones |
-| A second view if PostHog is down | The hosting provider still keeps every server log line |
-| Database monitoring | The database provider's own report on connections and storage |
+| Done | It worked |
+| Failed | We tried and it didn't work, with a reason |
+| Queued | No signal, so it's waiting on the phone |
+| Blocked | The app didn't try: a limit, or a paid feature |
+| Cancelled | The person changed their mind |
+| Replaced | A newer action took over |
 
-For a big team with a busy server, that could be the wrong trade. For one person with an app that hasn't launched, one place to look wins.
+My favourite is the one that isn't in the table: **a start with no end.** Someone tapped "finish workout" and nothing came back. A normal error report would never show that, because nothing reported an error.
 
-## The Afternoon
+Each ending also carries how long it took and how many tries it needed. That gives me numbers I never had: how often each feature really works, how long people wait, and where they give up. Purchases have their own set, from opening the paywall to how the purchase ended, with test purchases kept apart.
 
-**Sending the logs was the easy part.** They were already in the right format, so it was mostly a new address and a new way to sign in. Both servers were reporting less than two hours after the decision.
+## 2. What Broke?
 
-**Then we made the logs worth sending.** Each request now writes one line that holds the whole story: what was asked for, how it ended, why it failed, and how long the AI took.
+Every error the app catches is now reported, with **a place and a code**: "purchase failed, code 42". Errors from the same place with the same code group into one issue, so ten failures look like one problem that happened ten times.
 
-**Then we sent less.** PostHog gets every failure, everything slower than 3 seconds, and only 10% of the requests that were fast and fine. The agent advised against cutting anything yet. The 10% was my call.
-
-![What PostHog keeps: one in ten fast, successful requests, every failure, and everything over three seconds](/blog/my-app-failed-and-told-nobody/sampling.svg)
-
-**The app reports a place and a code, never the error message.** An error message can repeat what someone typed, and people tell a fitness coach personal things. The same goes for food and health data, chat text and emails: none of it goes to PostHog.
-
-### The Rule That Keeps It Fixed
-
-Fixing 75 gaps by hand only helps until the next one gets written. So there's now a check on every pull request. If code catches an error, it has to do one of three things:
+Fixing the gaps by hand only helps until someone writes the next one. So there's a check on every pull request. If code catches an error, it has to do one of three things:
 
 1. Report it.
 2. Pass it on.
@@ -79,48 +70,98 @@ Fixing 75 gaps by hand only helps until the next one gets written. So there's no
 
 Anything else, and the pull request fails. This matters more when agents write the code. I can ask an agent to remember a rule. A failing check doesn't need anyone to remember.
 
-After that, the agent went back through the 248 older catches that were left, and each one was either reported or given a reason.
+## 3. Why Did It Break?
+
+The app knows *that* something failed. Usually only the server knows *why*. The trick is joining the two.
+
+Every one of those actions gets an ID. The app puts it on the events it records and on the request it sends, and the server writes it on every log line for that request.
+
+![One ID follows a tap from the phone to the server and back](/blog/my-app-failed-and-told-nobody/trace.svg)
+
+So I can start from a person, find the tap that failed, copy the ID, and land on the exact server line that explains it.
+
+That line got better too. Each request now ends with one line that holds the whole story: what was asked for, how it ended, why it failed, which account and plan it was, and how long the AI took.
+
+To keep the noise down, PostHog gets every failure and everything slower than 3 seconds, but only one in ten of the requests that were fast and fine.
+
+![What gets kept: one in ten easy requests, and every failed or slow one](/blog/my-app-failed-and-told-nobody/sampling.svg)
+
+## 4. What Was the AI Doing?
+
+This is the hard one, because **AI can fail while everything looks healthy.** The server says 200 OK. No error, no crash. The answer is just cut off, or slow, or wrong.
+
+I now look at it in four layers.
+
+**Did the answer arrive?** A reply can start and then stop halfway. The server already said "OK", so only the app knows. It now reports a cut-off reply as a failure, with how long the person waited.
+
+**What did it do on the way?** One question to the coach can mean several steps: think, look something up, estimate, save. The app shows those steps live instead of "typing…", so a slow answer has a visible reason.
+
+![An example of one AI answer, broken into the steps behind the wait](/blog/my-app-failed-and-told-nobody/ai-turn.svg)
+
+**What did it cost?** Every paid AI call gets a row in my own database: which feature, which model, which version of the prompt, how many tokens, what it cost, and whether an answer came back. My daily limits are counted from those rows.
+
+**Did it do what it said?** This one surprised me. In early December, the coach told me:
+
+> I've discarded the draft.
+
+It hadn't. The record of that turn listed every action it took, and discarding wasn't one of them. In its next reply, the coach took it back.
+
+![The coach said it discarded a draft, but its record shows no such step](/blog/my-app-failed-and-told-nobody/said-did.svg)
+
+If I'd only saved the conversation, that would have looked like a perfectly good answer. **Log what the AI did, not only what it said.** The gap between the two is where the interesting bugs are.
+
+### Testing It Before Users Do
+
+Watching isn't the same as grading. For one feature, reading body scan reports, I have a real test: a set of reports with known answers, and a score for every field.
+
+The first run was humbling. On 7 of 9 reports, the model used up its whole answer budget on thinking and returned nothing. From the outside it looked like it couldn't read. It could: on the two reports it did answer, every field we'd asked for was right. We rebuilt that reader, and now a change to it needs a passing score before it can merge.
+
+The coach itself doesn't have a test like that yet. It's the next big gap.
+
+## What I Chose Not to See
+
+More visibility isn't always better. People tell a fitness coach personal things, so PostHog never gets food, weight, health data, chat text, photos or emails. There are no screen recordings.
+
+That's enforced on the phone. Every event passes through a list of what's allowed, and anything not on the list is dropped before it leaves.
+
+It has a price. Error messages are left out too, because they can repeat what someone typed. That makes some bugs harder to solve. I'd make the same choice again.
 
 ## Did It Work?
 
-That night I made two more test purchases fail. Both showed up, grouped as one issue: **"purchase failed, code 42"**.
+That night I made two more test purchases fail. Both showed up, grouped as one issue.
 
 Then, at 10:47 PM, it caught something I hadn't planned: a real crash on my phone. The report named the screen I was on, but the cause was somewhere else. The chat had removed a row from its list while its tab was hidden. A fix was merged about two hours later. I still have to confirm it on a phone.
 
-## What I Got Wrong
+It also taught me a few things about logging itself:
 
-- **"Nothing uses it" needs checking.** The agent first told me Grafana wasn't used for anything. Then I asked why the database had 17 open connections. Three were Grafana's, through a monitoring login. Before you remove a tool, check what it's plugged into.
-- **A log can arrive and still be useless.** At first, every server line had the same title: "request". Now the title says what was asked for and how it ended. We also found 124 warnings in six hours that weren't problems at all, just the normal answer to "is there a new plan waiting?" when there isn't one.
-- **Late isn't broken.** Some events took a few minutes to show up, which looked like a bug. Now I wait about five minutes before deciding something is broken.
-- **Privacy has a price.** With no error message to read, the crash had to be worked out from positions in the bundled code. I'd make the same choice again.
+- **A log can arrive and still be useless.** At first, every server line had the same title: "request". Now the title says what was asked for and how it ended.
+- **Not every "no" is a problem.** We found 124 warnings in six hours that were just the normal answer to "is there a new plan waiting?" when there isn't one.
+- **Check before you unplug.** The agent told me nothing used Grafana. Then I asked why the database had 17 open connections, and three of them were Grafana's.
 
-## Why This Is Bigger Than Logs
+## What This Opens Up
 
-I've written about [my accidental software factory](/blogs/i-accidentally-built-a-software-factory): I hand over an issue, agents fix it, and I approve the merge. It works, but it has a weak spot at the very start. **The factory only knows about the bugs I notice.**
+I've written about [my accidental software factory](/blogs/i-accidentally-built-a-software-factory): I hand over an issue, agents fix it, and I approve the merge. Its weak spot is the very start. **The factory only knows about the bugs I notice.**
 
-I noticed this one because I went looking. Real customers won't send me a neat bug report. They'll just leave.
-
-Now the app can speak for itself, and that closes a gap in the loop.
+Now the app can speak for itself.
 
 ![The loop: four steps work today, and the two outlined ones come next](/blog/my-app-failed-and-told-nobody/loop.svg)
 
 Here's where I want to take it:
 
 - **Problems that file themselves.** A new error appears, and an agent gathers the evidence and drafts the issue before I've opened my laptop.
-- **Support that already knows.** A customer writes "I couldn't pay". Instead of asking for a screenshot, an agent looks up what failed for them, and why, and drafts a reply.
+- **Support that already knows.** A customer writes "I couldn't pay". An agent looks up what failed for them, and why, and drafts a reply.
 - **Fixes that get checked.** After a fix ships, the same data shows whether the error really stopped.
 
-This isn't science fiction. PostHog already has a version of the loop it calls [self-driving](https://posthog.com/docs/self-driving): scheduled agents watch errors, logs and support tickets, and open pull requests for a person to review. I haven't turned it on, so I can't tell you how well it works on my app.
+PostHog already sells a version of this loop, called [self-driving](https://posthog.com/docs/self-driving). I haven't turned it on, so I can't tell you how well it works on my app.
 
-I also know what's missing on my side. There are no alerts yet for a burst of server errors. Crash reports still point at bundled code instead of the real file. And I have no customers to support until I launch.
+And there's plenty missing on my side. Nothing alerts me yet when server errors spike. Crash reports still point at bundled code instead of the real file. Nothing scores the coach's answers. And I have no customers to support until I launch.
 
-But the order is clear to me now. Before agents can run more of the app, the app has to tell them the truth about itself, including the parts that fail quietly.
-
-And I'm keeping my place in the loop. Agents can find the problem, explain it and fix it. I still decide what ships.
+But the order is clear to me now. Before agents can run more of the app, the app has to tell them the truth about itself, including the parts that fail quietly. I'll still decide what ships.
 
 ## What I'd Tell You
 
 1. **Break something on purpose, then go and look for it.** One failed purchase led me to about 110 places that could fail silently.
-2. **Ask why you have two tools.** There may be a good reason. Make sure you know what it is.
-3. **Turn the lesson into a check.** A rule that can fail a pull request outlives a rule in someone's head.
-4. **Look before you automate.** An agent can only fix what it can see.
+2. **Record how things end, not just that they started.** A start with no end is a bug report nobody sent.
+3. **Give every action an ID, and carry it all the way.** It turns two piles of logs into one story.
+4. **For AI, log the actions next to the words.** A confident answer isn't proof that anything happened.
+5. **Turn the lesson into a check.** A rule that can fail a pull request outlives a rule in someone's head.
