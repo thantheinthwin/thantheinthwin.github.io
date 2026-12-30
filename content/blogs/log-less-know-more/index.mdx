@@ -1,0 +1,163 @@
+---
+title: "Log Less, Know More"
+subtitle: "Eight logging habits from fixing my own app, and why most of them are about writing fewer logs, not more."
+description: "A practical guide to logging, from adding it to a real app: levels, structure, context, hiding sensitive data, sampling, canonical log lines, one place to look, how long to keep logs, and what logging costs in speed and money."
+date: "2026-12-31"
+tags: ["Observability", "Logging", "Backend", "Go"]
+coverImage: "/blog/log-less-know-more/cover.svg"
+draft: true
+---
+
+Without logs, every bug is a guessing game. With too many, you're searching for one sentence in a library, and paying rent on the library.
+
+I learned the first half when [my app failed and told nobody](/blogs/my-app-failed-and-told-nobody). Then I spent a day fixing the logging in Forged, my AI fitness coaching app, and learned the second half.
+
+Here are eight habits. Six are already in place. Two are still on my list, and I'll say which.
+
+## 1. Give Every Log a Level
+
+A level says how much a line matters. I use four:
+
+![Four log levels, from normal to the server is down](/blog/log-less-know-more/levels.svg)
+
+There's a fifth, **debug**, for the tiny details you want while hunting a bug. Keep it off in production.
+
+The level that matters most is error. My test is simple: **would I want someone to look at this?** If not, it isn't an error.
+
+I got this wrong at first. The app often asks the server "is there a new plan waiting?", and the usual answer is no. We logged every "no" as a warning. In six hours that made **124 warnings about nothing**. When everything is a warning, nobody reads the real ones.
+
+## 2. Write Logs for a Computer to Search
+
+This is easy to read, and hard to search:
+
+```text
+No new plan for user 1842, took 38ms
+```
+
+This is the same thing as structured data:
+
+```json
+{
+  "level": "info",
+  "message": "GET /v1/plans/pending 404 no_pending_plan",
+  "route": "/v1/plans/pending",
+  "status": 404,
+  "reason": "no_pending_plan",
+  "account": "1842",
+  "ms": 38
+}
+```
+
+Now I can ask real questions. Show me every failure for this account. Show me everything slower than 3 seconds. Which reason comes up most?
+
+Keep the message readable too. For a while every one of our lines just said "request". The fields were all there, and the list was still useless to look at.
+
+## 3. Add Context, Leave Out Secrets
+
+A good line answers: who, what, how it ended, why, and how long. On my server that's the account, the route, the status, the reason and the time, plus a **request ID** that ties together every line from the same request.
+
+What you leave out matters just as much. Logs get copied, searched and shared, and they're often guarded less carefully than your database.
+
+**The safest secret is the one you never log.** That's my first rule: no passwords, tokens, emails or chat text. In the app, a list says what's allowed, and anything else is dropped before it leaves the phone.
+
+When you really do need a trace of something sensitive, there are three ways to hide it:
+
+![One email address, hidden three ways](/blog/log-less-know-more/hiding.svg)
+
+- **Mask it.** Hide most of it and keep enough to recognise. Good for support: "the card ending in 4242".
+- **Hash it.** Turn it into a code that's always the same for the same input. You can still match two lines to one person without seeing who. Use a secret key with it, because a plain hash of an email can be guessed.
+- **Encrypt it.** Lock it, so that someone with the key can read it later. Use it only when you'll truly need the original back, because now you have a key to protect.
+
+I didn't need any of the three. An account ID was enough, and it means nothing to anyone without my database.
+
+## 4. Don't Keep Every Success
+
+A thousand requests that worked all say the same thing: it worked. You don't need all thousand.
+
+So I keep a sample:
+
+- **Every failure.**
+- **Everything slower than 3 seconds.**
+- **1 in 10** of the rest.
+
+The important part is *when* you decide. Decide at the end of the request, once you know how it went. If you roll the dice at the start, you'll throw away nine out of ten of your errors too.
+
+One catch: after sampling, you can't just count lines to know how many requests you had. Multiply the sampled ones back up, or count requests somewhere else.
+
+## 5. One Line That Tells the Whole Story
+
+The usual way is to log each step: request came in, user checked, plan loaded, AI called, response sent. To understand one request you collect five or twenty lines and put them back in order.
+
+A **canonical log line** is one line, written at the end, with everything in it. The name comes from [Stripe](https://stripe.com/blog/canonical-log-lines), who made the idea popular.
+
+![Many small lines become one full line](/blog/log-less-know-more/canonical.svg)
+
+Ours holds the route, the account, the plan, how it ended, why it failed, and how long the AI took. If I could keep only one habit from this post, it would be this one.
+
+## 6. Put Everything in One Place
+
+My app reported to PostHog. My servers were going to send their logs to Grafana. So one problem would have had two halves, in two tools, with two searches.
+
+We dropped Grafana and sent it all to PostHog. **That's not because Grafana is bad.** Its server charts are stronger, and it can alert on percentages where PostHog's log alerts count lines. PostHog just had more of what I need: what people do in the app, app errors and server logs, side by side.
+
+The best tool for you depends on what you need to see *together*. The full story, with what that let me see, is in [My App Failed and Told Nobody](/blogs/my-app-failed-and-told-nobody).
+
+## 7. Decide When Logs Die
+
+This is the first one still on my list.
+
+Logs shouldn't live forever. Old logs cost money, and they're a pile of information about people that you no longer need. But if they vanish too early, the bug someone reports next week has no evidence.
+
+Different logs deserve different lives. This is my starting point, not a standard:
+
+| Kind of log | Keep for | Why |
+| --- | --- | --- |
+| Debug | 3 days | Only useful while you're hunting |
+| Info | 14 days | Enough to compare this week with last |
+| Warnings and errors | 90 days | Some bugs come back slowly |
+| Security (sign-ins, permission changes) | 1 year | Break-ins are often found late |
+
+If you have rules to follow, they win. The card payment standard, for example, asks for [at least 12 months of audit logs](https://learn.microsoft.com/en-us/entra/standards/pci-requirement-10), with the latest three ready to search. Privacy law pulls the other way: keep personal data [no longer than you need it](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/).
+
+Check what your tool can do before you plan. PostHog [keeps logs for 14 days by default](https://posthog.com/docs/logs/pricing), and you can change that per service, but I haven't found a way to do it per level. So my table would mean sending security logs under their own service name.
+
+## 8. Remember That Logging Isn't Free
+
+This is the second one on my list. I've done the basics here, but I haven't measured my real servers yet.
+
+**It costs speed.** A service with no logging is faster than one with it. How much depends on how you do it. In one [Microsoft study](https://www.usenix.org/conference/atc15/technical-session/presentation/ding), logging everything in a search engine could make requests take about 16% longer.
+
+I ran a small test of my own in Go, writing the same eight-field line in different ways:
+
+| How it's written | Time per request |
+| --- | --- |
+| Level turned off | 0.1 µs |
+| One line, saved up and written in batches | 1.1 µs |
+| One line, written straight away | 1.4 µs |
+| 20 lines, written straight away | 28 µs |
+| One line, waiting for the disk to confirm | about 110 µs |
+
+(A µs is a millionth of a second. This is one test on one machine, so trust the pattern more than the numbers.)
+
+One line is almost nothing. Being careless is what adds up: twenty lines instead of one, or making the user wait while a log is saved. So **write in batches, in the background**, and send whatever is left before the server shuts down. That's how my servers do it.
+
+**It costs money.** Most log tools charge by size. Say a service handles a million requests a day:
+
+![What a month of logs weighs, before and after](/blog/log-less-know-more/cost.svg)
+
+Twenty small lines each, at half a kilobyte a line, comes to about 300 GB a month. One full line of a kilobyte each, with only 1 in 10 successes kept, is about 4 GB. At PostHog's [listed prices](https://posthog.com/docs/logs/pricing) that's roughly **$73 a month against nothing**, and many tools charge more.
+
+But the most expensive logs are the ones you didn't write. No bill hurts like a customer's problem you can't explain.
+
+## The Short Version
+
+1. **Levels:** if nobody should act on it, it isn't an error.
+2. **Structure:** fields, not sentences.
+3. **Context:** who, what, why, how long. Never secrets.
+4. **Sampling:** keep every failure, and a few successes.
+5. **Canonical lines:** one request, one full line.
+6. **One place:** keep together what you need to see together.
+7. **Retention:** decide when each kind of log dies.
+8. **Performance:** batch it, and send it in the background.
+
+Start with number five. Most of the others get easier once each request has one good line.

@@ -1,0 +1,56 @@
+<svg viewBox="0 0 760 500" width="760" height="500" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Isometric projection based on ISO-GLOW (https://isoglow.dev) and iso-figure, MIT License, Copyright (c) 2026 April Zhu, Tolga Cohce -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="500" rx="14" fill="#0e0e10"/>
+  <rect width="760" height="500" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="759" height="499" rx="14" fill="none" stroke="#202024"/>
+  <style>
+  .o{animation:o 4s ease-in-out infinite}
+  .w{animation:w 3s ease-in-out infinite}
+  @keyframes o{0%,100%{opacity:1}50%{opacity:.6}}
+  @keyframes w{0%,30%,100%{opacity:1}12%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.o,.w{animation:none}}
+</style>
+  <text x="36" y="52" font-size="24" font-weight="700" fill="#f4f4f5">Four levels</text>
+  <text x="36" y="82" font-size="17" fill="#a1a1aa">The taller the block, the sooner someone should look.</text>
+  <g transform="matrix(0.87 -0.5 0 1 118 403)"><rect width="74" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 53.91 366)"><rect width="74" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 118 329)"><rect width="74" height="74" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 118 374)"><rect width="60" height="22" fill="#141417" stroke="#818cf8"/><rect width="60" height="22" fill="#818cf8" fill-opacity="0.27" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 66.04 344)"><rect width="60" height="22" fill="#141417" stroke="#818cf8"/><rect width="60" height="22" fill="#818cf8" fill-opacity="0.45" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 118 314)"><rect width="60" height="60" fill="#1b1b1f" stroke="#818cf8"/><rect width="60" height="60" fill="#818cf8" fill-opacity="0.72" class="o" style="animation-delay:0s"/></g>
+  <text x="118" y="442" font-size="22" font-weight="700" fill="#f4f4f5" text-anchor="middle">Info</text>
+  <text x="118" y="470" font-size="16" font-weight="600" fill="#a5b4fc" text-anchor="middle">all normal</text>
+  <g transform="matrix(0.87 -0.5 0 1 292.6 403)"><rect width="74" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 228.51 366)"><rect width="74" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 292.6 329)"><rect width="74" height="74" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 292.6 330)"><rect width="60" height="66" fill="#141417" stroke="#e0a85a"/><rect width="60" height="66" fill="#e0a85a" fill-opacity="0.27" class="o" style="animation-delay:0.5s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 240.64 300)"><rect width="60" height="66" fill="#141417" stroke="#e0a85a"/><rect width="60" height="66" fill="#e0a85a" fill-opacity="0.45" class="o" style="animation-delay:0.5s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 292.6 270)"><rect width="60" height="60" fill="#1b1b1f" stroke="#e0a85a"/><rect width="60" height="60" fill="#e0a85a" fill-opacity="0.72" class="o" style="animation-delay:0.5s"/></g>
+  <text x="292.6" y="442" font-size="22" font-weight="700" fill="#f4f4f5" text-anchor="middle">Warning</text>
+  <text x="292.6" y="470" font-size="16" font-weight="600" fill="#f2c27b" text-anchor="middle">odd, but we coped</text>
+  <g transform="matrix(0.87 -0.5 0 1 467.2 403)"><rect width="74" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 403.11 366)"><rect width="74" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 467.2 329)"><rect width="74" height="74" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 467.2 270)"><rect width="60" height="126" fill="#141417" stroke="#fb7185"/><rect width="60" height="126" fill="#fb7185" fill-opacity="0.27" class="o" style="animation-delay:1s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 415.24 240)"><rect width="60" height="126" fill="#141417" stroke="#fb7185"/><rect width="60" height="126" fill="#fb7185" fill-opacity="0.45" class="o" style="animation-delay:1s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 467.2 210)"><rect width="60" height="60" fill="#1b1b1f" stroke="#fb7185"/><rect width="60" height="60" fill="#fb7185" fill-opacity="0.72" class="o" style="animation-delay:1s"/></g>
+  <text x="467.2" y="442" font-size="22" font-weight="700" fill="#f4f4f5" text-anchor="middle">Error</text>
+  <text x="467.2" y="470" font-size="16" font-weight="600" fill="#fda4af" text-anchor="middle">someone should look</text>
+  <g transform="matrix(0.87 -0.5 0 1 641.8 403)"><rect width="74" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 577.71 366)"><rect width="74" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 641.8 329)"><rect width="74" height="74" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 641.8 190)"><rect width="60" height="206" fill="#141417" stroke="#fb7185"/><rect width="60" height="206" fill="#fb7185" fill-opacity="0.48" class="o" style="animation-delay:1.5s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 589.84 160)"><rect width="60" height="206" fill="#141417" stroke="#fb7185"/><rect width="60" height="206" fill="#fb7185" fill-opacity="0.8" class="o" style="animation-delay:1.5s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 641.8 130)"><rect width="60" height="60" fill="#1b1b1f" stroke="#fb7185"/><rect width="60" height="60" fill="#fb7185" fill-opacity="1.28" class="o" style="animation-delay:1.5s"/></g>
+  <text x="641.8" y="442" font-size="22" font-weight="700" fill="#f4f4f5" text-anchor="middle">Fatal</text>
+  <text x="641.8" y="470" font-size="16" font-weight="600" fill="#fda4af" text-anchor="middle">the server is down</text>
+</svg>

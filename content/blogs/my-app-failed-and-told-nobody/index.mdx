@@ -82,7 +82,7 @@ So I can start from a person, find the tap that failed, copy the ID, and land on
 
 That line got better too. Each request now ends with one line that holds the whole story: what was asked for, how it ended, why it failed, which account and plan it was, and how long the AI took.
 
-To keep the noise down, PostHog gets every failure and everything slower than 3 seconds, but only one in ten of the requests that were fast and fine.
+To keep the noise down, PostHog gets every failure and everything slower than 3 seconds, but only one in ten of the requests that were fast and fine. (The logging side has its own post: [Log Less, Know More](/blogs/log-less-know-more).)
 
 ![What gets kept: one in ten easy requests, and every failed or slow one](/blog/my-app-failed-and-told-nobody/sampling.svg)
 

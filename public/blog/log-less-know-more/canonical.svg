@@ -1,0 +1,66 @@
+<svg viewBox="0 0 760 520" width="760" height="520" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Isometric projection based on ISO-GLOW (https://isoglow.dev) and iso-figure, MIT License, Copyright (c) 2026 April Zhu, Tolga Cohce -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+
+  </defs>
+  <rect width="760" height="520" rx="14" fill="#0e0e10"/>
+  <rect width="760" height="520" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="759" height="519" rx="14" fill="none" stroke="#202024"/>
+  <style>
+  .o{animation:o 4s ease-in-out infinite}
+  .w{animation:w 3s ease-in-out infinite}
+  @keyframes o{0%,100%{opacity:1}50%{opacity:.6}}
+  @keyframes w{0%,30%,100%{opacity:1}12%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.o,.w{animation:none}}
+</style>
+  <text x="36" y="52" font-size="24" font-weight="700" fill="#f4f4f5">Many lines, or one</text>
+  <text x="36" y="82" font-size="17" fill="#a1a1aa">The same request, logged two ways.</text>
+  <g transform="matrix(0.87 -0.5 0 1 180 426)"><rect width="128" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 69.15 362)"><rect width="128" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 180 298)"><rect width="128" height="128" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 180 402)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.18" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 86.47 348)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.3" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 180 294)"><rect width="108" height="108" fill="#1b1b1f" stroke="#e0a85a"/><rect width="108" height="108" fill="#e0a85a" fill-opacity="0.48" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 175.67 390.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.18" class="o" style="animation-delay:0.2s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 82.14 336.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.3" class="o" style="animation-delay:0.2s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 175.67 282.5)"><rect width="108" height="108" fill="#1b1b1f" stroke="#e0a85a"/><rect width="108" height="108" fill="#e0a85a" fill-opacity="0.48" class="o" style="animation-delay:0.2s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 184.33 371.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.18" class="o" style="animation-delay:0.4s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 90.8 317.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.3" class="o" style="animation-delay:0.4s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 184.33 263.5)"><rect width="108" height="108" fill="#1b1b1f" stroke="#e0a85a"/><rect width="108" height="108" fill="#e0a85a" fill-opacity="0.48" class="o" style="animation-delay:0.4s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 180 345)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.18" class="o" style="animation-delay:0.6000000000000001s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 86.47 291)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.3" class="o" style="animation-delay:0.6000000000000001s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 180 237)"><rect width="108" height="108" fill="#1b1b1f" stroke="#e0a85a"/><rect width="108" height="108" fill="#e0a85a" fill-opacity="0.48" class="o" style="animation-delay:0.6000000000000001s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 175.67 333.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.18" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 82.14 279.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.3" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 175.67 225.5)"><rect width="108" height="108" fill="#1b1b1f" stroke="#e0a85a"/><rect width="108" height="108" fill="#e0a85a" fill-opacity="0.48" class="o" style="animation-delay:0.8s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 184.33 314.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.18" class="o" style="animation-delay:1s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 90.8 260.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.3" class="o" style="animation-delay:1s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 184.33 206.5)"><rect width="108" height="108" fill="#1b1b1f" stroke="#e0a85a"/><rect width="108" height="108" fill="#e0a85a" fill-opacity="0.48" class="o" style="animation-delay:1s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 180 288)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.18" class="o" style="animation-delay:1.2000000000000002s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 86.47 234)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.3" class="o" style="animation-delay:1.2000000000000002s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 180 180)"><rect width="108" height="108" fill="#1b1b1f" stroke="#e0a85a"/><rect width="108" height="108" fill="#e0a85a" fill-opacity="0.48" class="o" style="animation-delay:1.2000000000000002s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 175.67 276.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.18" class="o" style="animation-delay:1.4000000000000001s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 82.14 222.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.3" class="o" style="animation-delay:1.4000000000000001s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 175.67 168.5)"><rect width="108" height="108" fill="#1b1b1f" stroke="#e0a85a"/><rect width="108" height="108" fill="#e0a85a" fill-opacity="0.48" class="o" style="animation-delay:1.4000000000000001s"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 184.33 257.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.18" class="o" style="animation-delay:1.6s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 90.8 203.5)"><rect width="108" height="6" fill="#141417" stroke="#e0a85a"/><rect width="108" height="6" fill="#e0a85a" fill-opacity="0.3" class="o" style="animation-delay:1.6s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 184.33 149.5)"><rect width="108" height="108" fill="#1b1b1f" stroke="#e0a85a"/><rect width="108" height="108" fill="#e0a85a" fill-opacity="0.48" class="o" style="animation-delay:1.6s"/></g>
+  <path d="M322,262 H414 M402,251 L415,262 L402,273" fill="none" stroke="#8b8b94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="matrix(0.87 -0.5 0 1 580 426)"><rect width="128" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 0 1 469.15 362)"><rect width="128" height="6" fill="#141417" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 580 298)"><rect width="128" height="128" fill="#1b1b1f" stroke="#5b5b64"/></g>
+  <g transform="matrix(0.87 -0.5 0 1 580 298)"><rect width="112" height="118" fill="#141417" stroke="#4ade80"/><rect width="112" height="118" fill="#4ade80" fill-opacity="0.18" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 483.01 242)"><rect width="112" height="118" fill="#141417" stroke="#4ade80"/><rect width="112" height="118" fill="#4ade80" fill-opacity="0.3" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 580 186)"><rect width="112" height="112" fill="#1b1b1f" stroke="#4ade80"/><rect width="112" height="112" fill="#4ade80" fill-opacity="0.48" class="o" style="animation-delay:0s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 483.01 242)"><rect x="9" y="8" width="94" height="22" rx="5" fill="#0d0d10" stroke="#4ade80"/><text x="56" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">who</text><rect x="9" y="35" width="94" height="22" rx="5" fill="#0d0d10" stroke="#4ade80"/><text x="56" y="51" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">what</text><rect x="9" y="62" width="94" height="22" rx="5" fill="#0d0d10" stroke="#4ade80"/><text x="56" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">why</text><rect x="9" y="89" width="94" height="22" rx="5" fill="#0d0d10" stroke="#4ade80"/><text x="56" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">how long</text></g>
+  <text x="180" y="462" font-size="21" font-weight="700" fill="#f4f4f5" text-anchor="middle">Step by step</text>
+  <text x="180" y="490" font-size="17" font-weight="600" fill="#f2c27b" text-anchor="middle">put it together yourself</text>
+  <text x="580" y="462" font-size="21" font-weight="700" fill="#f4f4f5" text-anchor="middle">Canonical</text>
+  <text x="580" y="490" font-size="17" font-weight="600" fill="#86efac" text-anchor="middle">the whole story</text>
+</svg>

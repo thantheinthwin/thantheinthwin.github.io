@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1200 630" width="1200" height="630" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-stack" viewBox="0 0 256 256"><g fill="currentColor"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></g></symbol>
+    <symbol id="i-eye-slash" viewBox="0 0 256 256"><g fill="currentColor"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></g></symbol>
+    <symbol id="i-funnel" viewBox="0 0 256 256"><g fill="currentColor"><path d="M230.6,49.53A15.81,15.81,0,0,0,216,40H40A16,16,0,0,0,28.19,66.76l.08.09L96,139.17V216a16,16,0,0,0,24.87,13.32l32-21.34A16,16,0,0,0,160,194.66V139.17l67.74-72.32.08-.09A15.8,15.8,0,0,0,230.6,49.53ZM40,56h0Zm106.18,74.58A8,8,0,0,0,144,136v58.66L112,216V136a8,8,0,0,0-2.16-5.47L40,56H216Z"/></g></symbol>
+    <symbol id="i-file-text" viewBox="0 0 256 256"><g fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></g></symbol>
+  </defs>
+  <rect width="1200" height="630" fill="#0e0e10"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <text x="80" y="160" font-size="72" font-weight="700" fill="#f4f4f5">Log Less,</text>
+  <text x="80" y="248" font-size="72" font-weight="700" fill="#a5b4fc">Know More</text>
+  <rect x="80" y="330" width="1040" height="230" rx="18" fill="#818cf8" fill-opacity="0.06" stroke="#818cf8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="108" y="370" font-size="22" font-weight="600" fill="#a5b4fc">Eight logging habits from a real app</text>
+  <rect x="108" y="400" width="234" height="128" rx="12" fill="#1c1c21" stroke="#d4d4d8" stroke-width="1.5"/>
+  <use href="#i-stack" x="130" y="426" width="34" height="34" color="#f4f4f5"/>
+  <text x="176" y="454" font-size="30" font-weight="700" fill="#f4f4f5">Levels</text>
+  <text x="130" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">what matters</text>
+  <rect x="358" y="400" width="234" height="128" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-eye-slash" x="380" y="426" width="34" height="34" color="#a5b4fc"/>
+  <text x="426" y="454" font-size="30" font-weight="700" fill="#f4f4f5">Secrets</text>
+  <text x="380" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">stay out</text>
+  <rect x="608" y="400" width="234" height="128" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-funnel" x="630" y="426" width="34" height="34" color="#a5b4fc"/>
+  <text x="676" y="454" font-size="30" font-weight="700" fill="#f4f4f5">Sampling</text>
+  <text x="630" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1 in 10</text>
+  <rect x="858" y="400" width="234" height="128" rx="12" fill="#17171b" stroke="#2e2e34" stroke-width="1.5"/>
+  <use href="#i-file-text" x="880" y="426" width="34" height="34" color="#a5b4fc"/>
+  <text x="926" y="454" font-size="30" font-weight="700" fill="#f4f4f5">One line</text>
+  <text x="880" y="501" font-size="21" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">whole story</text>
+</svg>

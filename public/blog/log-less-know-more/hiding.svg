@@ -1,0 +1,61 @@
+<svg viewBox="0 0 760 560" width="760" height="560" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <!-- Icons: Phosphor Icons (https://phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+  <!-- Isometric projection based on ISO-GLOW (https://isoglow.dev) and iso-figure, MIT License, Copyright (c) 2026 April Zhu, Tolga Cohce -->
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262b"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#63636b"/>
+    </marker>
+    <symbol id="i-warning" viewBox="0 0 256 256"><g fill="currentColor"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></g></symbol>
+    <symbol id="i-eye-slash" viewBox="0 0 256 256"><g fill="currentColor"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></g></symbol>
+    <symbol id="i-hash" viewBox="0 0 256 256"><g fill="currentColor"><path d="M224,88H175.4l8.47-46.57a8,8,0,0,0-15.74-2.86l-9,49.43H111.4l8.47-46.57a8,8,0,0,0-15.74-2.86L95.14,88H48a8,8,0,0,0,0,16H92.23L83.5,152H32a8,8,0,0,0,0,16H80.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,80,224a8,8,0,0,0,7.86-6.57l9-49.43H144.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,144,224a8,8,0,0,0,7.86-6.57l9-49.43H208a8,8,0,0,0,0-16H163.77l8.73-48H224a8,8,0,0,0,0-16Zm-76.5,64H99.77l8.73-48h47.73Z"/></g></symbol>
+    <symbol id="i-lock-key" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></g></symbol>
+  </defs>
+  <rect width="760" height="560" rx="14" fill="#0e0e10"/>
+  <rect width="760" height="560" rx="14" fill="url(#dots)"/>
+  <rect x="0.5" y="0.5" width="759" height="559" rx="14" fill="none" stroke="#202024"/>
+  <style>
+  .o{animation:o 4s ease-in-out infinite}
+  .w{animation:w 3s ease-in-out infinite}
+  @keyframes o{0%,100%{opacity:1}50%{opacity:.6}}
+  @keyframes w{0%,30%,100%{opacity:1}12%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.o,.w{animation:none}}
+</style>
+  <text x="36" y="52" font-size="24" font-weight="700" fill="#f4f4f5">One email, hidden three ways</text>
+  <text x="36" y="82" font-size="17" fill="#a1a1aa">A made-up address, and what the log would show.</text>
+  <g transform="matrix(0.87 -0.5 0 1 84 160)"><rect width="46" height="12" fill="#141417" stroke="#fb7185"/><rect width="46" height="12" fill="#fb7185" fill-opacity="0.33" class="o" style="animation-delay:0.74s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 44.16 137)"><rect width="46" height="12" fill="#141417" stroke="#fb7185"/><rect width="46" height="12" fill="#fb7185" fill-opacity="0.55" class="o" style="animation-delay:0.74s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84 114)"><rect width="46" height="46" fill="#1b1b1f" stroke="#fb7185"/><rect width="46" height="46" fill="#fb7185" fill-opacity="0.88" class="o" style="animation-delay:0.74s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84 114)"><use href="#i-warning" x="9" y="9" width="28" height="28" color="#fff"/></g>
+  <text x="152" y="144" font-size="21" font-weight="700" fill="#f4f4f5">Not hidden</text>
+  <text x="152" y="170" font-size="16" fill="#a1a1aa">anyone can read it</text>
+  <rect x="424" y="122" width="300" height="50" rx="10" fill="#141417" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="574" y="153" font-size="19" fill="#fda4af" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">maya@example.com</text>
+  <line x1="36" y1="204" x2="724" y2="204" stroke="#2a2a30" stroke-width="1"/>
+  <g transform="matrix(0.87 -0.5 0 1 84 276)"><rect width="46" height="12" fill="#141417" stroke="#818cf8"/><rect width="46" height="12" fill="#818cf8" fill-opacity="0.33" class="o" style="animation-delay:1.32s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 44.16 253)"><rect width="46" height="12" fill="#141417" stroke="#818cf8"/><rect width="46" height="12" fill="#818cf8" fill-opacity="0.55" class="o" style="animation-delay:1.32s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84 230)"><rect width="46" height="46" fill="#1b1b1f" stroke="#818cf8"/><rect width="46" height="46" fill="#818cf8" fill-opacity="0.88" class="o" style="animation-delay:1.32s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84 230)"><use href="#i-eye-slash" x="9" y="9" width="28" height="28" color="#fff"/></g>
+  <text x="152" y="260" font-size="21" font-weight="700" fill="#f4f4f5">Masked</text>
+  <text x="152" y="286" font-size="16" fill="#a1a1aa">enough to recognise</text>
+  <rect x="424" y="238" width="300" height="50" rx="10" fill="#141417" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="574" y="269" font-size="19" fill="#a5b4fc" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">m•••@example.com</text>
+  <g transform="matrix(0.87 -0.5 0 1 84 384)"><rect width="46" height="12" fill="#141417" stroke="#e0a85a"/><rect width="46" height="12" fill="#e0a85a" fill-opacity="0.33" class="o" style="animation-delay:1.86s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 44.16 361)"><rect width="46" height="12" fill="#141417" stroke="#e0a85a"/><rect width="46" height="12" fill="#e0a85a" fill-opacity="0.55" class="o" style="animation-delay:1.86s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84 338)"><rect width="46" height="46" fill="#1b1b1f" stroke="#e0a85a"/><rect width="46" height="46" fill="#e0a85a" fill-opacity="0.88" class="o" style="animation-delay:1.86s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84 338)"><use href="#i-hash" x="9" y="9" width="28" height="28" color="#fff"/></g>
+  <text x="152" y="368" font-size="21" font-weight="700" fill="#f4f4f5">Hashed</text>
+  <text x="152" y="394" font-size="16" fill="#a1a1aa">same person, same code</text>
+  <rect x="424" y="346" width="300" height="50" rx="10" fill="#141417" stroke="#e0a85a" stroke-width="1.5"/>
+  <text x="574" y="377" font-size="19" fill="#f2c27b" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">a81f3c09</text>
+  <g transform="matrix(0.87 -0.5 0 1 84 492)"><rect width="46" height="12" fill="#141417" stroke="#4ade80"/><rect width="46" height="12" fill="#4ade80" fill-opacity="0.33" class="o" style="animation-delay:2.4s"/></g>
+  <g transform="matrix(0.87 0.5 0 1 44.16 469)"><rect width="46" height="12" fill="#141417" stroke="#4ade80"/><rect width="46" height="12" fill="#4ade80" fill-opacity="0.55" class="o" style="animation-delay:2.4s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84 446)"><rect width="46" height="46" fill="#1b1b1f" stroke="#4ade80"/><rect width="46" height="46" fill="#4ade80" fill-opacity="0.88" class="o" style="animation-delay:2.4s"/></g>
+  <g transform="matrix(0.87 0.5 -0.87 0.5 84 446)"><use href="#i-lock-key" x="9" y="9" width="28" height="28" color="#fff"/></g>
+  <text x="152" y="476" font-size="21" font-weight="700" fill="#f4f4f5">Encrypted</text>
+  <text x="152" y="502" font-size="16" fill="#a1a1aa">readable with the key</text>
+  <rect x="424" y="454" width="300" height="50" rx="10" fill="#141417" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="574" y="485" font-size="19" fill="#86efac" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">x9Kf••Qz2=</text>
+</svg>
