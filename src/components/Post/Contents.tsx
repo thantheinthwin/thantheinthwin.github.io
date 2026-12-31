@@ -14,6 +14,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 interface ContentsState {
   headings: TocHeading[];
+  // the headings' language; the labels around them stay English
+  lang: string;
   // null until the tracker has run, so the server render marks no section
   current: number | null;
   setCurrent: (index: number) => void;
@@ -31,9 +33,11 @@ function useContents(): ContentsState {
 // from the post's own MDX compile (src/lib/toc.ts).
 export function ContentsProvider({
   headings,
+  lang,
   children,
 }: {
   headings: TocHeading[];
+  lang: string;
   children: React.ReactNode;
 }) {
   const [current, setCurrent] = useState<number | null>(null);
@@ -84,7 +88,7 @@ export function ContentsProvider({
   }, [headings]);
 
   return (
-    <ContentsContext.Provider value={{ headings, current, setCurrent }}>
+    <ContentsContext.Provider value={{ headings, lang, current, setCurrent }}>
       {children}
       {/* marks the end of the post grid for the tracking above */}
       <span ref={endRef} aria-hidden="true" className="block h-px" />
@@ -99,7 +103,7 @@ function ContentsList({
   variant: "rail" | "panel";
   onPick?: (id: string) => void;
 }) {
-  const { headings, current, setCurrent } = useContents();
+  const { headings, lang, current, setCurrent } = useContents();
   const panel = variant === "panel";
 
   return (
@@ -141,7 +145,7 @@ function ContentsList({
               >
                 {pad(index + 1)}
               </span>
-              <span>{heading.text}</span>
+              <span lang={lang}>{heading.text}</span>
             </a>
           </li>
         );
@@ -166,7 +170,7 @@ export function ContentsRail({ className }: { className?: string }) {
 // list. It stays invisible (keeping its space) until the tracker has run;
 // without JS the <noscript> list below stands in for it.
 export function ContentsBar({ className }: { className?: string }) {
-  const { headings, current } = useContents();
+  const { headings, lang, current } = useContents();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const ready = current !== null;
@@ -214,7 +218,7 @@ export function ContentsBar({ className }: { className?: string }) {
           <span className="shrink-0 font-mono text-xs leading-5 text-muted-foreground">
             {pad(index + 1)}
           </span>
-          <span className="min-w-0 flex-1 truncate">{headings[index]?.text}</span>
+          <span lang={lang} className="min-w-0 flex-1 truncate">{headings[index]?.text}</span>
           <Chevron aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
         </button>
 

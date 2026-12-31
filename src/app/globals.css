@@ -123,6 +123,12 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   }
   
+  /* Burmese: Inter for the Latin words, Noto Sans Myanmar for the rest. Its
+     letters stack above and below the line and break when spaced apart. */
+  :lang(my) {
+    font-family: 'Inter', var(--font-myanmar), 'Myanmar Text', 'Myanmar Sangam MN', sans-serif;
+  }
+
   /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
@@ -148,6 +154,14 @@
 }
 
 @layer utilities {
+  /* in utilities, so it wins over tracking-* and leading-* on the same element */
+  :lang(my):is(h1, h2, h3, p, li, a, span, button, blockquote, strong, em) {
+    letter-spacing: 0;
+  }
+  :lang(my):is(h1, h2, h3, span) {
+    line-height: 1.7;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
