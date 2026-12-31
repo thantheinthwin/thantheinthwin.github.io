@@ -5,13 +5,13 @@
 <circle cx="264" cy="216" r="170" fill="#4ade80" fill-opacity="0.09" stroke="#4ade80" stroke-opacity="0.65" stroke-width="1.5"/>
 <circle cx="464" cy="216" r="170" fill="#60a5fa" fill-opacity="0.09" stroke="#60a5fa" stroke-opacity="0.65" stroke-width="1.5"/>
 <circle cx="364" cy="389" r="170" fill="#fb7185" fill-opacity="0.09" stroke="#fb7185" stroke-opacity="0.65" stroke-width="1.5"/>
-<text x="196" y="166" font-size="17" font-weight="600" fill="#86efac" text-anchor="middle">Known knowing</text>
+<text x="196" y="166" font-size="17" font-weight="600" fill="#86efac" text-anchor="middle">Known knowns</text>
 <text x="196" y="189" font-size="13" font-weight="400" fill="#a1a1aa" text-anchor="middle">I know it,</text>
 <text x="196" y="207" font-size="13" font-weight="400" fill="#a1a1aa" text-anchor="middle">and I can use it</text>
-<text x="532" y="166" font-size="17" font-weight="600" fill="#93c5fd" text-anchor="middle">Known unknowing</text>
+<text x="532" y="166" font-size="17" font-weight="600" fill="#93c5fd" text-anchor="middle">Known unknowns</text>
 <text x="532" y="189" font-size="13" font-weight="400" fill="#a1a1aa" text-anchor="middle">I don't know it,</text>
 <text x="532" y="207" font-size="13" font-weight="400" fill="#a1a1aa" text-anchor="middle">and I'm aware of that</text>
-<text x="364" y="470" font-size="17" font-weight="600" fill="#fda4af" text-anchor="middle">Unknown unknowing</text>
+<text x="364" y="470" font-size="17" font-weight="600" fill="#fda4af" text-anchor="middle">Unknown unknowns</text>
 <text x="364" y="493" font-size="13" font-weight="400" fill="#a1a1aa" text-anchor="middle">I don't know it,</text>
 <text x="364" y="511" font-size="13" font-weight="400" fill="#a1a1aa" text-anchor="middle">and I have no idea I don't</text>
 <text x="364" y="166" font-size="15" font-weight="600" fill="#f4f4f5" text-anchor="middle">Learning</text>
