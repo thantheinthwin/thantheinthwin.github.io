@@ -94,11 +94,15 @@ test("every post's contents ids exist in its rendered page", async () => {
   const dir = join(process.cwd(), "content", "blogs");
   const slugs = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
   assert.ok(slugs.length > 0);
-  for (const slug of slugs) {
-    const { content } = matter(readFileSync(join(dir, slug, "index.mdx"), "utf8"));
+  // translations (my.mdx) as well as the originals
+  const files = slugs.flatMap((slug) =>
+    readdirSync(join(dir, slug)).filter((f) => f.endsWith(".mdx")).map((file) => [slug, file]),
+  );
+  for (const [slug, file] of files) {
+    const { content } = matter(readFileSync(join(dir, slug, file), "utf8"));
     const ids = (await extractHeadings(content, postMdxOptions)).map((h) => h.id);
     const rendered = await renderedH2Ids(content);
-    for (const id of ids) assert.ok(rendered.all.has(id), `${slug}: #${id} is not in the page`);
-    assert.deepEqual(ids, rendered.h2, slug);
+    for (const id of ids) assert.ok(rendered.all.has(id), `${slug}/${file}: #${id} is not in the page`);
+    assert.deepEqual(ids, rendered.h2, `${slug}/${file}`);
   }
 });

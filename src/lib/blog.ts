@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { toPostDate } from "./date";
+import { TRANSLATION_LANGS, type Lang } from "./i18n";
 import { linkedPostSlugs, rankRelatedPosts } from "./related";
 import {
   buildSeries,
@@ -32,6 +33,7 @@ export interface PostMeta {
 }
 
 export interface Post extends PostMeta {
+  lang: Lang;
   content: string;
 }
 
@@ -60,6 +62,7 @@ function parsePost(slug: string): Post | null {
 
   return {
     slug,
+    lang: "en",
     title: data.title ?? slug,
     subtitle: data.subtitle,
     date: toPostDate(data.date),
@@ -103,7 +106,7 @@ export function getAllPosts(): Post[] {
 // Drops the MDX body, so post lists stay small when passed to client components.
 export function toPostMeta(post: Post): PostMeta {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { content, ...meta } = post;
+  const { content, lang, ...meta } = post;
   return meta;
 }
 
@@ -140,4 +143,37 @@ export function getPostBySlug(slug: string): Post | null {
   if (!post) return null;
   if (post.draft && !showDrafts) return null;
   return post;
+}
+
+// The post in another language, from <lang>.mdx next to its index.mdx, or null
+// when there is none to show. Its frontmatter needs only what changes (title,
+// subtitle, description, coverImage) and its own draft flag; the rest comes
+// from the original. Reading time does too: Burmese doesn't put spaces between
+// words, so counting them says nothing.
+export function getTranslation(slug: string, lang: Lang): Post | null {
+  const original = getPostBySlug(slug);
+  const filePath = path.join(BLOG_DIR, slug, `${lang}.mdx`);
+  if (!original || lang === "en" || !fs.existsSync(filePath)) return null;
+
+  const { data, content } = matter(fs.readFileSync(filePath, "utf-8"));
+  const draft = data.draft ?? false;
+  if (draft && !showDrafts) return null;
+
+  return {
+    ...original,
+    lang,
+    title: data.title ?? original.title,
+    subtitle: data.subtitle ?? original.subtitle,
+    excerpt: data.description ?? original.excerpt,
+    coverImage: data.coverImage ?? original.coverImage,
+    // the original's canonical URL is an English copy elsewhere
+    canonicalUrl: undefined,
+    draft,
+    content,
+  };
+}
+
+// Every language the post can be read in, English first.
+export function getPostLangs(slug: string): Lang[] {
+  return ["en", ...TRANSLATION_LANGS.filter((lang) => getTranslation(slug, lang) !== null)];
 }

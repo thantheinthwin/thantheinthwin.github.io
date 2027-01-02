@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_Myanmar } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -20,6 +20,15 @@ const geistMono = Geist_Mono({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+});
+
+// Burmese text only. Not preloaded: browsers fetch it when a page has Burmese
+// on it, so every other page costs nothing extra.
+const notoSansMyanmar = Noto_Sans_Myanmar({
+  subsets: ["myanmar"],
+  weight: ["400", "600", "700"],
+  variable: "--font-myanmar",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -95,7 +104,7 @@ export default function RootLayout({
         <meta name="google-site-verification" content="Zh346iq0FXIQFjBIzq1aaZupSsFofgjosbkEMbgmzNQ" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${notoSansMyanmar.variable} antialiased bg-background text-foreground`}
         suppressHydrationWarning
       >
         <StructuredData />

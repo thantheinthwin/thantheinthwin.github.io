@@ -1,16 +1,22 @@
 import { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getPostLangs } from "@/lib/blog";
+import { postLanguages, postPath } from "@/lib/i18n";
 import { getAllProjects } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://thantheinthwin.vercel.app";
 
-  const posts = getAllPosts().map((post) => ({
-    url: `${baseUrl}/blogs/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "yearly" as const,
-    priority: 0.7,
-  }));
+  const posts = getAllPosts().flatMap((post) => {
+    const langs = getPostLangs(post.slug);
+    const languages = postLanguages(post.slug, langs, baseUrl);
+    return langs.map((lang) => ({
+      url: `${baseUrl}${postPath(post.slug, lang)}`,
+      lastModified: new Date(post.date),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+      ...(languages && { alternates: { languages } }),
+    }));
+  });
 
   const projects = getAllProjects().map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
